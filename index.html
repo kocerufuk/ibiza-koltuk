@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ibiza'da yer var mı?</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121417);--card:light-dark(#fff,#1c1f24);--ink:light-dark(#16181b,#eef0f2);--mute:light-dark(#62666c,#9aa0a7);--line:light-dark(#dcdde0,#2c3037);--red:#d0142c;--free:light-dark(#1f8a4c,#3ccf7a);--body:light-dark(#c7cace,#8b9096);--glass:light-dark(#2a2e34,#0b0c0e);--bed:light-dark(#9da2a8,#5f646b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:34px;line-height:1.05;font-weight:800;margin:4px 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.days button{flex:none;scroll-snap-align:start;min-width:64px;min-height:56px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:600 14px Figtree,sans-serif;line-height:1.2;cursor:pointer}
+.days button b{display:block;font-size:18px}
+.days button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{position:relative;width:min(310px,80vw);aspect-ratio:200/440;margin:22px auto 8px}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.seat{position:absolute;border-radius:12px 12px 7px 7px;background-image:linear-gradient(90deg,#0004,#fff3 30%,#fff2 70%,#0004);box-shadow:inset 0 -10px 0 #0003;border:2px solid transparent;font:600 13px/1.15 Figtree,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px;cursor:pointer;color:#fff;overflow:hidden}
+.seat small{font-weight:400;font-size:11px;opacity:.9}
+.seat.bos{background-color:var(--free)}
+.seat.dolu{background-color:#5b6068;cursor:default}
+.seat.benim{background-color:var(--red);border-color:#fff;box-shadow:0 0 0 3px var(--red)}
+.seat.sofor{background-color:#2b2f35;cursor:default}
+.seat:focus-visible,.days button:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+.stage.kapali .seat:not(.sofor){background-color:#8a8f96;cursor:not-allowed}
+.legend{display:flex;justify-content:center;gap:16px;color:var(--mute);font-size:14px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.note{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:var(--card);border:1.5px solid var(--line)}
+.note.mine{border-color:var(--red)}
+.note button{margin-top:10px}
+button.act{min-height:44px;padding:0 18px;border:0;border-radius:10px;font:700 16px Figtree,sans-serif;cursor:pointer;background:var(--red);color:#fff}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+dialog{border:0;border-radius:18px;padding:22px 20px;width:min(420px,92vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+dialog h2{margin:0 0 4px;font-size:24px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input{width:100%;min-height:44px;font:16px Figtree,sans-serif;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:10px;margin-top:18px}
+.row button{flex:1}
+.err{color:var(--red);font-weight:600;min-height:1.5em;margin:10px 0 0}
+#durum{text-align:center;color:var(--mute);min-height:1.5em;margin:4px 0}
+footer{margin-top:28px;color:var(--mute);font-size:13px;text-align:center}
+@media(prefers-reduced-motion:no-preference){.seat{transition:background .2s}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Ibiza'da yer var mı?</h1>
+  <p class="sub">İş çıkışı dönüş. Günü seç, boş (yeşil) koltuğa dokun, bilgilerini yaz.</p>
+  <div class="days" id="days" role="group" aria-label="Gün seç"></div>
+
+  <div class="stage" id="stage">
+    <svg viewBox="0 0 200 440" aria-hidden="true">
+      <defs>
+        <linearGradient id="boya" gradientUnits="userSpaceOnUse" x1="0" x2="200" y1="0" y2="0">
+          <stop offset="0" stop-color="#6e4a00"/><stop offset=".1" stop-color="#c98a00"/><stop offset=".32" stop-color="#ffc21a"/>
+          <stop offset=".5" stop-color="#ffe27a"/><stop offset=".68" stop-color="#ffc21a"/><stop offset=".9" stop-color="#c98a00"/><stop offset="1" stop-color="#6e4a00"/>
+        </linearGradient>
+        <linearGradient id="cam" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stop-color="#3b4654"/><stop offset=".45" stop-color="#0b0e13"/><stop offset=".55" stop-color="#1c2430"/><stop offset="1" stop-color="#07090c"/>
+        </linearGradient>
+        <radialGradient id="ic" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#2a2a2e"/><stop offset="1" stop-color="#0d0d0f"/></radialGradient>
+        <filter id="golge" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>
+      </defs>
+      <ellipse cx="100" cy="224" rx="98" ry="214" fill="#000" opacity=".45" filter="url(#golge)"/>
+      <g fill="#121212"><rect x="0" y="62" width="24" height="68" rx="8"/><rect x="176" y="62" width="24" height="68" rx="8"/>
+        <rect x="0" y="310" width="26" height="76" rx="8"/><rect x="174" y="310" width="26" height="76" rx="8"/></g>
+      <g stroke="#555" stroke-width="2"><path d="M4 76h14M4 96h14M4 116h14M182 76h14M182 96h14M182 116h14M4 326h16M4 348h16M4 370h16M180 326h16M180 348h16M180 370h16"/></g>
+      <path d="M70 8 C88 4 112 4 130 8 L158 22 C172 34 180 52 184 72 L190 120 L188 160 C186 200 186 250 190 300 L194 350 C194 390 186 414 168 426 L140 434 L60 434 L32 426 C14 414 6 390 6 350 L10 300 C14 250 14 200 12 160 L10 120 L16 72 C20 52 28 34 42 22 Z" fill="url(#boya)" stroke="#3a2800"/>
+      <path d="M58 10 L142 10 L152 17 L48 17Z" fill="#111"/>
+      <g fill="#151515"><polygon points="22,62 44,50 46,72 30,86 18,80"/><polygon points="178,62 156,50 154,72 170,86 182,80"/>
+        <polygon points="12,262 34,290 34,326 14,318"/><polygon points="188,262 166,290 166,326 186,318"/></g>
+      <g fill="#eef6ff" stroke="#8aa0b8"><polygon points="32,36 60,26 64,30 44,42 40,58 33,54"/><polygon points="168,36 140,26 136,30 156,42 160,58 167,54"/></g>
+      <g stroke="#000" stroke-opacity=".22" stroke-width="1.5" fill="none"><path d="M80 18 L70 116M120 18 L130 116"/></g>
+      <polygon points="86,66 114,66 119,92 81,92" fill="#1a1a1a" opacity=".9"/>
+      <g stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" fill="none"><path d="M30 64 C38 44 56 24 78 14M170 64 C162 44 144 24 122 14"/></g>
+      <path d="M52 118 L148 118 L158 160 L42 160Z" fill="url(#cam)"/>
+      <path d="M60 124 L84 124 L74 154 L50 154Z" fill="#fff" opacity=".12"/>
+      <g fill="url(#boya)" stroke="#3a2800"><path d="M40 140 L16 130 L12 146 L36 154Z"/><path d="M160 140 L184 130 L188 146 L164 154Z"/></g>
+      <path d="M42 160 L158 160 L162 230 L160 318 L40 318 L38 230Z" fill="url(#ic)" stroke="#0a0a0a" stroke-width="3"/>
+      <rect x="44" y="161" width="112" height="9" rx="3" fill="#0a0a0b"/>
+      <rect x="95" y="172" width="10" height="64" rx="4" fill="#26272b"/>
+      <path d="M46 322 L154 322 L160 394 L40 394Z" fill="#161616"/>
+      <g stroke="url(#boya)" stroke-width="4"><path d="M48 332h104M48 344h105M47 356h106M46 368h108M45 380h110"/></g>
+      <rect x="30" y="398" width="140" height="9" rx="2" fill="#111"/>
+      <g fill="none" stroke-linecap="round"><path d="M22 404 L52 413 L62 404M52 413 L48 425M178 404 L148 413 L138 404M148 413 L152 425" stroke="#ff2a2a" stroke-width="7" opacity=".3"/>
+        <path d="M22 404 L52 413 L62 404M52 413 L48 425M178 404 L148 413 L138 404M148 413 L152 425" stroke="#ff3b3b" stroke-width="3"/></g>
+      <polygon points="88,422 112,422 116,431 84,431" fill="#2b2b2b" stroke="#666"/>
+    </svg>
+  </div>
+  <p id="durum" role="status">Yükleniyor…</p>
+  <div class="legend"><span><i style="background:var(--free)"></i>Boş</span><span><i style="background:#5b6068"></i>Dolu</span><span><i style="background:var(--red)"></i>Senin</span></div>
+  <div id="bilgi"></div>
+  <footer>Şoför hariç 4 koltuk: 1 ön, 3 arka</footer>
+</main>
+
+<dialog id="dlg">
+  <form id="frm">
+    <h2 id="dlgBaslik">Koltuk</h2>
+    <p class="sub" id="dlgGun" style="margin:0"></p>
+    <label for="ad">Ad</label><input id="ad" autocomplete="given-name" required maxlength="40">
+    <label for="soyad">Soyad</label><input id="soyad" autocomplete="family-name" required maxlength="40">
+    <label for="sicil">Sicil no</label><input id="sicil" required maxlength="20" pattern="[0-9A-Za-z\-]+" inputmode="text">
+    <p class="err" id="err"></p>
+    <div class="row"><button type="button" class="act ghost" id="vazgec">Vazgeç</button><button class="act" id="ayir">Ayır</button></div>
+  </form>
+</dialog>
+
+<script src="config.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const YER = { // % konumlar: sol, üst, genişlik, yükseklik
+  sofor: [23, 39.5, 23, 12], on: [54, 39.5, 23, 12],
+  arka_sol: [21.5, 56.5, 18, 13], arka_orta: [41, 56.5, 18, 13], arka_sag: [60.5, 56.5, 18, 13]
+};
+let gun = gunKey(new Date()), durum = null, secili = null, benim = null;
+const kayit = (() => { try { return JSON.parse(localStorage.getItem('ibiza-ben') || '{}'); } catch { return {}; } })();
+
+$('days').innerHTML = gunler(7).map((d, i) => `<button type="button" data-g="${gunKey(d)}" aria-pressed="${i === 0}">${i === 0 ? 'Bugün' : d.toLocaleDateString('tr-TR', { weekday: 'short' })}<b>${d.getDate()}</b></button>`).join('');
+$('days').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  for (const x of $('days').children) x.setAttribute('aria-pressed', x === b);
+  gun = b.dataset.g; yukle();
+};
+
+function ciz() {
+  const st = $('stage'), dolu = Object.fromEntries((durum?.koltuklar || []).map(k => [k.koltuk, k.isim]));
+  st.classList.toggle('kapali', !!durum?.kapali);
+  st.querySelectorAll('.seat').forEach(s => s.remove());
+  for (const [k, [x, y, w, h]] of Object.entries(YER)) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
+    if (k === 'sofor') { b.className = 'seat sofor'; b.textContent = 'Şoför'; b.disabled = true; }
+    else {
+      const ad = dolu[k], mine = benim === k;
+      b.className = 'seat ' + (mine ? 'benim' : ad ? 'dolu' : 'bos');
+      b.innerHTML = `${esc(KOLTUKLAR[k].replace(' koltuk', ''))}<small>${ad ? esc(ad) : 'Boş'}</small>`;
+      b.setAttribute('aria-label', `${KOLTUKLAR[k]}: ${ad ? 'dolu, ' + ad : 'boş'}`);
+      if (ad || durum?.kapali) b.setAttribute('aria-disabled', 'true');
+      else b.onclick = () => ac(k);
+    }
+    st.appendChild(b);
+  }
+  const bosSay = 4 - Object.keys(dolu).length;
+  $('durum').textContent = durum?.kapali ? `Bu gün araba gitmiyor${durum.aciklama ? ': ' + durum.aciklama : '.'}` : bosSay ? `${bosSay} boş koltuk var` : 'Araba dolu';
+  $('bilgi').innerHTML = benim ? `<div class="note mine"><b>Koltuğun ayrıldı: ${esc(KOLTUKLAR[benim])}</b><br>Gelemeyeceksen iptal et, yer başkasına açılsın.<br><button class="act ghost" id="iptal">Rezervasyonumu iptal et</button></div>` : '';
+  if (benim) $('iptal').onclick = iptal;
+}
+
+async function yukle() {
+  const g = gun;
+  $('durum').textContent = 'Yükleniyor…';
+  try {
+    const [d, m] = await Promise.all([rpc('gun_durumu', { p_gun: g }), kayit.sicil ? rpc('benim_koltugum', { p_gun: g, p_sicil: kayit.sicil }) : null]);
+    if (g !== gun) return;
+    durum = d; benim = m; ciz();
+  } catch (e) { $('durum').textContent = e.message; }
+}
+
+function ac(k) {
+  secili = k;
+  $('dlgBaslik').textContent = KOLTUKLAR[k];
+  $('dlgGun').textContent = new Date(gun + 'T12:00').toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
+  for (const f of ['ad', 'soyad', 'sicil']) $(f).value = kayit[f] || '';
+  $('err').textContent = '';
+  $('dlg').showModal();
+}
+$('vazgec').onclick = () => $('dlg').close();
+$('frm').onsubmit = async e => {
+  e.preventDefault();
+  const v = { ad: $('ad').value.trim(), soyad: $('soyad').value.trim(), sicil: $('sicil').value.trim().toUpperCase() };
+  $('ayir').disabled = true; $('err').textContent = '';
+  try {
+    const r = await rpc('rezerve_et', { p_gun: gun, p_koltuk: secili, p_ad: v.ad, p_soyad: v.soyad, p_sicil: v.sicil });
+    if (!r.ok) { $('err').textContent = r.hata; yukle(); return; }
+    Object.assign(kayit, v);
+    try { localStorage.setItem('ibiza-ben', JSON.stringify(kayit)); } catch {}
+    $('dlg').close(); yukle();
+  } catch (er) { $('err').textContent = er.message; }
+  finally { $('ayir').disabled = false; }
+};
+
+async function iptal() {
+  $('iptal').disabled = true;
+  try { await rpc('iptal_et', { p_gun: gun, p_sicil: kayit.sicil }); } catch (e) { $('durum').textContent = e.message; }
+  yukle();
+}
+
+// Başkası ayırınca görünsün: sekme açıkken 20 sn'de bir, sekmeye dönünce hemen.
+setInterval(() => document.visibilityState === 'visible' && !$('dlg').open && yukle(), 20000);
+document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && yukle());
+yukle();
+}
+</script>
+</body>
+</html>

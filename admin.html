@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ibiza yönetici paneli</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121417);--card:light-dark(#fff,#1c1f24);--ink:light-dark(#16181b,#eef0f2);--mute:light-dark(#62666c,#9aa0a7);--line:light-dark(#dcdde0,#2c3037);--red:#d0142c;--free:light-dark(#1f8a4c,#3ccf7a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:34px;line-height:1.05;font-weight:800;margin:4px 0 6px}
+h2{font-size:20px;margin:0}
+.mute{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:18px}
+.day{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.day.kapali{border-style:dashed;opacity:.85}
+.day header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cnt{font-weight:800;font-size:18px}
+.cnt.full{color:var(--red)}
+ul{list-style:none;margin:10px 0 0;padding:0}
+li{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0;min-height:52px}
+li .k{font-weight:600;width:84px;flex:none;font-size:14px}
+li .p{flex:1;font-size:15px;line-height:1.3}
+li .p small{color:var(--mute);display:block}
+li .bos{color:var(--free);font-weight:600}
+button,.btn{min-height:44px;padding:0 14px;border-radius:10px;font:600 15px Figtree,sans-serif;cursor:pointer;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+button.red{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+input{min-height:44px;font:16px Figtree,sans-serif;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.login{max-width:380px;margin:12vh auto 0;background:var(--card);padding:24px;border-radius:16px;border:1.5px solid var(--line)}
+.login button{width:100%;margin-top:12px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.foot{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.foot input{flex:1;min-width:140px}
+.err{color:var(--red);font-weight:600;min-height:1.5em}
+dialog{border:0;border-radius:18px;padding:22px 20px;width:min(420px,92vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+.row{display:flex;gap:10px;margin-top:16px}.row button{flex:1}
+section.ayar{margin-top:28px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+</style>
+</head>
+<body>
+<main>
+  <div id="giris" class="login">
+    <h1>Yönetici</h1>
+    <form id="gf"><label for="sifre">Şifre</label><input id="sifre" type="password" autocomplete="current-password" required>
+    <p class="err" id="gerr"></p><button class="red">Giriş</button></form>
+  </div>
+
+  <div id="panel" hidden>
+    <h1>Ibiza · önümüzdeki 7 gün</h1>
+    <p class="mute" id="ozet"></p>
+    <div class="bar">
+      <button id="yenile">Yenile</button>
+      <button id="kopya">Arkadaş linkini kopyala</button>
+      <button id="cikis">Çıkış</button>
+      <span class="mute" id="msg" role="status"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+
+    <section class="ayar">
+      <h2>Şifre değiştir</h2>
+      <form id="sf" class="foot"><input id="yeni" type="password" autocomplete="new-password" minlength="8" placeholder="Yeni şifre (en az 8)" required><button>Kaydet</button></form>
+      <p class="err" id="serr"></p>
+    </section>
+  </div>
+</main>
+
+<dialog id="dlg">
+  <form id="ef">
+    <h2 id="eb">Koltuğa ekle</h2>
+    <label for="ead">Ad</label><input id="ead" required maxlength="40">
+    <label for="esoyad">Soyad</label><input id="esoyad" required maxlength="40">
+    <label for="esicil">Sicil no</label><input id="esicil" required maxlength="20">
+    <p class="err" id="eerr"></p>
+    <div class="row"><button type="button" id="evaz">Vazgeç</button><button class="red">Ekle</button></div>
+  </form>
+</dialog>
+
+<script src="config.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+let sifre = sessionStorage.getItem('ibiza-admin') || '', ekle = null;
+const gs = gunler(7);
+
+async function yukle() {
+  $('msg').textContent = 'Yükleniyor…';
+  try {
+    const d = await rpc('admin_liste', { p_sifre: sifre, p_bas: gunKey(gs[0]), p_bit: gunKey(gs[6]) });
+    $('giris').hidden = true; $('panel').hidden = false;
+    ciz(d); $('msg').textContent = 'Güncellendi ' + new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+  } catch (e) {
+    if (e.message === 'yetkisiz') { sifre = ''; sessionStorage.removeItem('ibiza-admin'); $('panel').hidden = true; $('giris').hidden = false; $('gerr').textContent = 'Şifre yanlış.'; }
+    else $('msg').textContent = e.message;
+  }
+}
+
+function ciz(d) {
+  let top = 0;
+  $('grid').innerHTML = gs.map((g, i) => {
+    const k = gunKey(g), rz = d.rezervasyonlar.filter(r => r.gun === k), kap = d.kapali.find(x => x.gun === k);
+    top += rz.length;
+    const satir = Object.entries(KOLTUKLAR).map(([kk, ad]) => {
+      const r = rz.find(x => x.koltuk === kk);
+      return `<li><span class="k">${ad}</span>${r
+        ? `<span class="p">${esc(r.ad)} ${esc(r.soyad)}<small>Sicil ${esc(r.sicil)} · ${new Date(r.olusturma).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</small></span><button data-iptal="${r.id}" aria-label="${esc(r.ad)} rezervasyonunu iptal et">İptal</button>`
+        : `<span class="p bos">Boş</span><button data-ekle="${k}|${kk}">Ekle</button>`}</li>`;
+    }).join('');
+    return `<article class="day${kap ? ' kapali' : ''}"><header><h2>${i === 0 ? 'Bugün, ' : ''}${g.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' })}</h2><span class="cnt${rz.length === 4 ? ' full' : ''}">${rz.length}/4</span></header>
+      ${kap ? `<p class="mute" style="margin:6px 0 0">Araba gitmiyor${kap.aciklama ? ': ' + esc(kap.aciklama) : ''}</p>` : ''}
+      <ul>${satir}</ul>
+      <div class="foot">${kap ? `<button data-ac="${k}">Günü aç</button>` : `<input id="not-${k}" placeholder="Not (ör. izinliyim)" maxlength="80" aria-label="Kapatma notu"><button data-kapat="${k}">Günü kapat</button>`}</div></article>`;
+  }).join('');
+  $('ozet').textContent = `${top} rezervasyon · ${28 - top} boş koltuk`;
+}
+
+$('grid').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const ds = b.dataset;
+  if (ds.ekle) { ekle = ds.ekle.split('|'); $('eb').textContent = `${KOLTUKLAR[ekle[1]]} · ${new Date(ekle[0] + 'T12:00').toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'short' })}`; $('ef').reset(); $('eerr').textContent = ''; $('dlg').showModal(); return; }
+  b.disabled = true;
+  try {
+    if (ds.iptal) await rpc('admin_iptal', { p_sifre: sifre, p_id: +ds.iptal });
+    if (ds.kapat) await rpc('admin_gun', { p_sifre: sifre, p_gun: ds.kapat, p_kapali: true, p_aciklama: $('not-' + ds.kapat).value.trim() });
+    if (ds.ac) await rpc('admin_gun', { p_sifre: sifre, p_gun: ds.ac, p_kapali: false, p_aciklama: '' });
+  } catch (er) { $('msg').textContent = er.message; }
+  yukle();
+};
+
+$('ef').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    const r = await rpc('admin_rezerve', { p_sifre: sifre, p_gun: ekle[0], p_koltuk: ekle[1], p_ad: $('ead').value, p_soyad: $('esoyad').value, p_sicil: $('esicil').value });
+    if (!r.ok) { $('eerr').textContent = r.hata; return; }
+    $('dlg').close(); yukle();
+  } catch (er) { $('eerr').textContent = er.message; }
+};
+$('evaz').onclick = () => $('dlg').close();
+
+$('gf').onsubmit = e => { e.preventDefault(); sifre = $('sifre').value; $('gerr').textContent = ''; sessionStorage.setItem('ibiza-admin', sifre); yukle(); };
+$('cikis').onclick = () => { sessionStorage.removeItem('ibiza-admin'); location.reload(); };
+$('yenile').onclick = yukle;
+$('kopya').onclick = async () => {
+  const link = new URL('./', location.href).href;
+  try { await navigator.clipboard.writeText(link); $('msg').textContent = 'Link kopyalandı: ' + link; } catch { $('msg').textContent = link; }
+};
+$('sf').onsubmit = async e => {
+  e.preventDefault(); $('serr').textContent = '';
+  try {
+    const r = await rpc('admin_sifre', { p_sifre: sifre, p_yeni: $('yeni').value });
+    if (!r.ok) { $('serr').textContent = r.hata; return; }
+    sifre = $('yeni').value; sessionStorage.setItem('ibiza-admin', sifre); $('yeni').value = ''; $('serr').textContent = 'Şifre değişti.';
+  } catch (er) { $('serr').textContent = er.message; }
+};
+
+if (sifre) yukle();
+setInterval(() => sifre && document.visibilityState === 'visible' && !$('dlg').open && !document.activeElement?.id?.startsWith('not-') && yukle(), 30000);
+}
+</script>
+</body>
+</html>
