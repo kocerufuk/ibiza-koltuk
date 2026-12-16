@@ -57,7 +57,7 @@ label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
 <main>
   <div id="giris" class="card login">
     <h1>Şoför paneli</h1>
-    <form id="gf"><label for="sifre">Şifre</label><input id="sifre" type="password" autocomplete="current-password" required>
+    <form id="gf"><label for="sifre">Şifre</label><input id="sifre" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
     <p class="err" id="gerr"></p><button class="amber">Giriş</button></form>
   </div>
 
@@ -207,7 +207,7 @@ $('sendF').onsubmit = async e => {
   catch (er) { $('msg').textContent = er.message; }
 };
 
-$('gf').onsubmit = e => { e.preventDefault(); sifre = $('sifre').value; $('gerr').textContent = ''; sessionStorage.setItem('abbas-admin', sifre); yukle(); };
+$('gf').onsubmit = e => { e.preventDefault(); sifre = $('sifre').value.trim(); $('gerr').textContent = ''; sessionStorage.setItem('abbas-admin', sifre); yukle(); };
 $('cikis').onclick = () => { sessionStorage.removeItem('abbas-admin'); location.reload(); };
 $('yenile').onclick = yukle;
 $('kopya').onclick = async () => {
