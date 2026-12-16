@@ -53,7 +53,7 @@ section.ayar{margin-top:28px;background:var(--card);border:1.5px solid var(--lin
   </div>
 
   <div id="panel" hidden>
-    <h1>Ibiza · önümüzdeki 7 gün</h1>
+    <h1>Ibiza · bugün</h1>
     <p class="mute" id="ozet"></p>
     <div class="bar">
       <button id="yenile">Yenile</button>
@@ -87,7 +87,7 @@ section.ayar{margin-top:28px;background:var(--card);border:1.5px solid var(--lin
 {
 const $ = id => document.getElementById(id);
 let sifre = sessionStorage.getItem('ibiza-admin') || '', ekle = null;
-const gs = gunler(7);
+const gs = gunler(1);
 
 async function yukle() {
   $('msg').textContent = 'Yükleniyor…';
@@ -117,7 +117,7 @@ function ciz(d) {
       <ul>${satir}</ul>
       <div class="foot">${kap ? `<button data-ac="${k}">Günü aç</button>` : `<input id="not-${k}" placeholder="Not (ör. izinliyim)" maxlength="80" aria-label="Kapatma notu"><button data-kapat="${k}">Günü kapat</button>`}</div></article>`;
   }).join('');
-  $('ozet').textContent = `${top} rezervasyon · ${28 - top} boş koltuk`;
+  $('ozet').textContent = `${top} rezervasyon · ${4 - top} boş koltuk`;
 }
 
 $('grid').onclick = async e => {

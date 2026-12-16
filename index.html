@@ -13,10 +13,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system
 main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
 h1{font-size:34px;line-height:1.05;font-weight:800;margin:4px 0 6px}
 .sub{color:var(--mute);margin:0 0 18px}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
-.days button{flex:none;scroll-snap-align:start;min-width:64px;min-height:56px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:600 14px Figtree,sans-serif;line-height:1.2;cursor:pointer}
-.days button b{display:block;font-size:18px}
-.days button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tarih{display:inline-block;margin:0;padding:8px 14px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700}
 .stage{position:relative;width:min(310px,80vw);aspect-ratio:200/440;margin:22px auto 8px}
 .stage svg{position:absolute;inset:0;width:100%;height:100%}
 .seat{position:absolute;border-radius:12px 12px 7px 7px;background-image:linear-gradient(90deg,#0004,#fff3 30%,#fff2 70%,#0004);box-shadow:inset 0 -10px 0 #0003;border:2px solid transparent;font:600 13px/1.15 Figtree,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px;cursor:pointer;color:#fff;overflow:hidden}
@@ -25,7 +22,7 @@ h1{font-size:34px;line-height:1.05;font-weight:800;margin:4px 0 6px}
 .seat.dolu{background-color:#5b6068;cursor:default}
 .seat.benim{background-color:var(--red);border-color:#fff;box-shadow:0 0 0 3px var(--red)}
 .seat.sofor{background-color:#2b2f35;cursor:default}
-.seat:focus-visible,.days button:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+.seat:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
 .stage.kapali .seat:not(.sofor){background-color:#8a8f96;cursor:not-allowed}
 .legend{display:flex;justify-content:center;gap:16px;color:var(--mute);font-size:14px;flex-wrap:wrap}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
@@ -50,8 +47,8 @@ footer{margin-top:28px;color:var(--mute);font-size:13px;text-align:center}
 <body>
 <main>
   <h1>Ibiza'da yer var mı?</h1>
-  <p class="sub">İş çıkışı dönüş. Günü seç, boş (yeşil) koltuğa dokun, bilgilerini yaz.</p>
-  <div class="days" id="days" role="group" aria-label="Gün seç"></div>
+  <p class="sub">İş çıkışı dönüş, yalnız bugün için. Boş (yeşil) koltuğa dokun, bilgilerini yaz.</p>
+  <p class="tarih" id="tarih"></p>
 
   <div class="stage" id="stage">
     <svg viewBox="0 0 200 440" aria-hidden="true">
@@ -121,13 +118,6 @@ const YER = { // % konumlar: sol, üst, genişlik, yükseklik
 let gun = gunKey(new Date()), durum = null, secili = null, benim = null;
 const kayit = (() => { try { return JSON.parse(localStorage.getItem('ibiza-ben') || '{}'); } catch { return {}; } })();
 
-$('days').innerHTML = gunler(7).map((d, i) => `<button type="button" data-g="${gunKey(d)}" aria-pressed="${i === 0}">${i === 0 ? 'Bugün' : d.toLocaleDateString('tr-TR', { weekday: 'short' })}<b>${d.getDate()}</b></button>`).join('');
-$('days').onclick = e => {
-  const b = e.target.closest('button'); if (!b) return;
-  for (const x of $('days').children) x.setAttribute('aria-pressed', x === b);
-  gun = b.dataset.g; yukle();
-};
-
 function ciz() {
   const st = $('stage'), dolu = Object.fromEntries((durum?.koltuklar || []).map(k => [k.koltuk, k.isim]));
   st.classList.toggle('kapali', !!durum?.kapali);
@@ -154,7 +144,8 @@ function ciz() {
 }
 
 async function yukle() {
-  const g = gun;
+  const g = gun = gunKey(new Date());
+  $('tarih').textContent = 'Bugün, ' + new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
   $('durum').textContent = 'Yükleniyor…';
   try {
     const [d, m] = await Promise.all([rpc('gun_durumu', { p_gun: g }), kayit.sicil ? rpc('benim_koltugum', { p_gun: g, p_sicil: kayit.sicil }) : null]);
