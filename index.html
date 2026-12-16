@@ -28,7 +28,7 @@ h1{margin:0;text-align:center;font:400 clamp(34px,10vw,50px)/1 Anton,Impact,sans
 .seat.bos{background-color:var(--free)}
 .seat.dolu{background-color:var(--taken);cursor:default}
 .seat.benim{background-color:var(--amber);color:#1a1300;box-shadow:inset 0 -9px 0 #0002,0 0 0 2px #fff,0 0 18px #ffc21a99}
-.seat.sofor{background-color:#2b2e34;cursor:default;color:#cfd2d6}
+.seat.sofor{background:none;box-shadow:none;cursor:default;padding:0}.seat.sofor svg{width:78%;filter:drop-shadow(0 0 8px #ffc21a88) drop-shadow(0 3px 3px #000a)}
 .car.kapali .seat:not(.sofor){background-color:#45484e;color:#aaa;cursor:not-allowed}
 @media(prefers-reduced-motion:no-preference){.seat{transition:background-color .25s,transform .15s}.seat.bos:active{transform:scale(.95)}}
 .bar{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 12px 12px 16px}
@@ -145,6 +145,7 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
 <script>
 {
 const $ = id => document.getElementById(id);
+const TAC = '<svg viewBox="0 0 64 48" aria-hidden="true"><defs><linearGradient id="altin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffc21a"/><stop offset="1" stop-color="#a86a00"/></linearGradient></defs><path d="M6 40 L2 12 L18 24 L32 4 L46 24 L62 12 L58 40 Z" fill="url(#altin)" stroke="#6e4a00" stroke-width="1.5" stroke-linejoin="round"/><rect x="6" y="39" width="52" height="7" rx="2" fill="url(#altin)" stroke="#6e4a00" stroke-width="1.5"/><circle cx="2" cy="12" r="3" fill="#ffe27a"/><circle cx="32" cy="4" r="3.5" fill="#ffe27a"/><circle cx="62" cy="12" r="3" fill="#ffe27a"/><circle cx="32" cy="28" r="4" fill="#d0142c"/><circle cx="18" cy="32" r="2.6" fill="#1a73e8"/><circle cx="46" cy="32" r="2.6" fill="#1a73e8"/></svg>';
 const YER = { sofor: [23, 39.5, 23, 12], on: [54, 39.5, 23, 12], arka_sol: [21.5, 56.5, 18, 13], arka_orta: [41, 56.5, 18, 13], arka_sag: [60.5, 56.5, 18, 13] };
 const BINIS = { cargo: ['Cargo', 'Yönetim', 'Rudder'], otopark: ['Otopark', 'Güvenlik'] };
 const PARK = { cargo: 'Cargo', otopark: 'Otopark' };
@@ -174,7 +175,7 @@ function ciz() {
     const b = document.createElement('button');
     b.type = 'button';
     b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
-    if (k === 'sofor') { b.className = 'seat sofor'; b.textContent = 'Şoför'; b.disabled = true; }
+    if (k === 'sofor') { b.className = 'seat sofor'; b.innerHTML = TAC; b.setAttribute('aria-label', 'Şoför'); b.disabled = true; }
     else {
       const r = dolu[k], mine = D.ben?.koltuk === k;
       b.className = 'seat ' + (mine ? 'benim' : r ? 'dolu' : 'bos');
