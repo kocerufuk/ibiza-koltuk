@@ -2,55 +2,91 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ibiza'da yer var mı?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121316">
+<title>Yolcudur Abbas</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121417);--card:light-dark(#fff,#1c1f24);--ink:light-dark(#16181b,#eef0f2);--mute:light-dark(#62666c,#9aa0a7);--line:light-dark(#dcdde0,#2c3037);--red:#d0142c;--free:light-dark(#1f8a4c,#3ccf7a);--body:light-dark(#c7cace,#8b9096);--glass:light-dark(#2a2e34,#0b0c0e);--bed:light-dark(#9da2a8,#5f646b)}
+:root{color-scheme:dark;--bg:#121316;--card:#1d1f24;--card2:#26292f;--ink:#f3f3ef;--mute:#9a9ea6;--line:#33363d;--amber:#ffc21a;--free:#2fbf71;--taken:#5b6068}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
-main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:34px;line-height:1.05;font-weight:800;margin:4px 0 6px}
-.sub{color:var(--mute);margin:0 0 18px}
-.tarih{display:inline-block;margin:0;padding:8px 14px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700}
-.stage{position:relative;width:min(310px,80vw);aspect-ratio:200/440;margin:22px auto 8px}
-.stage svg{position:absolute;inset:0;width:100%;height:100%}
-.seat{position:absolute;border-radius:12px 12px 7px 7px;background-image:linear-gradient(90deg,#0004,#fff3 30%,#fff2 70%,#0004);box-shadow:inset 0 -10px 0 #0003;border:2px solid transparent;font:600 13px/1.15 Figtree,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px;cursor:pointer;color:#fff;overflow:hidden}
-.seat small{font-weight:400;font-size:11px;opacity:.9}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+.app{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
+h1{margin:0;text-align:center;font:400 clamp(34px,10vw,50px)/1 Anton,Impact,sans-serif;letter-spacing:.5px;color:var(--amber);text-transform:uppercase;text-shadow:0 2px 0 #7a5600}
+/* Asfalt: park çizgileri + spot ışığı */
+.stage{position:relative;display:grid;place-items:center;margin:8px 0;border-radius:22px;overflow:hidden;
+  background:radial-gradient(ellipse 55% 50% at 50% 50%,#ffc21a18,transparent 70%),
+  linear-gradient(90deg,transparent 4%,#ffffff14 4% 4.6%,transparent 4.6% 95.4%,#ffffff14 95.4% 96%,transparent 96%),
+  radial-gradient(#ffffff06 1px,transparent 1.4px) 0 0/7px 7px,#17181c}
+.stage::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;transform:translateX(-50%);background:repeating-linear-gradient(#ffc21a33 0 22px,transparent 22px 44px);z-index:0}
+.car{position:relative;z-index:1;height:min(100% - 16px,calc(86vw * 2.2),640px);aspect-ratio:200/440;container-type:size}
+.car svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 18px 22px #000a)}
+.seat{position:absolute;border:0;border-radius:12px 12px 7px 7px;color:#fff;font:700 max(10px,6.2cqw)/1.05 Figtree,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:2px 3px 10%;cursor:pointer;overflow:hidden;
+  background-image:linear-gradient(90deg,#0005,#fff3 30%,#fff2 70%,#0005);box-shadow:inset 0 -9px 0 #0003,0 2px 6px #0008}
+.seat small{font-weight:600;font-size:max(9px,4.8cqw);opacity:.92}
 .seat.bos{background-color:var(--free)}
-.seat.dolu{background-color:#5b6068;cursor:default}
-.seat.benim{background-color:var(--red);border-color:#fff;box-shadow:0 0 0 3px var(--red)}
-.seat.sofor{background-color:#2b2f35;cursor:default}
-.seat:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
-.stage.kapali .seat:not(.sofor){background-color:#8a8f96;cursor:not-allowed}
-.legend{display:flex;justify-content:center;gap:16px;color:var(--mute);font-size:14px;flex-wrap:wrap}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
-.note{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:var(--card);border:1.5px solid var(--line)}
-.note.mine{border-color:var(--red)}
-.note button{margin-top:10px}
-button.act{min-height:44px;padding:0 18px;border:0;border-radius:10px;font:700 16px Figtree,sans-serif;cursor:pointer;background:var(--red);color:#fff}
-button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-dialog{border:0;border-radius:18px;padding:22px 20px;width:min(420px,92vw);background:var(--card);color:var(--ink)}
-dialog::backdrop{background:#0008}
-dialog h2{margin:0 0 4px;font-size:24px}
-label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
-input{width:100%;min-height:44px;font:16px Figtree,sans-serif;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
-.row{display:flex;gap:10px;margin-top:18px}
-.row button{flex:1}
-.err{color:var(--red);font-weight:600;min-height:1.5em;margin:10px 0 0}
-#durum{text-align:center;color:var(--mute);min-height:1.5em;margin:4px 0}
-footer{margin-top:28px;color:var(--mute);font-size:13px;text-align:center}
-@media(prefers-reduced-motion:no-preference){.seat{transition:background .2s}}
+.seat.dolu{background-color:var(--taken);cursor:default}
+.seat.benim{background-color:var(--amber);color:#1a1300;box-shadow:inset 0 -9px 0 #0002,0 0 0 2px #fff,0 0 18px #ffc21a99}
+.seat.sofor{background-color:#2b2e34;cursor:default;color:#cfd2d6}
+.car.kapali .seat:not(.sofor){background-color:#45484e;color:#aaa;cursor:not-allowed}
+@media(prefers-reduced-motion:no-preference){.seat{transition:background-color .25s,transform .15s}.seat.bos:active{transform:scale(.95)}}
+.bar{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 12px 12px 16px}
+.bar .txt{flex:1}
+#durum{font-weight:800;font-size:18px;line-height:1.2}
+#alt{color:var(--mute);font-size:13px;margin-top:2px}
+.ic{position:relative;flex:none;width:50px;height:50px;border-radius:16px;border:0;background:var(--card2);color:var(--ink);display:grid;place-items:center;cursor:pointer;font:800 16px Figtree,sans-serif}
+.ic svg{width:24px;height:24px}
+.ic.dolu-hesap{background:var(--amber);color:#1a1300}
+.dot{position:absolute;top:8px;right:8px;width:11px;height:11px;border-radius:50%;background:var(--amber);border:2px solid var(--card2)}
+button:focus-visible,input:focus-visible,label:has(input:focus-visible){outline:3px solid #5aa2ff;outline-offset:2px}
+/* Sayfa altından açılan kartlar */
+dialog{border:0;padding:0;margin:auto auto 0;width:min(560px,100%);max-width:100%;max-height:88dvh;border-radius:24px 24px 0 0;background:var(--card);color:var(--ink);box-shadow:0 -10px 40px #000a}
+dialog::backdrop{background:#000a;backdrop-filter:blur(2px)}
+dialog[open]{animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+.sheet{padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet h2{margin:0 0 2px;font-size:24px;line-height:1.1}
+.grip{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.muted{color:var(--mute);margin:0}
+label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn{min-height:50px;width:100%;border:0;border-radius:14px;font:800 17px Figtree,sans-serif;cursor:pointer;background:var(--amber);color:#1a1300;margin-top:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.6}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:14px;padding:4px;margin:6px 0 4px}
+.tabs button{min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--mute);font:700 15px Figtree,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--card2);color:var(--ink)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:8px}
+.chips label{position:relative;display:grid;place-items:center;min-height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label:has(input:checked){border-color:var(--amber);background:#ffc21a1f;color:var(--amber)}
+.err{color:#ff7a6b;font-weight:600;min-height:1.4em;margin:10px 0 0}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:700;padding:10px 16px;border-radius:12px;z-index:9;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+/* Sohbet */
+#chat{height:88dvh}
+#chat .sheet{height:100%;display:flex;flex-direction:column;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.chathead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.x{width:44px;height:44px;border-radius:12px;border:0;background:var(--card2);color:var(--ink);font-size:22px;cursor:pointer}
+#msgs{flex:1;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:12px 2px}
+.bos-chat{margin:auto;color:var(--mute);text-align:center}
+.m{max-width:82%;padding:8px 12px;border-radius:16px 16px 16px 4px;background:var(--card2);align-self:flex-start;overflow-wrap:anywhere}
+.m b{display:block;font-size:12px;color:var(--mute)}
+.m time{display:block;font-size:11px;color:var(--mute);text-align:end;margin-top:2px}
+.m.ben{align-self:flex-end;background:#3a3220;border-radius:16px 16px 4px 16px}
+.m.sofor{border:1.5px solid var(--amber)}
+.m.sofor b{color:var(--amber)}
+.send{display:flex;gap:8px}
+.send input{flex:1}
+.send button{flex:none;width:auto;margin:0;padding:0 18px}
 </style>
 </head>
 <body>
-<main>
-  <h1>Ibiza'da yer var mı?</h1>
-  <p class="sub">İş çıkışı dönüş, yalnız bugün için. Boş (yeşil) koltuğa dokun, bilgilerini yaz.</p>
-  <p class="tarih" id="tarih"></p>
-
-  <div class="stage" id="stage">
+<div class="app">
+  <h1>Yolcudur Abbas</h1>
+  <div class="stage"><div class="car" id="car">
     <svg viewBox="0 0 200 440" aria-hidden="true">
       <defs>
         <linearGradient id="boya" gradientUnits="userSpaceOnUse" x1="0" x2="200" y1="0" y2="0">
@@ -88,103 +124,182 @@ footer{margin-top:28px;color:var(--mute);font-size:13px;text-align:center}
         <path d="M22 404 L52 413 L62 404M52 413 L48 425M178 404 L148 413 L138 404M148 413 L152 425" stroke="#ff3b3b" stroke-width="3"/></g>
       <polygon points="88,422 112,422 116,431 84,431" fill="#2b2b2b" stroke="#666"/>
     </svg>
+  </div></div>
+  <div class="bar">
+    <div class="txt"><div id="durum" role="status">Yükleniyor…</div><div id="alt"></div></div>
+    <button class="ic" id="chatBtn" aria-label="Sohbet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="dot" id="dot" hidden></span></button>
+    <button class="ic" id="hesapBtn" aria-label="Hesabım"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></button>
   </div>
-  <p id="durum" role="status">Yükleniyor…</p>
-  <div class="legend"><span><i style="background:var(--free)"></i>Boş</span><span><i style="background:#5b6068"></i>Dolu</span><span><i style="background:var(--red)"></i>Senin</span></div>
-  <div id="bilgi"></div>
-  <footer>Şoför hariç 4 koltuk: 1 ön, 3 arka</footer>
-</main>
+</div>
+<div id="toast" role="status"></div>
 
-<dialog id="dlg">
-  <form id="frm">
-    <h2 id="dlgBaslik">Koltuk</h2>
-    <p class="sub" id="dlgGun" style="margin:0"></p>
-    <label for="ad">Ad</label><input id="ad" autocomplete="given-name" required maxlength="40">
-    <label for="soyad">Soyad</label><input id="soyad" autocomplete="family-name" required maxlength="40">
-    <label for="sicil">Sicil no</label><input id="sicil" required maxlength="20" pattern="[0-9A-Za-z\-]+" inputmode="text">
-    <p class="err" id="err"></p>
-    <div class="row"><button type="button" class="act ghost" id="vazgec">Vazgeç</button><button class="act" id="ayir">Ayır</button></div>
-  </form>
-</dialog>
+<dialog id="hesap"><div class="sheet"><div class="grip"></div><div id="hesapIc"></div></div></dialog>
+<dialog id="koltuk"><div class="sheet"><div class="grip"></div><div id="koltukIc"></div></div></dialog>
+<dialog id="chat"><div class="sheet">
+  <div class="chathead"><h2>Sohbet</h2><button class="x" id="chatX" aria-label="Kapat">×</button></div>
+  <div id="msgs" aria-live="polite"><p class="bos-chat" id="bosChat">Henüz mesaj yok.</p></div>
+  <form class="send" id="sendF"><input id="msgIn" maxlength="500" autocomplete="off" placeholder="Mesaj yaz" aria-label="Mesaj"><button class="btn" id="sendB">Gönder</button></form>
+</div></dialog>
 
 <script src="config.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
-const YER = { // % konumlar: sol, üst, genişlik, yükseklik
-  sofor: [23, 39.5, 23, 12], on: [54, 39.5, 23, 12],
-  arka_sol: [21.5, 56.5, 18, 13], arka_orta: [41, 56.5, 18, 13], arka_sag: [60.5, 56.5, 18, 13]
-};
-let gun = gunKey(new Date()), durum = null, secili = null, benim = null;
-const kayit = (() => { try { return JSON.parse(localStorage.getItem('ibiza-ben') || '{}'); } catch { return {}; } })();
+const YER = { sofor: [23, 39.5, 23, 12], on: [54, 39.5, 23, 12], arka_sol: [21.5, 56.5, 18, 13], arka_orta: [41, 56.5, 18, 13], arka_sag: [60.5, 56.5, 18, 13] };
+const BINIS = { cargo: ['Cargo', 'Yönetim', 'Rudder'], otopark: ['Otopark', 'Güvenlik'] };
+const PARK = { cargo: 'Cargo', otopark: 'Otopark' };
+const oku = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const yaz = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+let cred = oku('abbas-hesap'), D = null, sonId = 0, sonGor = oku('abbas-son') || 0, sekme = 'kayit';
+const HESAP_IC = $('hesapBtn').innerHTML;
+
+const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2600); };
+const ac = d => { if (!$(d).open) $(d).showModal(); };
+for (const d of ['hesap', 'koltuk', 'chat']) $(d).addEventListener('click', e => { if (e.target === $(d)) $(d).close(); });
+const onayli = () => D?.ben?.durum === 'onayli';
+
+async function yukle() {
+  try {
+    try { D = await rpc('durum', cred ? { p_sicil: cred.sicil, p_pin: cred.pin } : {}); }
+    catch (e) { if (e.message !== 'giris') throw e; cred = null; yaz('abbas-hesap', null); D = await rpc('durum', {}); toast('Hesabın bulunamadı, tekrar giriş yap.'); }
+    ciz();
+  } catch (e) { $('durum').textContent = e.message; }
+}
 
 function ciz() {
-  const st = $('stage'), dolu = Object.fromEntries((durum?.koltuklar || []).map(k => [k.koltuk, k.isim]));
-  st.classList.toggle('kapali', !!durum?.kapali);
-  st.querySelectorAll('.seat').forEach(s => s.remove());
+  const car = $('car'), dolu = Object.fromEntries(D.koltuklar.map(k => [k.koltuk, k]));
+  car.classList.toggle('kapali', D.kapali);
+  car.querySelectorAll('.seat').forEach(s => s.remove());
   for (const [k, [x, y, w, h]] of Object.entries(YER)) {
     const b = document.createElement('button');
     b.type = 'button';
     b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
     if (k === 'sofor') { b.className = 'seat sofor'; b.textContent = 'Şoför'; b.disabled = true; }
     else {
-      const ad = dolu[k], mine = benim === k;
-      b.className = 'seat ' + (mine ? 'benim' : ad ? 'dolu' : 'bos');
-      b.innerHTML = `${esc(KOLTUKLAR[k].replace(' koltuk', ''))}<small>${ad ? esc(ad) : 'Boş'}</small>`;
-      b.setAttribute('aria-label', `${KOLTUKLAR[k]}: ${ad ? 'dolu, ' + ad : 'boş'}`);
-      if (ad || durum?.kapali) b.setAttribute('aria-disabled', 'true');
-      else b.onclick = () => ac(k);
+      const r = dolu[k], mine = D.ben?.koltuk === k;
+      b.className = 'seat ' + (mine ? 'benim' : r ? 'dolu' : 'bos');
+      const ad = r ? (r.isim || 'Dolu') : 'Boş';
+      b.innerHTML = `${esc(mine ? 'Sen' : ad)}${r?.binis ? `<small>${esc(r.binis)}</small>` : ''}`;
+      b.setAttribute('aria-label', `${KOLTUKLAR[k]}: ${mine ? 'senin koltuğun' : r ? 'dolu' : 'boş'}`);
+      b.onclick = () => koltukTik(k, r, mine);
     }
-    st.appendChild(b);
+    car.appendChild(b);
   }
-  const bosSay = 4 - Object.keys(dolu).length;
-  $('durum').textContent = durum?.kapali ? `Bu gün araba gitmiyor${durum.aciklama ? ': ' + durum.aciklama : '.'}` : bosSay ? `${bosSay} boş koltuk var` : 'Araba dolu';
-  $('bilgi').innerHTML = benim ? `<div class="note mine"><b>Koltuğun ayrıldı: ${esc(KOLTUKLAR[benim])}</b><br>Gelemeyeceksen iptal et, yer başkasına açılsın.<br><button class="act ghost" id="iptal">Rezervasyonumu iptal et</button></div>` : '';
-  if (benim) $('iptal').onclick = iptal;
+  const bos = 4 - D.koltuklar.length;
+  $('durum').textContent = D.kapali ? 'Bugün araba gitmiyor' : D.ben?.koltuk ? `Koltuğun: ${KOLTUKLAR[D.ben.koltuk]}` : bos ? `${bos} boş koltuk` : 'Araba dolu';
+  const tarih = new Date(D.gun + 'T12:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
+  $('alt').textContent = D.kapali && D.aciklama ? D.aciklama : D.ben?.binis ? `Biniş: ${D.ben.binis} · ${tarih}` : `Araba ${PARK[D.park]} tarafında · ${tarih}`;
+  const hb = $('hesapBtn');
+  if (D.ben) { hb.classList.add('dolu-hesap'); hb.textContent = (D.ben.ad[0] + D.ben.soyad[0]).toLocaleUpperCase('tr-TR'); }
+  else { hb.classList.remove('dolu-hesap'); hb.innerHTML = HESAP_IC; }
+  $('dot').hidden = !(onayli() && D.son_mesaj > sonGor);
 }
 
-async function yukle() {
-  const g = gun = gunKey(new Date());
-  $('tarih').textContent = 'Bugün, ' + new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
-  $('durum').textContent = 'Yükleniyor…';
-  try {
-    const [d, m] = await Promise.all([rpc('gun_durumu', { p_gun: g }), kayit.sicil ? rpc('benim_koltugum', { p_gun: g, p_sicil: kayit.sicil }) : null]);
-    if (g !== gun) return;
-    durum = d; benim = m; ciz();
-  } catch (e) { $('durum').textContent = e.message; }
+function koltukTik(k, r, mine) {
+  if (D.kapali) return toast('Bugün araba gitmiyor.');
+  if (!D.ben) { sekme = 'kayit'; hesapCiz('Koltuk ayırmak için önce kayıt ol.'); return ac('hesap'); }
+  if (D.ben.durum === 'bekliyor') return toast('Kaydın şoförün onayını bekliyor.');
+  if (D.ben.durum === 'red') return toast('Kaydın onaylanmadı.');
+  if (r && !mine) return toast('Bu koltuk dolu.');
+  if (!mine && D.ben.koltuk) return toast('Bugün zaten bir koltuğun var.');
+  const ic = $('koltukIc');
+  if (mine) {
+    ic.innerHTML = `<h2>${esc(KOLTUKLAR[k])}</h2><p class="muted">Senin koltuğun · Biniş: ${esc(D.ben.binis)}</p><button class="btn ghost" id="iptalB">Rezervasyonu iptal et</button><p class="err" id="kErr"></p>`;
+    $('iptalB').onclick = async () => {
+      $('iptalB').disabled = true;
+      try { await rpc('iptal_et', { p_sicil: cred.sicil, p_pin: cred.pin }); $('koltuk').close(); toast('İptal edildi.'); yukle(); }
+      catch (e) { $('kErr').textContent = e.message; $('iptalB').disabled = false; }
+    };
+  } else {
+    ic.innerHTML = `<h2>${esc(KOLTUKLAR[k])}</h2><p class="muted">Araba ${esc(PARK[D.park])} tarafında. Nereden bineceksin?</p>
+      <form id="kF"><div class="chips">${BINIS[D.park].map(b => `<label><input type="radio" name="binis" value="${b}" required>${b}</label>`).join('')}</div>
+      <p class="err" id="kErr"></p><button class="btn" id="ayirB">Koltuğu ayır</button></form>`;
+    $('kF').onsubmit = async e => {
+      e.preventDefault();
+      $('ayirB').disabled = true;
+      try {
+        const r = await rpc('rezerve_et', { p_sicil: cred.sicil, p_pin: cred.pin, p_koltuk: k, p_binis: new FormData($('kF')).get('binis') });
+        if (!r.ok) { $('kErr').textContent = r.hata; $('ayirB').disabled = false; yukle(); return; }
+        $('koltuk').close(); toast('Koltuk senin.'); yukle();
+      } catch (er) { $('kErr').textContent = er.message; $('ayirB').disabled = false; }
+    };
+  }
+  ac('koltuk');
 }
 
-function ac(k) {
-  secili = k;
-  $('dlgBaslik').textContent = KOLTUKLAR[k];
-  $('dlgGun').textContent = new Date(gun + 'T12:00').toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
-  for (const f of ['ad', 'soyad', 'sicil']) $(f).value = kayit[f] || '';
-  $('err').textContent = '';
-  $('dlg').showModal();
+function hesapCiz(not) {
+  const ic = $('hesapIc');
+  if (D?.ben) {
+    const msg = { bekliyor: 'Kaydın şoföre gitti. Onaylayınca koltuk ayırabilirsin.', red: 'Kaydın onaylanmadı.', onayli: 'Onaylı yolcusun.' }[D.ben.durum];
+    ic.innerHTML = `<h2>${esc(D.ben.ad)} ${esc(D.ben.soyad)}</h2><p class="muted">Sicil ${esc(cred.sicil)} · ${msg}</p><button class="btn ghost" id="cikB">Çıkış yap</button>`;
+    $('cikB').onclick = () => { cred = null; yaz('abbas-hesap', null); $('hesap').close(); yukle(); };
+    return;
+  }
+  const k = sekme === 'kayit';
+  ic.innerHTML = `<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="${k}" data-s="kayit">Kayıt ol</button><button type="button" role="tab" aria-selected="${!k}" data-s="giris">Giriş yap</button></div>
+    ${not ? `<p class="muted" style="margin-top:8px">${esc(not)}</p>` : ''}
+    <form id="hF">${k ? `<label class="f" for="hAd">Ad</label><input id="hAd" autocomplete="given-name" required maxlength="40">
+      <label class="f" for="hSoyad">Soyad</label><input id="hSoyad" autocomplete="family-name" required maxlength="40">` : ''}
+      <label class="f" for="hSicil">Sicil no</label><input id="hSicil" required maxlength="20" pattern="[0-9A-Za-z\\-]+" autocomplete="username">
+      <label class="f" for="hPin">Şifre${k ? ' (en az 4 karakter, sen belirle)' : ''}</label><input id="hPin" type="password" required minlength="4" autocomplete="${k ? 'new-password' : 'current-password'}">
+      <p class="err" id="hErr"></p><button class="btn" id="hB">${k ? 'Kayıt ol' : 'Giriş yap'}</button></form>`;
+  ic.querySelector('.tabs').onclick = e => { const s = e.target.dataset.s; if (s) { sekme = s; hesapCiz(); } };
+  $('hF').onsubmit = async e => {
+    e.preventDefault();
+    const c = { sicil: $('hSicil').value.trim().toUpperCase(), pin: $('hPin').value };
+    $('hB').disabled = true; $('hErr').textContent = '';
+    try {
+      if (k) {
+        const r = await rpc('kayit_ol', { p_ad: $('hAd').value, p_soyad: $('hSoyad').value, p_sicil: c.sicil, p_pin: c.pin });
+        if (!r.ok) throw new Error(r.hata);
+      }
+      D = await rpc('durum', { p_sicil: c.sicil, p_pin: c.pin });
+      cred = c; yaz('abbas-hesap', c); ciz();
+      $('hesap').close();
+      toast(k ? 'Kaydın şoföre gitti, onay bekleniyor.' : `Hoş geldin ${D.ben.ad}.`);
+    } catch (er) { $('hErr').textContent = er.message === 'giris' ? 'Sicil ya da şifre yanlış.' : er.message; $('hB').disabled = false; }
+  };
 }
-$('vazgec').onclick = () => $('dlg').close();
-$('frm').onsubmit = async e => {
+$('hesapBtn').onclick = () => { hesapCiz(); ac('hesap'); };
+
+// Sohbet
+function mesajEkle(list) {
+  const box = $('msgs');
+  const benim = D?.ben ? `${D.ben.ad} ${D.ben.soyad[0]}.` : '';
+  for (const m of list) {
+    if (m.id <= sonId) continue;
+    sonId = m.id; $('bosChat')?.remove();
+    const d = document.createElement('div');
+    d.className = 'm' + (m.sofor ? ' sofor' : '') + (!m.sofor && m.isim === benim ? ' ben' : '');
+    const b = document.createElement('b'); b.textContent = m.isim;
+    const p = document.createElement('div'); p.textContent = m.metin;
+    const t = document.createElement('time'); t.textContent = new Date(m.zaman).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+    d.append(b, p, t); box.appendChild(d);
+  }
+  if (list.length) box.scrollTop = box.scrollHeight;
+  sonGor = Math.max(sonGor, sonId); yaz('abbas-son', sonGor); $('dot').hidden = true;
+}
+async function chatYukle() {
+  if (!onayli()) return;
+  try { mesajEkle(await rpc('mesajlar', { p_sicil: cred.sicil, p_pin: cred.pin, p_son: sonId })); } catch {}
+}
+$('chatBtn').onclick = () => {
+  if (!onayli()) { toast(D?.ben ? 'Sohbet onaylı yolculara açık.' : 'Sohbet için önce kayıt ol.'); return; }
+  ac('chat'); chatYukle();
+};
+$('chatX').onclick = () => $('chat').close();
+$('sendF').onsubmit = async e => {
   e.preventDefault();
-  const v = { ad: $('ad').value.trim(), soyad: $('soyad').value.trim(), sicil: $('sicil').value.trim().toUpperCase() };
-  $('ayir').disabled = true; $('err').textContent = '';
-  try {
-    const r = await rpc('rezerve_et', { p_gun: gun, p_koltuk: secili, p_ad: v.ad, p_soyad: v.soyad, p_sicil: v.sicil });
-    if (!r.ok) { $('err').textContent = r.hata; yukle(); return; }
-    Object.assign(kayit, v);
-    try { localStorage.setItem('ibiza-ben', JSON.stringify(kayit)); } catch {}
-    $('dlg').close(); yukle();
-  } catch (er) { $('err').textContent = er.message; }
-  finally { $('ayir').disabled = false; }
+  const t = $('msgIn').value.trim(); if (!t) return;
+  $('sendB').disabled = true;
+  try { const r = await rpc('mesaj_yaz', { p_sicil: cred.sicil, p_pin: cred.pin, p_metin: t }); if (!r.ok) toast(r.hata); else { $('msgIn').value = ''; await chatYukle(); } }
+  catch (er) { toast(er.message); }
+  $('sendB').disabled = false; $('msgIn').focus();
 };
 
-async function iptal() {
-  $('iptal').disabled = true;
-  try { await rpc('iptal_et', { p_gun: gun, p_sicil: kayit.sicil }); } catch (e) { $('durum').textContent = e.message; }
-  yukle();
-}
-
-// Başkası ayırınca görünsün: sekme açıkken 20 sn'de bir, sekmeye dönünce hemen.
-setInterval(() => document.visibilityState === 'visible' && !$('dlg').open && yukle(), 20000);
+const acik = () => [...document.querySelectorAll('dialog')].some(d => d.open && d.id !== 'chat');
+setInterval(() => document.visibilityState === 'visible' && !acik() && yukle(), 15000);
+setInterval(() => document.visibilityState === 'visible' && $('chat').open && chatYukle(), 4000);
 document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && yukle());
 yukle();
 }

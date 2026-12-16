@@ -11,7 +11,7 @@ async function rpc(fn, args) {
     body: JSON.stringify(args)
   });
   const j = await r.json().catch(() => null);
-  if (!r.ok) throw new Error(j?.message === 'yetkisiz' ? 'yetkisiz' : 'Sunucuya ulaşılamadı, tekrar dene.');
+  if (!r.ok) throw new Error(['yetkisiz', 'giris'].includes(j?.message) ? j.message : 'Sunucuya ulaşılamadı, tekrar dene.');
   return j;
 }
 

@@ -4,81 +4,102 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Ibiza yönetici paneli</title>
+<meta name="theme-color" content="#121316">
+<title>Yolcudur Abbas · şoför paneli</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121417);--card:light-dark(#fff,#1c1f24);--ink:light-dark(#16181b,#eef0f2);--mute:light-dark(#62666c,#9aa0a7);--line:light-dark(#dcdde0,#2c3037);--red:#d0142c;--free:light-dark(#1f8a4c,#3ccf7a)}
+:root{color-scheme:dark;--bg:#121316;--card:#1d1f24;--card2:#26292f;--ink:#f3f3ef;--mute:#9a9ea6;--line:#33363d;--amber:#ffc21a;--free:#2fbf71}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
-main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:34px;line-height:1.05;font-weight:800;margin:4px 0 6px}
-h2{font-size:20px;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+h1{margin:0;font:400 clamp(30px,6vw,44px)/1 Anton,Impact,sans-serif;color:var(--amber);text-transform:uppercase}
+h2{margin:0 0 10px;font-size:20px}
 .mute{color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:18px}
-.day{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
-.day.kapali{border-style:dashed;opacity:.85}
-.day header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.cnt{font-weight:800;font-size:18px}
-.cnt.full{color:var(--red)}
-ul{list-style:none;margin:10px 0 0;padding:0}
-li{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0;min-height:52px}
-li .k{font-weight:600;width:84px;flex:none;font-size:14px}
-li .p{flex:1;font-size:15px;line-height:1.3}
-li .p small{color:var(--mute);display:block}
-li .bos{color:var(--free);font-weight:600}
-button,.btn{min-height:44px;padding:0 14px;border-radius:10px;font:600 15px Figtree,sans-serif;cursor:pointer;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
-button.red{background:var(--red);border-color:var(--red);color:#fff}
-button:focus-visible,input:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
-input{min-height:44px;font:16px Figtree,sans-serif;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
-.login{max-width:380px;margin:12vh auto 0;background:var(--card);padding:24px;border-radius:16px;border:1.5px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+button{min-height:44px;padding:0 14px;border-radius:12px;font:700 15px Figtree,sans-serif;cursor:pointer;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+button.amber{background:var(--amber);border-color:var(--amber);color:#1a1300}
+button.green{background:var(--free);border-color:var(--free);color:#06240f}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5aa2ff;outline-offset:2px}
+input,select{min-height:44px;font:16px Figtree,sans-serif;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0}
+.seg button[aria-pressed=true]{background:var(--amber);color:#1a1300}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0;min-height:54px;flex-wrap:wrap}
+li .p{flex:1;line-height:1.3;min-width:150px}
+li .p small{display:block;color:var(--mute)}
+li .k{font-weight:700;width:80px;flex:none;font-size:14px;color:var(--mute)}
+.bos{color:var(--free);font-weight:700}
+.tag{display:inline-block;padding:1px 8px;border-radius:8px;background:#ffc21a26;color:var(--amber);font-size:13px;font-weight:700}
+.badge{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--amber);color:#1a1300;font-size:14px;margin-left:6px;padding:0 6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row input{flex:1;width:auto;min-width:140px}
+.err{color:#ff7a6b;font-weight:600;min-height:1.4em;margin:8px 0 0}
+.sub{font-size:14px;font-weight:700;color:var(--mute);margin:14px 0 2px}
+#msgs{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px 8px}
+.m{max-width:85%;padding:8px 12px;border-radius:16px 16px 16px 4px;background:var(--card2);align-self:flex-start;overflow-wrap:anywhere}
+.m b{display:block;font-size:12px;color:var(--mute)}
+.m time{display:block;font-size:11px;color:var(--mute);text-align:end}
+.m.sofor{align-self:flex-end;background:#3a3220;border-radius:16px 16px 4px 16px}
+.m.sofor b{color:var(--amber)}
+.login{max-width:380px;margin:14vh auto 0}
 .login button{width:100%;margin-top:12px}
-.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
-.foot{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.foot input{flex:1;min-width:140px}
-.err{color:var(--red);font-weight:600;min-height:1.5em}
-dialog{border:0;border-radius:18px;padding:22px 20px;width:min(420px,92vw);background:var(--card);color:var(--ink)}
-dialog::backdrop{background:#0008}
+dialog{border:0;border-radius:20px;padding:20px;width:min(420px,92vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#000a}
 label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
-.row{display:flex;gap:10px;margin-top:16px}.row button{flex:1}
-section.ayar{margin-top:28px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px}
 </style>
 </head>
 <body>
 <main>
-  <div id="giris" class="login">
-    <h1>Yönetici</h1>
+  <div id="giris" class="card login">
+    <h1>Şoför paneli</h1>
     <form id="gf"><label for="sifre">Şifre</label><input id="sifre" type="password" autocomplete="current-password" required>
-    <p class="err" id="gerr"></p><button class="red">Giriş</button></form>
+    <p class="err" id="gerr"></p><button class="amber">Giriş</button></form>
   </div>
 
   <div id="panel" hidden>
-    <h1>Ibiza · bugün</h1>
-    <p class="mute" id="ozet"></p>
-    <div class="bar">
-      <button id="yenile">Yenile</button>
-      <button id="kopya">Arkadaş linkini kopyala</button>
-      <button id="cikis">Çıkış</button>
-      <span class="mute" id="msg" role="status"></span>
+    <div class="top"><h1>Yolcudur Abbas</h1>
+      <div class="bar"><button id="yenile">Yenile</button><button id="kopya">Yolcu linkini kopyala</button><button id="cikis">Çıkış</button></div></div>
+    <p class="mute" id="msg" role="status" style="margin:6px 0 0"></p>
+    <div class="grid">
+      <section class="card">
+        <h2 id="bugunBaslik">Bugün</h2>
+        <p class="sub" style="margin-top:0">Araba nerede park etti?</p>
+        <div class="seg" id="park"><button data-p="cargo">Cargo</button><button data-p="otopark">Otopark</button></div>
+        <p class="mute" id="parkNot" style="font-size:14px;margin:6px 0 0"></p>
+        <p class="sub">Koltuklar <span id="say"></span></p>
+        <ul id="koltuklar"></ul>
+        <div class="row" id="gunRow"></div>
+      </section>
+      <section class="card">
+        <h2>Kayıtlar <span id="bekBadge"></span></h2>
+        <div id="uyeler"></div>
+      </section>
+      <section class="card">
+        <h2>Sohbet</h2>
+        <div id="msgs"></div>
+        <form class="row" id="sendF" style="margin-top:6px"><input id="msgIn" maxlength="500" autocomplete="off" placeholder="Yolculara yaz" aria-label="Mesaj"><button class="amber">Gönder</button></form>
+      </section>
+      <section class="card">
+        <h2>Panel şifresi</h2>
+        <form id="sf" class="row"><input id="yeni" type="password" autocomplete="new-password" minlength="8" placeholder="Yeni şifre (en az 8)" required aria-label="Yeni şifre"><button>Değiştir</button></form>
+        <p class="err" id="serr"></p>
+      </section>
     </div>
-    <div class="grid" id="grid"></div>
-
-    <section class="ayar">
-      <h2>Şifre değiştir</h2>
-      <form id="sf" class="foot"><input id="yeni" type="password" autocomplete="new-password" minlength="8" placeholder="Yeni şifre (en az 8)" required><button>Kaydet</button></form>
-      <p class="err" id="serr"></p>
-    </section>
   </div>
 </main>
 
 <dialog id="dlg">
   <form id="ef">
     <h2 id="eb">Koltuğa ekle</h2>
-    <label for="ead">Ad</label><input id="ead" required maxlength="40">
-    <label for="esoyad">Soyad</label><input id="esoyad" required maxlength="40">
-    <label for="esicil">Sicil no</label><input id="esicil" required maxlength="20">
+    <label for="eUye">Yolcu</label><select id="eUye" required></select>
+    <label for="eBinis">Biniş</label><select id="eBinis" required></select>
     <p class="err" id="eerr"></p>
-    <div class="row"><button type="button" id="evaz">Vazgeç</button><button class="red">Ekle</button></div>
+    <div class="row"><button type="button" id="evaz" style="flex:1">Vazgeç</button><button class="amber" style="flex:1">Ekle</button></div>
   </form>
 </dialog>
 
@@ -86,65 +107,108 @@ section.ayar{margin-top:28px;background:var(--card);border:1.5px solid var(--lin
 <script>
 {
 const $ = id => document.getElementById(id);
-let sifre = sessionStorage.getItem('ibiza-admin') || '', ekle = null;
-const gs = gunler(1);
+const BINIS = { cargo: ['Cargo', 'Yönetim', 'Rudder'], otopark: ['Otopark', 'Güvenlik'] };
+let sifre = sessionStorage.getItem('abbas-admin') || '', D = null, ekle = null, sonId = 0;
+const saat = z => new Date(z).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
 
 async function yukle() {
-  $('msg').textContent = 'Yükleniyor…';
   try {
-    const d = await rpc('admin_liste', { p_sifre: sifre, p_bas: gunKey(gs[0]), p_bit: gunKey(gs[6]) });
+    D = await rpc('admin_liste', { p_sifre: sifre });
     $('giris').hidden = true; $('panel').hidden = false;
-    ciz(d); $('msg').textContent = 'Güncellendi ' + new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+    ciz(); chat();
+    $('msg').textContent = 'Güncellendi ' + saat(new Date());
   } catch (e) {
-    if (e.message === 'yetkisiz') { sifre = ''; sessionStorage.removeItem('ibiza-admin'); $('panel').hidden = true; $('giris').hidden = false; $('gerr').textContent = 'Şifre yanlış.'; }
+    if (e.message === 'yetkisiz') { sifre = ''; sessionStorage.removeItem('abbas-admin'); $('panel').hidden = true; $('giris').hidden = false; $('gerr').textContent = 'Şifre yanlış.'; }
     else $('msg').textContent = e.message;
   }
 }
 
-function ciz(d) {
-  let top = 0;
-  $('grid').innerHTML = gs.map((g, i) => {
-    const k = gunKey(g), rz = d.rezervasyonlar.filter(r => r.gun === k), kap = d.kapali.find(x => x.gun === k);
-    top += rz.length;
-    const satir = Object.entries(KOLTUKLAR).map(([kk, ad]) => {
-      const r = rz.find(x => x.koltuk === kk);
-      return `<li><span class="k">${ad}</span>${r
-        ? `<span class="p">${esc(r.ad)} ${esc(r.soyad)}<small>Sicil ${esc(r.sicil)} · ${new Date(r.olusturma).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</small></span><button data-iptal="${r.id}" aria-label="${esc(r.ad)} rezervasyonunu iptal et">İptal</button>`
-        : `<span class="p bos">Boş</span><button data-ekle="${k}|${kk}">Ekle</button>`}</li>`;
-    }).join('');
-    return `<article class="day${kap ? ' kapali' : ''}"><header><h2>${i === 0 ? 'Bugün, ' : ''}${g.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' })}</h2><span class="cnt${rz.length === 4 ? ' full' : ''}">${rz.length}/4</span></header>
-      ${kap ? `<p class="mute" style="margin:6px 0 0">Araba gitmiyor${kap.aciklama ? ': ' + esc(kap.aciklama) : ''}</p>` : ''}
-      <ul>${satir}</ul>
-      <div class="foot">${kap ? `<button data-ac="${k}">Günü aç</button>` : `<input id="not-${k}" placeholder="Not (ör. izinliyim)" maxlength="80" aria-label="Kapatma notu"><button data-kapat="${k}">Günü kapat</button>`}</div></article>`;
+function ciz() {
+  $('bugunBaslik').textContent = 'Bugün, ' + new Date(D.gun + 'T12:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
+  for (const b of $('park').children) b.setAttribute('aria-pressed', b.dataset.p === D.park);
+  $('parkNot').textContent = 'Yolcuların seçenekleri: ' + BINIS[D.park].join(', ');
+  const rz = D.rezervasyonlar;
+  $('say').textContent = `${rz.length}/4`;
+  $('koltuklar').innerHTML = Object.entries(KOLTUKLAR).map(([k, ad]) => {
+    const r = rz.find(x => x.koltuk === k);
+    return `<li><span class="k">${ad}</span>${r
+      ? `<span class="p">${esc(r.ad)} ${esc(r.soyad)} ${r.binis ? `<span class="tag">${esc(r.binis)}</span>` : ''}<small>Sicil ${esc(r.sicil)} · ${saat(r.olusturma)}</small></span><button data-iptal="${r.id}">İptal</button>`
+      : `<span class="p bos">Boş</span><button data-ekle="${k}">Ekle</button>`}</li>`;
   }).join('');
-  $('ozet').textContent = `${top} rezervasyon · ${4 - top} boş koltuk`;
+  $('gunRow').innerHTML = D.kapali
+    ? `<span class="p mute" style="flex:1">Bugün kapalı${D.aciklama ? ': ' + esc(D.aciklama) : ''}</span><button data-ac="1">Günü aç</button>`
+    : `<input id="not" placeholder="Not (ör. bugün gitmiyorum)" maxlength="80" aria-label="Kapatma notu"><button data-kapat="1">Bugünü kapat</button>`;
+  const u = D.uyeler, grup = d => u.filter(x => x.durum === d);
+  const bek = grup('bekliyor');
+  $('bekBadge').innerHTML = bek.length ? `<span class="badge">${bek.length}</span>` : '';
+  const liste = (baslik, arr, btn) => arr.length ? `<p class="sub">${baslik}</p><ul>${arr.map(x => `<li><span class="p">${esc(x.ad)} ${esc(x.soyad)}<small>Sicil ${esc(x.sicil)} · ${new Date(x.olusturma).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' })}</small></span>${btn(x)}</li>`).join('')}</ul>` : '';
+  $('uyeler').innerHTML = (liste('Onay bekleyen', bek, x => `<button class="green" data-uye="${esc(x.sicil)}" data-d="onayli">Onayla</button><button data-uye="${esc(x.sicil)}" data-d="red">Reddet</button>`)
+    + liste('Onaylı yolcular', grup('onayli'), x => `<button data-uye="${esc(x.sicil)}" data-d="sil">Sil</button>`)
+    + liste('Reddedilen', grup('red'), x => `<button data-uye="${esc(x.sicil)}" data-d="onayli">Onayla</button><button data-uye="${esc(x.sicil)}" data-d="sil">Sil</button>`))
+    || '<p class="mute">Henüz kayıt yok. Yolcu linkini paylaş, kayıtlar buraya düşer.</p>';
 }
 
-$('grid').onclick = async e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const ds = b.dataset;
-  if (ds.ekle) { ekle = ds.ekle.split('|'); $('eb').textContent = `${KOLTUKLAR[ekle[1]]} · ${new Date(ekle[0] + 'T12:00').toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'short' })}`; $('ef').reset(); $('eerr').textContent = ''; $('dlg').showModal(); return; }
-  b.disabled = true;
-  try {
-    if (ds.iptal) await rpc('admin_iptal', { p_sifre: sifre, p_id: +ds.iptal });
-    if (ds.kapat) await rpc('admin_gun', { p_sifre: sifre, p_gun: ds.kapat, p_kapali: true, p_aciklama: $('not-' + ds.kapat).value.trim() });
-    if (ds.ac) await rpc('admin_gun', { p_sifre: sifre, p_gun: ds.ac, p_kapali: false, p_aciklama: '' });
-  } catch (er) { $('msg').textContent = er.message; }
+async function islem(fn, args) {
+  try { const r = await rpc(fn, { p_sifre: sifre, ...args }); if (r && r.ok === false) $('msg').textContent = r.hata; }
+  catch (e) { $('msg').textContent = e.message; }
   yukle();
-};
-
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !$('panel').contains(b)) return;
+  const d = b.dataset;
+  if (d.p) return islem('admin_park', { p_yer: d.p });
+  if (d.iptal) return islem('admin_iptal', { p_id: +d.iptal });
+  if (d.kapat) return islem('admin_gun', { p_kapali: true, p_aciklama: $('not').value.trim() });
+  if (d.ac) return islem('admin_gun', { p_kapali: false, p_aciklama: '' });
+  if (d.uye) {
+    if (d.d === 'sil' && b.textContent !== 'Emin misin?') { b.textContent = 'Emin misin?'; return; }
+    return islem('admin_uye', { p_sicil: d.uye, p_durum: d.d });
+  }
+  if (d.ekle) {
+    const on = D.uyeler.filter(x => x.durum === 'onayli' && !D.rezervasyonlar.some(r => r.sicil === x.sicil));
+    if (!on.length) { $('msg').textContent = 'Eklenecek onaylı yolcu yok.'; return; }
+    ekle = d.ekle; $('eb').textContent = KOLTUKLAR[ekle] + ' · ekle';
+    $('eUye').innerHTML = on.map(x => `<option value="${esc(x.sicil)}">${esc(x.ad)} ${esc(x.soyad)} (${esc(x.sicil)})</option>`).join('');
+    $('eBinis').innerHTML = BINIS[D.park].map(x => `<option>${x}</option>`).join('');
+    $('eerr').textContent = ''; $('dlg').showModal();
+  }
+});
 $('ef').onsubmit = async e => {
   e.preventDefault();
   try {
-    const r = await rpc('admin_rezerve', { p_sifre: sifre, p_gun: ekle[0], p_koltuk: ekle[1], p_ad: $('ead').value, p_soyad: $('esoyad').value, p_sicil: $('esicil').value });
+    const r = await rpc('admin_rezerve', { p_sifre: sifre, p_koltuk: ekle, p_sicil: $('eUye').value, p_binis: $('eBinis').value });
     if (!r.ok) { $('eerr').textContent = r.hata; return; }
     $('dlg').close(); yukle();
   } catch (er) { $('eerr').textContent = er.message; }
 };
 $('evaz').onclick = () => $('dlg').close();
 
-$('gf').onsubmit = e => { e.preventDefault(); sifre = $('sifre').value; $('gerr').textContent = ''; sessionStorage.setItem('ibiza-admin', sifre); yukle(); };
-$('cikis').onclick = () => { sessionStorage.removeItem('ibiza-admin'); location.reload(); };
+async function chat() {
+  try {
+    const list = await rpc('admin_mesajlar', { p_sifre: sifre, p_son: sonId });
+    const box = $('msgs');
+    for (const m of list) {
+      if (m.id <= sonId) continue; sonId = m.id;
+      const d = document.createElement('div'); d.className = 'm' + (m.sofor ? ' sofor' : '');
+      const b = document.createElement('b'); b.textContent = m.isim;
+      const p = document.createElement('div'); p.textContent = m.metin;
+      const t = document.createElement('time'); t.textContent = saat(m.zaman);
+      d.append(b, p, t); box.appendChild(d);
+    }
+    if (list.length) box.scrollTop = box.scrollHeight;
+    if (!box.children.length) box.innerHTML = '<p class="mute" style="margin:auto">Henüz mesaj yok.</p>';
+    else box.querySelector('p.mute')?.remove();
+  } catch {}
+}
+$('sendF').onsubmit = async e => {
+  e.preventDefault();
+  const t = $('msgIn').value.trim(); if (!t) return;
+  try { const r = await rpc('admin_mesaj', { p_sifre: sifre, p_metin: t }); if (r.ok) { $('msgIn').value = ''; chat(); } else $('msg').textContent = r.hata; }
+  catch (er) { $('msg').textContent = er.message; }
+};
+
+$('gf').onsubmit = e => { e.preventDefault(); sifre = $('sifre').value; $('gerr').textContent = ''; sessionStorage.setItem('abbas-admin', sifre); yukle(); };
+$('cikis').onclick = () => { sessionStorage.removeItem('abbas-admin'); location.reload(); };
 $('yenile').onclick = yukle;
 $('kopya').onclick = async () => {
   const link = new URL('./', location.href).href;
@@ -155,12 +219,14 @@ $('sf').onsubmit = async e => {
   try {
     const r = await rpc('admin_sifre', { p_sifre: sifre, p_yeni: $('yeni').value });
     if (!r.ok) { $('serr').textContent = r.hata; return; }
-    sifre = $('yeni').value; sessionStorage.setItem('ibiza-admin', sifre); $('yeni').value = ''; $('serr').textContent = 'Şifre değişti.';
+    sifre = $('yeni').value; sessionStorage.setItem('abbas-admin', sifre); $('yeni').value = ''; $('serr').textContent = 'Şifre değişti.';
   } catch (er) { $('serr').textContent = er.message; }
 };
 
 if (sifre) yukle();
-setInterval(() => sifre && document.visibilityState === 'visible' && !$('dlg').open && !document.activeElement?.id?.startsWith('not-') && yukle(), 30000);
+const yaziyor = () => ['not', 'msgIn', 'yeni'].includes(document.activeElement?.id) || $('dlg').open;
+setInterval(() => sifre && document.visibilityState === 'visible' && !yaziyor() && yukle(), 20000);
+setInterval(() => sifre && document.visibilityState === 'visible' && !$('panel').hidden && chat(), 5000);
 }
 </script>
 </body>
