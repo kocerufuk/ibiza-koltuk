@@ -25,7 +25,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system
 .radyo button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;min-height:32px;padding:0 10px 0 5px;display:flex;align-items:center;gap:4px;white-space:nowrap}
 .radyo #rOyna{padding:0 0 0 9px}.radyo svg{width:14px;height:14px;fill:currentColor}
 .radyo.acik{border-color:#ffc21a66}.radyo.acik #rOyna{color:var(--amber)}
-.car{position:relative;z-index:1;height:min(100% - 12px,calc(92vw * 2.133),760px);aspect-ratio:1310/2630;container-type:size}
+.car{position:relative;z-index:1;height:min(100% - 12px,calc(92vw * var(--hk,2.133)),760px);aspect-ratio:var(--oran,1310/2630);container-type:size}
+.car.kapisiz .kapi{display:none}
 .foto{position:absolute;inset:0;width:100%;height:100%;display:block;
   -webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 5%,#000 95%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 5%,#000 95%,#0000);mask-composite:intersect}
 /* Koltuklar: SVG'deki deri koltuğun üstünde şeffaf düğme; dolu koltukta yolcu, altta isim etiketi */
@@ -116,7 +117,7 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
 <body>
 <div class="app">
   <div class="stage"><div class="ust"><span class="chip" id="tarih"></span><span class="chip radyo" id="radyo"><button id="rOyna" aria-label="Radyoyu aç"></button><button id="rAd" aria-label="Sonraki istasyon">Radyo</button></span><span class="chip" id="parkChip"></span><audio id="rSes" preload="none"></audio></div><div class="car" id="car">
-    <img class="foto" src="araba.jpg?v=4" alt="Yeşil Lamborghini, üstten">
+    <img class="foto" alt="">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="kure" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient></defs></svg>
     <div class="kapi sol" id="kapi-on-sol" style="left:13.05%;top:31.91%;width:14.99%;height:18.07%"><div class="kanat"><img src="araba.jpg?v=4" alt="" style="width:667.11%;left:-87.06%;top:-176.59%"></div></div><div class="kapi sag" id="kapi-on-sag" style="left:71.96%;top:31.91%;width:14.99%;height:18.07%"><div class="kanat"><img src="araba.jpg?v=4" alt="" style="width:667.11%;left:-480.05%;top:-176.59%"></div></div><div class="kapi sol" id="kapi-ark-sol" style="left:12.72%;top:50.18%;width:15.55%;height:18.27%"><div class="kanat"><img src="araba.jpg?v=4" alt="" style="width:643.09%;left:-81.80%;top:-274.66%"></div></div><div class="kapi sag" id="kapi-ark-sag" style="left:71.72%;top:50.18%;width:15.55%;height:18.27%"><div class="kanat"><img src="araba.jpg?v=4" alt="" style="width:643.09%;left:-461.22%;top:-274.66%"></div></div>
   </div>
@@ -142,7 +143,7 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
 {
 const $ = id => document.getElementById(id);
 // Şoför (sen): üstten görünüş; kollar direksiyonda, başta taç. Yüz katmanı yalnız ekrana bakınca açılır.
-const BEN = `<div class="seat sofor" role="img" aria-label="Şoför" style="left:27.48%;top:38.78%;width:18.47%;height:15.59%"><svg class="ben" viewBox="0 0 46 78" overflow="visible" aria-hidden="true">
+const BEN = `<div class="seat sofor" id="sofor" role="img" aria-label="Şoför"><svg class="ben" viewBox="0 0 46 78" overflow="visible" aria-hidden="true">
 <defs><clipPath id="kafaKes"><circle cx="23" cy="60" r="9"/></clipPath><linearGradient id="altin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffc21a"/><stop offset="1" stop-color="#a86a00"/></linearGradient>
 <linearGradient id="kot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a3d"/><stop offset=".35" stop-color="#34445f"/><stop offset="1" stop-color="#2b3850"/></linearGradient></defs>
 <ellipse cx="23" cy="50" rx="19" ry="22" fill="#000" opacity=".35"/>
@@ -154,7 +155,24 @@ const BEN = `<div class="seat sofor" role="img" aria-label="Şoför" style="left
 <g class="kafa"><g fill="#c48d68"><ellipse cx="13.8" cy="60.5" rx="1.7" ry="2.6"/><ellipse cx="32.2" cy="60.5" rx="1.7" ry="2.6"/></g>
 <g clip-path="url(#kafaKes)"><circle cx="23" cy="60" r="9" fill="#d6a07a"/><circle cx="23" cy="62.3" r="9.5" fill="#2b1d14"/><path d="M17 56 Q23 53 29 56M16 60 Q23 57 30 60M18 64 Q23 62 28 64" stroke="#4a3426" stroke-width=".7" fill="none"/><circle cx="23" cy="60" r="9" fill="url(#kure)"/></g>
 <g><circle cx="23" cy="61" r="6.6" fill="none" stroke="url(#altin)" stroke-width="2"/><g fill="#ffe27a" stroke="#6e4a00" stroke-width=".4"><circle cx="23" cy="54.4" r="1.3"/><circle cx="29.3" cy="59" r="1.3"/><circle cx="26.9" cy="66.3" r="1.3"/><circle cx="19.1" cy="66.3" r="1.3"/><circle cx="16.7" cy="59" r="1.3"/></g></g></g></g></svg></div>`;
-const YER = { on: [54.87, 41.55, 16.92, 11.24], arka_sol: [28.84, 56.8, 14.75, 11.65], arka_orta: [43.59, 56.8, 13.71, 11.65], arka_sag: [57.3, 56.8, 14.1, 11.65] };
+// Araçlar: gün gün sırayla değişir. Konumlar görselin yüzdesi: [sol, üst, en, boy]
+const ARACLAR = [
+  { ad: 'Yeşil Lamborghini, üstten', foto: 'araba.jpg?v=4', oran: '1310/2630', hk: 2.133, kapi: true, sofor: [27.48, 38.78, 18.47, 15.59],
+    yer: { on: [54.87, 41.55, 16.92, 11.24], arka_sol: [28.84, 56.8, 14.75, 11.65], arka_orta: [43.59, 56.8, 13.71, 11.65], arka_sag: [57.3, 56.8, 14.1, 11.65] } },
+  { ad: 'Uzay gemisi, üstten', foto: 'uzay.jpg?v=1', oran: '1162/1958', hk: 1.788, kapi: false, sofor: [32.57, 36.25, 12.4, 13.9],
+    yer: { on: [56.18, 38.75, 11.45, 10], arka_sol: [28.55, 55.83, 11.58, 12.22], arka_orta: [43.95, 55.83, 12.1, 12.22], arka_sag: [59.74, 55.83, 11.32, 12.22] } },
+];
+let YER = ARACLAR[0].yer, arac = null;
+function aracKur(gun) {
+  const a = ARACLAR[Math.round(Date.parse(gun) / 864e5) % ARACLAR.length];
+  if (a === arac) return;
+  arac = a; YER = a.yer;
+  const car = $('car'), f = car.querySelector('.foto');
+  car.style.setProperty('--oran', a.oran); car.style.setProperty('--hk', a.hk);
+  car.classList.toggle('kapisiz', !a.kapi);
+  f.src = a.foto; f.alt = a.ad;
+  const [x, y, w, h] = a.sofor; $('sofor').style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
+}
 const KAPI = { on: 'on-sag', arka_sol: 'ark-sol', arka_orta: 'ark-sag', arka_sag: 'ark-sag' };
 const RENK = { on: ['#3b2416', '#7a2e2e'], arka_sol: ['#141414', '#2c4a7a'], arka_orta: ['#6b4a2a', '#555a60'], arka_sag: ['#1d1d1d', '#2e6b4f'] }; // [saç, gömlek]
 const KISI = (k, gir) => { const [s, g] = RENK[k]; return `<svg class="kisi${gir ? ' gir' : ''}" style="--dx:${KAPI[k].endsWith('sol') ? -90 : 90}%" viewBox="0 0 40 50" aria-hidden="true">
@@ -219,6 +237,7 @@ async function yukle() {
 }
 
 function ciz() {
+  aracKur(D.gun);
   const car = $('car'), dolu = Object.fromEntries(D.koltuklar.map(k => [k.koltuk, k]));
   car.classList.toggle('kapali', D.kapali);
   car.querySelectorAll('.seat:not(.sofor)').forEach(s => s.remove());
