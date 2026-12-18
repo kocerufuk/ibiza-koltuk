@@ -20,7 +20,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system
 .ust{position:absolute;z-index:4;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
 .chip{padding:6px 11px;border-radius:999px;background:#0e0f11b8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff17;font:600 13px/1.2 Figtree,sans-serif;color:#e9e9e4}
 .chip b{font-weight:800;color:var(--amber)}
+#parkChip{display:flex;align-items:center;gap:4px}#parkChip svg{width:14px;height:14px;color:var(--amber)}
 .ust .chip{white-space:nowrap;flex:none}.ust .radyo{flex:0 1 auto;min-width:0}.radyo #rAd{display:block;line-height:32px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#aracBtn{pointer-events:auto;flex:none;display:grid;place-items:center;width:34px;padding:0;cursor:pointer}#aracBtn svg{width:18px;height:18px}
+.araclar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.araclar button{display:grid;gap:8px;justify-items:center;padding:8px 8px 10px;border:2px solid transparent;border-radius:16px;background:var(--card2);color:var(--ink);font:700 15px Figtree,sans-serif;cursor:pointer}
+.araclar img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+.araclar button[aria-pressed="true"]{border-color:var(--amber)}
 .radyo{pointer-events:auto;display:flex;align-items:center;gap:2px;padding:0;overflow:hidden}
 .radyo button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;min-height:32px;padding:0 10px 0 5px;display:flex;align-items:center;gap:4px;white-space:nowrap}
 .radyo #rOyna{padding:0 0 0 9px}.radyo svg{width:14px;height:14px;fill:currentColor}
@@ -116,7 +122,7 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
 </head>
 <body>
 <div class="app">
-  <div class="stage"><div class="ust"><span class="chip" id="tarih"></span><span class="chip radyo" id="radyo"><button id="rOyna" aria-label="Radyoyu aç"></button><button id="rAd" aria-label="Sonraki istasyon">Radyo</button></span><span class="chip" id="parkChip"></span><audio id="rSes" preload="none"></audio></div><div class="car" id="car">
+  <div class="stage"><div class="ust"><span class="chip" id="tarih"></span><button class="chip" id="aracBtn" aria-label="Aracı değiştir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l2 6v8H5v-8z"/><path d="M5 10h14M8 14h1M15 14h1M7 18v2M17 18v2"/></svg></button><span class="chip radyo" id="radyo"><button id="rOyna" aria-label="Radyoyu aç"></button><button id="rAd" aria-label="Sonraki istasyon">Radyo</button></span><span class="chip" id="parkChip"></span><audio id="rSes" preload="none"></audio></div><div class="car" id="car">
     <img class="foto" alt="">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="kure" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient></defs></svg>
     <div class="kapi sol" id="kapi-on-sol" style="left:13.05%;top:31.91%;width:14.99%;height:18.07%"><div class="kanat"><img src="araba.jpg?v=4" alt="" style="width:667.11%;left:-87.06%;top:-176.59%"></div></div><div class="kapi sag" id="kapi-on-sag" style="left:71.96%;top:31.91%;width:14.99%;height:18.07%"><div class="kanat"><img src="araba.jpg?v=4" alt="" style="width:667.11%;left:-480.05%;top:-176.59%"></div></div><div class="kapi sol" id="kapi-ark-sol" style="left:12.72%;top:50.18%;width:15.55%;height:18.27%"><div class="kanat"><img src="araba.jpg?v=4" alt="" style="width:643.09%;left:-81.80%;top:-274.66%"></div></div><div class="kapi sag" id="kapi-ark-sag" style="left:71.72%;top:50.18%;width:15.55%;height:18.27%"><div class="kanat"><img src="araba.jpg?v=4" alt="" style="width:643.09%;left:-461.22%;top:-274.66%"></div></div>
@@ -131,6 +137,7 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
 <div id="toast" role="status"></div>
 
 <dialog id="hesap"><div class="sheet"><div class="grip"></div><div id="hesapIc"></div></div></dialog>
+<dialog id="arac"><div class="sheet"><div class="grip"></div><h2>Araç seç</h2><div class="araclar" id="aracList"></div></div></dialog>
 <dialog id="koltuk"><div class="sheet"><div class="grip"></div><div id="koltukIc"></div></div></dialog>
 <dialog id="chat"><div class="sheet">
   <div class="chathead"><h2>Sohbet</h2><button class="x" id="chatX" aria-label="Kapat">×</button></div>
@@ -155,16 +162,16 @@ const BEN = `<div class="seat sofor" id="sofor" role="img" aria-label="Şoför">
 <g class="kafa"><g fill="#c48d68"><ellipse cx="13.8" cy="60.5" rx="1.7" ry="2.6"/><ellipse cx="32.2" cy="60.5" rx="1.7" ry="2.6"/></g>
 <g clip-path="url(#kafaKes)"><circle cx="23" cy="60" r="9" fill="#d6a07a"/><circle cx="23" cy="62.3" r="9.5" fill="#2b1d14"/><path d="M17 56 Q23 53 29 56M16 60 Q23 57 30 60M18 64 Q23 62 28 64" stroke="#4a3426" stroke-width=".7" fill="none"/><circle cx="23" cy="60" r="9" fill="url(#kure)"/></g>
 <g><circle cx="23" cy="61" r="6.6" fill="none" stroke="url(#altin)" stroke-width="2"/><g fill="#ffe27a" stroke="#6e4a00" stroke-width=".4"><circle cx="23" cy="54.4" r="1.3"/><circle cx="29.3" cy="59" r="1.3"/><circle cx="26.9" cy="66.3" r="1.3"/><circle cx="19.1" cy="66.3" r="1.3"/><circle cx="16.7" cy="59" r="1.3"/></g></g></g></g></svg></div>`;
-// Araçlar: gün gün sırayla değişir. Konumlar görselin yüzdesi: [sol, üst, en, boy]
+// Araçlar: menüden seçilir, seçim bu cihazda saklanır. Konumlar görselin yüzdesi: [sol, üst, en, boy]
 const ARACLAR = [
-  { ad: 'Yeşil Lamborghini, üstten', foto: 'araba.jpg?v=4', oran: '1310/2630', hk: 2.133, kapi: true, sofor: [27.48, 38.78, 18.47, 15.59],
+  { isim: 'Lamborghini', ad: 'Yeşil Lamborghini, üstten', foto: 'araba.jpg?v=4', oran: '1310/2630', hk: 2.133, kapi: true, sofor: [27.48, 38.78, 18.47, 15.59],
     yer: { on: [54.87, 41.55, 16.92, 11.24], arka_sol: [28.84, 56.8, 14.75, 11.65], arka_orta: [43.59, 56.8, 13.71, 11.65], arka_sag: [57.3, 56.8, 14.1, 11.65] } },
-  { ad: 'Uzay gemisi, üstten', foto: 'uzay.jpg?v=1', oran: '1162/1958', hk: 1.788, kapi: false, sofor: [32.57, 36.25, 12.4, 13.9],
+  { isim: 'Uzay gemisi', ad: 'Uzay gemisi, üstten', foto: 'uzay.jpg?v=1', oran: '1162/1958', hk: 1.788, kapi: false, sofor: [32.57, 36.25, 12.4, 13.9],
     yer: { on: [56.18, 38.75, 11.45, 10], arka_sol: [28.55, 55.83, 11.58, 12.22], arka_orta: [43.95, 55.83, 12.1, 12.22], arka_sag: [59.74, 55.83, 11.32, 12.22] } },
 ];
 let YER = ARACLAR[0].yer, arac = null;
-function aracKur(gun) {
-  const a = ARACLAR[Math.round(Date.parse(gun) / 864e5) % ARACLAR.length];
+function aracKur() {
+  const a = ARACLAR[+localStorage.arac] || ARACLAR[0];
   if (a === arac) return;
   arac = a; YER = a.yer;
   const car = $('car'), f = car.querySelector('.foto');
@@ -225,7 +232,7 @@ const HESAP_IC = $('hesapBtn').innerHTML;
 
 const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2600); };
 const ac = d => { if (!$(d).open) $(d).showModal(); };
-for (const d of ['hesap', 'koltuk', 'chat']) $(d).addEventListener('click', e => { if (e.target === $(d)) $(d).close(); });
+for (const d of ['hesap', 'koltuk', 'chat', 'arac']) $(d).addEventListener('click', e => { if (e.target === $(d)) $(d).close(); });
 const onayli = () => D?.ben?.durum === 'onayli';
 
 async function yukle() {
@@ -237,7 +244,7 @@ async function yukle() {
 }
 
 function ciz() {
-  aracKur(D.gun);
+  aracKur();
   const car = $('car'), dolu = Object.fromEntries(D.koltuklar.map(k => [k.koltuk, k]));
   car.classList.toggle('kapali', D.kapali);
   car.querySelectorAll('.seat:not(.sofor)').forEach(s => s.remove());
@@ -255,9 +262,9 @@ function ciz() {
   oturan = null;
   const bos = 4 - D.koltuklar.length;
   $('durum').textContent = D.kapali ? 'Bugün araba gitmiyor' : D.ben?.koltuk ? `Koltuğun: ${KOLTUKLAR[D.ben.koltuk]}` : bos ? `${bos} boş koltuk` : 'Araba dolu';
-  const tarih = new Date(D.gun + 'T12:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
+  const tarih = new Date(D.gun + 'T12:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'short' });
   $('tarih').textContent = tarih;
-  $('parkChip').innerHTML = `Araba <b>${esc(PARK[D.park])}</b>`;
+  $('parkChip').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><b>${esc(PARK[D.park])}</b>`; $('parkChip').setAttribute('aria-label', 'Araba: ' + PARK[D.park]);
   $('alt').textContent = D.kapali ? (D.aciklama || 'Şoför bugünü kapattı') : D.ben?.binis ? `Biniş: ${D.ben.binis}` : bos ? 'Boş koltuğa dokun, yerini ayır' : 'Yarın tekrar dene';
   $('nokta').innerHTML = Object.keys(YER).map(k => `<i class="${D.ben?.koltuk === k ? 'sen' : dolu[k] ? '' : 'b'}"></i>`).join('');
   const hb = $('hesapBtn');
@@ -394,6 +401,15 @@ rs.onerror = () => { if (rs.getAttribute('src')) { rDur(); toast(RADYO[ri][0] + 
 $('rOyna').onclick = () => rs.getAttribute('src') ? rDur() : rCal();
 $('rAd').onclick = () => { if (rs.getAttribute('src')) { ri = (ri + 1) % RADYO.length; localStorage.radyo = ri; } rCal(); };
 rCiz();
+
+$('aracBtn').onclick = () => {
+  $('aracList').innerHTML = ARACLAR.map((a, i) => `<button type="button" data-i="${i}" aria-pressed="${a === arac}"><img src="${a.foto}" alt="">${a.isim}</button>`).join('');
+  ac('arac');
+};
+$('aracList').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  localStorage.arac = b.dataset.i; $('arac').close(); if (D) ciz();
+};
 
 const acik = () => [...document.querySelectorAll('dialog')].some(d => d.open && d.id !== 'chat');
 setInterval(() => document.visibilityState === 'visible' && !acik() && yukle(), 15000);
