@@ -12,9 +12,9 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
-.app{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
+.app{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr);max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
 /* Asfalt: park çizgileri + spot ışığı */
-.stage{position:relative;display:grid;place-items:center;margin:0 0 10px;border-radius:24px;overflow:hidden;border:1px solid #ffffff0f;
+.stage{position:relative;display:grid;place-items:center;margin:0;padding:30px 0 72px;border-radius:24px;overflow:hidden;border:1px solid #ffffff0f;
   background:#3c3c3e}
 .stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse 75% 62% at 50% 50%,#0000 55%,#0000008c 100%)}
 .ust{position:absolute;z-index:4;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
@@ -54,7 +54,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system
 @keyframes kafa{0%,12%,30%,44%,60%,100%{transform:none}17%,25%{transform:rotate(-16deg)}49%,55%{transform:rotate(13deg)}}
 @keyframes nefes{50%{transform:scale(1.018)}}
 @media(prefers-reduced-motion:reduce){.ben *,.kisi.gir,.sars{animation:none!important}.kanat{transition:none}}
-.bar{display:flex;align-items:center;gap:12px;background:linear-gradient(#212328,#1a1c20);border:1px solid #ffffff12;border-radius:22px;padding:12px 12px 12px 18px;box-shadow:0 12px 30px #0008}
+.bar{position:absolute;z-index:4;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:12px;background:#121316c7;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid #ffffff17;border-radius:20px;padding:11px 11px 11px 16px;box-shadow:0 10px 28px #0007}
 .noktalar{display:flex;gap:5px;margin-top:8px}.noktalar i{width:24px;height:6px;border-radius:3px;background:#3d4047}.noktalar i.b{background:#e9e9e4}.noktalar i.sen{background:var(--amber)}
 .bar .txt{flex:1}
 #durum{font-weight:800;font-size:18px;line-height:1.2}
@@ -114,11 +114,12 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
     <img class="foto" src="araba.jpg?v=3" alt="Yeşil Lamborghini, üstten">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="kure" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient></defs></svg>
     <div class="kapi sol" id="kapi-on-sol" style="left:13.05%;top:31.91%;width:14.99%;height:18.07%"><div class="kanat"><img src="araba.jpg?v=3" alt="" style="width:667.11%;left:-87.06%;top:-176.59%"></div></div><div class="kapi sag" id="kapi-on-sag" style="left:71.96%;top:31.91%;width:14.99%;height:18.07%"><div class="kanat"><img src="araba.jpg?v=3" alt="" style="width:667.11%;left:-480.05%;top:-176.59%"></div></div><div class="kapi sol" id="kapi-ark-sol" style="left:12.72%;top:50.18%;width:15.55%;height:18.27%"><div class="kanat"><img src="araba.jpg?v=3" alt="" style="width:643.09%;left:-81.80%;top:-274.66%"></div></div><div class="kapi sag" id="kapi-ark-sag" style="left:71.72%;top:50.18%;width:15.55%;height:18.27%"><div class="kanat"><img src="araba.jpg?v=3" alt="" style="width:643.09%;left:-461.22%;top:-274.66%"></div></div>
-  </div></div>
+  </div>
   <div class="bar">
     <div class="txt"><div id="durum" role="status">Yükleniyor…</div><div id="alt"></div><div class="noktalar" id="nokta" aria-hidden="true"></div></div>
     <button class="ic" id="chatBtn" aria-label="Sohbet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="dot" id="dot" hidden></span></button>
     <button class="ic" id="hesapBtn" aria-label="Hesabım"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></button>
+  </div>
   </div>
 </div>
 <div id="toast" role="status"></div>
