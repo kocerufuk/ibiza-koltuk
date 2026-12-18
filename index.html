@@ -20,6 +20,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system
 .ust{position:absolute;z-index:4;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
 .chip{padding:6px 11px;border-radius:999px;background:#0e0f11b8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff17;font:600 13px/1.2 Figtree,sans-serif;color:#e9e9e4}
 .chip b{font-weight:800;color:var(--amber)}
+.ust .chip{white-space:nowrap;flex:none}.ust .radyo{flex:0 1 auto;min-width:0}.radyo #rAd{display:block;line-height:32px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.radyo{pointer-events:auto;display:flex;align-items:center;gap:2px;padding:0;overflow:hidden}
+.radyo button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;min-height:32px;padding:0 10px 0 5px;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.radyo #rOyna{padding:0 0 0 9px}.radyo svg{width:14px;height:14px;fill:currentColor}
+.radyo.acik{border-color:#ffc21a66}.radyo.acik #rOyna{color:var(--amber)}
 .car{position:relative;z-index:1;height:min(100% - 12px,calc(92vw * 2.133),760px);aspect-ratio:1310/2630;container-type:size}
 .foto{position:absolute;inset:0;width:100%;height:100%;display:block;
   -webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 5%,#000 95%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 5%,#000 95%,#0000);mask-composite:intersect}
@@ -110,7 +115,7 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
 </head>
 <body>
 <div class="app">
-  <div class="stage"><div class="ust"><span class="chip" id="tarih"></span><span class="chip" id="parkChip"></span></div><div class="car" id="car">
+  <div class="stage"><div class="ust"><span class="chip" id="tarih"></span><span class="chip radyo" id="radyo"><button id="rOyna" aria-label="Radyoyu aç"></button><button id="rAd" aria-label="Sonraki istasyon">Radyo</button></span><span class="chip" id="parkChip"></span><audio id="rSes" preload="none"></audio></div><div class="car" id="car">
     <img class="foto" src="araba.jpg?v=4" alt="Yeşil Lamborghini, üstten">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="kure" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient></defs></svg>
     <div class="kapi sol" id="kapi-on-sol" style="left:13.05%;top:31.91%;width:14.99%;height:18.07%"><div class="kanat"><img src="araba.jpg?v=4" alt="" style="width:667.11%;left:-87.06%;top:-176.59%"></div></div><div class="kapi sag" id="kapi-on-sag" style="left:71.96%;top:31.91%;width:14.99%;height:18.07%"><div class="kanat"><img src="araba.jpg?v=4" alt="" style="width:667.11%;left:-480.05%;top:-176.59%"></div></div><div class="kapi sol" id="kapi-ark-sol" style="left:12.72%;top:50.18%;width:15.55%;height:18.27%"><div class="kanat"><img src="araba.jpg?v=4" alt="" style="width:643.09%;left:-81.80%;top:-274.66%"></div></div><div class="kapi sag" id="kapi-ark-sag" style="left:71.72%;top:50.18%;width:15.55%;height:18.27%"><div class="kanat"><img src="araba.jpg?v=4" alt="" style="width:643.09%;left:-461.22%;top:-274.66%"></div></div>
@@ -350,6 +355,26 @@ $('sendF').onsubmit = async e => {
   catch (er) { toast(er.message); }
   $('sendB').disabled = false; $('msgIn').focus();
 };
+
+// Radyo: canlı yayın akışları; istasyon adına dokununca sıradakine geçer
+const RADYO = [['Süper FM', 'SUPER_FM'], ['Metro FM', 'METRO_FM'], ['Joy FM', 'JOY_FM'], ['Virgin', 'VIRGIN_RADIO']]
+  .map(([ad, k]) => [ad, `https://playerservices.streamtheworld.com/api/livestream-redirect/${k}.mp3`])
+  .concat([['Power Türk', 'https://listen.powerapp.com.tr/powerturk/mpeg/icecast.audio']]);
+const rs = $('rSes'); let ri = (+localStorage.radyo || 0) % RADYO.length;
+const OYNA = '<svg viewBox="0 0 14 14"><path d="M3 1.5v11l9.5-5.5z"/></svg>', DUR = '<svg viewBox="0 0 14 14"><path d="M2.5 1.5h3.2v11H2.5zm5.8 0h3.2v11H8.3z"/></svg>';
+function rCiz(yaz) {
+  const on = !!rs.getAttribute('src');
+  $('radyo').classList.toggle('acik', on);
+  $('rOyna').innerHTML = on ? DUR : OYNA; $('rOyna').ariaLabel = on ? 'Radyoyu kapat' : 'Radyoyu aç';
+  $('rAd').textContent = yaz || (on ? RADYO[ri][0] : 'Radyo');
+}
+function rCal() { rs.src = RADYO[ri][1]; rCiz('Bağlanıyor…'); rs.play().catch(e => { if (e.name !== 'AbortError') { rDur(); toast('Radyo açılamadı.'); } }); }
+function rDur() { rs.pause(); rs.removeAttribute('src'); rs.load(); rCiz(); }
+rs.onplaying = () => rCiz();
+rs.onerror = () => { if (rs.getAttribute('src')) { rDur(); toast(RADYO[ri][0] + ' şu an yayında değil.'); } };
+$('rOyna').onclick = () => rs.getAttribute('src') ? rDur() : rCal();
+$('rAd').onclick = () => { if (rs.getAttribute('src')) { ri = (ri + 1) % RADYO.length; localStorage.radyo = ri; } rCal(); };
+rCiz();
 
 const acik = () => [...document.querySelectorAll('dialog')].some(d => d.open && d.id !== 'chat');
 setInterval(() => document.visibilityState === 'visible' && !acik() && yukle(), 15000);
