@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#121316">
 <title>Yolcudur Abbas</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#121316;--card:#1d1f24;--card2:#26292f;--ink:#f3f3ef;--mute:#9a9ea6;--line:#33363d;--amber:#ffc21a;--free:#2fbf71;--taken:#5b6068}
 *{box-sizing:border-box;min-width:0}
@@ -14,18 +14,24 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 .app{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
 /* Asfalt: park çizgileri + spot ışığı */
-.stage{position:relative;display:grid;place-items:center;margin:0 0 8px;border-radius:22px;overflow:hidden;background:#1e1f21}
-.car{position:relative;z-index:1;height:min(100% - 12px,calc(92vw * 2.133),760px);aspect-ratio:1130/2410;container-type:size}
-.foto{position:absolute;inset:0;width:100%;height:100%;border-radius:16px;display:block}
+.stage{position:relative;display:grid;place-items:center;margin:0 0 10px;border-radius:24px;overflow:hidden;border:1px solid #ffffff0f;
+  background:#3c3c3e}
+.stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse 75% 62% at 50% 50%,#0000 55%,#0000008c 100%)}
+.ust{position:absolute;z-index:4;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.chip{padding:6px 11px;border-radius:999px;background:#0e0f11b8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff17;font:600 13px/1.2 Figtree,sans-serif;color:#e9e9e4}
+.chip b{font-weight:800;color:var(--amber)}
+.car{position:relative;z-index:1;height:min(100% - 12px,calc(92vw * 2.133),760px);aspect-ratio:1310/2630;container-type:size}
+.foto{position:absolute;inset:0;width:100%;height:100%;display:block;
+  -webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 5%,#000 95%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 5%,#000 95%,#0000);mask-composite:intersect}
 /* Koltuklar: SVG'deki deri koltuğun üstünde şeffaf düğme; dolu koltukta yolcu, altta isim etiketi */
 .seat{position:absolute;z-index:2;border:0;padding:0;background:none;border-radius:10px;cursor:pointer;color:#fff;font:inherit}
 .seat .kisi,.seat .ben{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.seat .kisi{scale:1.2}
 .seat.sofor{cursor:default}
 .seat.benim{box-shadow:0 0 0 2px var(--amber),0 3px 8px #000a}
 .seat.bos:hover,.seat.bos:active{box-shadow:0 0 0 2px #fff8}
-.etiket{position:absolute;left:50%;bottom:-10%;translate:-50% 0;width:max-content;max-width:125%;padding:2px 6px;border-radius:9px;background:#0f1012e8;color:#fff;font:700 max(10px,4.8cqw)/1.1 Figtree,sans-serif;text-align:center;box-shadow:0 1px 5px #000b}
+.etiket{position:absolute;left:50%;bottom:-10%;translate:-50% 0;width:max-content;max-width:104%;padding:2px 5px;border-radius:9px;background:#0f1012e8;color:#fff;font:700 max(10px,4.4cqw)/1.1 Figtree,sans-serif;text-align:center;box-shadow:0 1px 5px #000b}
 .etiket small{display:block;font-weight:600;font-size:max(9px,4.2cqw);opacity:.85}
-.seat.bos .etiket{bottom:50%;translate:-50% 50%;background:#f3f3ef;color:#121316}
+.seat.bos .etiket{bottom:auto;top:14%;translate:-50% 0;background:#f3f3ef;color:#121316}
 .seat.benim .etiket{background:var(--amber);color:#1a1300}
 .car.kapali .seat:not(.sofor){cursor:not-allowed}.car.kapali .seat.bos .etiket{background:#45484e;color:#bbb}
 /* Kapı: fotoğraftan kesilmiş parça; ön menteşesinden dışarı açılır, altında boşluk görünür */
@@ -56,7 +62,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system
 @keyframes tacU{0%,64%,95%,100%{opacity:1}70%,90%{opacity:0}}
 @keyframes tacO{0%,66%,93%,100%{opacity:0;transform:translateY(5px)}73%,88%{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.ben *,.kisi.gir,.sars{animation:none!important}.kanat{transition:none}}
-.bar{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 12px 12px 16px}
+.bar{display:flex;align-items:center;gap:12px;background:linear-gradient(#212328,#1a1c20);border:1px solid #ffffff12;border-radius:22px;padding:12px 12px 12px 18px;box-shadow:0 12px 30px #0008}
+.noktalar{display:flex;gap:5px;margin-top:8px}.noktalar i{width:24px;height:6px;border-radius:3px;background:#3d4047}.noktalar i.b{background:#e9e9e4}.noktalar i.sen{background:var(--amber)}
 .bar .txt{flex:1}
 #durum{font-weight:800;font-size:18px;line-height:1.2}
 #alt{color:var(--mute);font-size:13px;margin-top:2px}
@@ -111,13 +118,13 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
 </head>
 <body>
 <div class="app">
-  <div class="stage"><div class="car" id="car">
+  <div class="stage"><div class="ust"><span class="chip" id="tarih"></span><span class="chip" id="parkChip"></span></div><div class="car" id="car">
     <img class="foto" src="araba.jpg" alt="Yeşil Lamborghini, üstten">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="kure" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient></defs></svg>
-    <div class="kapi sol" id="kapi-on-sol" style="left:7.16%;top:29.84%;width:17.38%;height:19.72%"><div class="kanat"><img src="araba.jpg" alt="" style="width:575.37%;left:-41.20%;top:-151.32%"></div></div><div class="kapi sag" id="kapi-on-sag" style="left:75.46%;top:29.84%;width:17.38%;height:19.72%"><div class="kanat"><img src="araba.jpg" alt="" style="width:575.37%;left:-434.18%;top:-151.32%"></div></div><div class="kapi sol" id="kapi-ark-sol" style="left:6.78%;top:49.78%;width:18.03%;height:19.94%"><div class="kanat"><img src="araba.jpg" alt="" style="width:554.63%;left:-37.60%;top:-249.65%"></div></div><div class="kapi sag" id="kapi-ark-sag" style="left:75.18%;top:49.78%;width:18.03%;height:19.94%"><div class="kanat"><img src="araba.jpg" alt="" style="width:554.63%;left:-416.97%;top:-249.65%"></div></div>
+    <div class="kapi sol" id="kapi-on-sol" style="left:13.05%;top:31.91%;width:14.99%;height:18.07%"><div class="kanat"><img src="araba.jpg" alt="" style="width:667.11%;left:-87.06%;top:-176.59%"></div></div><div class="kapi sag" id="kapi-on-sag" style="left:71.96%;top:31.91%;width:14.99%;height:18.07%"><div class="kanat"><img src="araba.jpg" alt="" style="width:667.11%;left:-480.05%;top:-176.59%"></div></div><div class="kapi sol" id="kapi-ark-sol" style="left:12.72%;top:50.18%;width:15.55%;height:18.27%"><div class="kanat"><img src="araba.jpg" alt="" style="width:643.09%;left:-81.80%;top:-274.66%"></div></div><div class="kapi sag" id="kapi-ark-sag" style="left:71.72%;top:50.18%;width:15.55%;height:18.27%"><div class="kanat"><img src="araba.jpg" alt="" style="width:643.09%;left:-461.22%;top:-274.66%"></div></div>
   </div></div>
   <div class="bar">
-    <div class="txt"><div id="durum" role="status">Yükleniyor…</div><div id="alt"></div></div>
+    <div class="txt"><div id="durum" role="status">Yükleniyor…</div><div id="alt"></div><div class="noktalar" id="nokta" aria-hidden="true"></div></div>
     <button class="ic" id="chatBtn" aria-label="Sohbet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="dot" id="dot" hidden></span></button>
     <button class="ic" id="hesapBtn" aria-label="Hesabım"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></button>
   </div>
@@ -138,7 +145,7 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
 const $ = id => document.getElementById(id);
 const TAC = '<path d="M6 40 L2 12 L18 24 L32 4 L46 24 L62 12 L58 40 Z" fill="url(#altin)" stroke="#6e4a00" stroke-width="1.5" stroke-linejoin="round"/><rect x="6" y="39" width="52" height="7" rx="2" fill="url(#altin)" stroke="#6e4a00" stroke-width="1.5"/><circle cx="2" cy="12" r="3" fill="#ffe27a"/><circle cx="32" cy="4" r="3.5" fill="#ffe27a"/><circle cx="62" cy="12" r="3" fill="#ffe27a"/><circle cx="32" cy="28" r="4" fill="#d0142c"/><circle cx="18" cy="32" r="2.6" fill="#1a73e8"/><circle cx="46" cy="32" r="2.6" fill="#1a73e8"/>';
 // Şoför (sen): üstten görünüş; kollar direksiyonda, başta taç. Yüz katmanı yalnız ekrana bakınca açılır.
-const BEN = `<div class="seat sofor" role="img" aria-label="Şoför" style="left:23.42%;top:38.39%;width:22.43%;height:12.09%"><svg class="ben" viewBox="0 0 46 53" overflow="visible" aria-hidden="true">
+const BEN = `<div class="seat sofor" role="img" aria-label="Şoför" style="left:27.07%;top:39.74%;width:19.35%;height:11.08%"><svg class="ben" viewBox="0 0 46 53" overflow="visible" aria-hidden="true">
 <defs><clipPath id="kafaKes"><circle cx="23" cy="24" r="9"/></clipPath><linearGradient id="altin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffc21a"/><stop offset="1" stop-color="#a86a00"/></linearGradient></defs>
 <ellipse cx="23" cy="34" rx="18" ry="7" fill="#000" opacity=".4"/>
 <g fill="none" stroke="#22304f" stroke-width="5.5" stroke-linecap="round"><path d="M7 30 Q4 15 11 1"/><path d="M39 30 Q42 15 35 1"/></g>
@@ -153,7 +160,7 @@ const BEN = `<div class="seat sofor" role="img" aria-label="Şoför" style="left
 <circle cx="23" cy="24" r="9" fill="url(#kure)"/></g>
 <g class="tac-ust"><circle cx="23" cy="25" r="6.6" fill="none" stroke="url(#altin)" stroke-width="2"/><g fill="#ffe27a" stroke="#6e4a00" stroke-width=".4"><circle cx="23" cy="18.4" r="1.3"/><circle cx="29.3" cy="23" r="1.3"/><circle cx="26.9" cy="30.3" r="1.3"/><circle cx="19.1" cy="30.3" r="1.3"/><circle cx="16.7" cy="23" r="1.3"/></g></g>
 <g class="tac-on"><g transform="translate(15 4.5) scale(.25)">${TAC}</g></g></g></svg></div>`;
-const YER = { on: [55.65, 40.36, 19.62, 12.27], arka_sol: [25.47, 57.01, 17.1, 12.71], arka_orta: [42.57, 57.01, 15.89, 12.71], arka_sag: [58.46, 57.01, 16.35, 12.71] };
+const YER = { on: [54.87, 41.55, 16.92, 11.24], arka_sol: [28.84, 56.8, 14.75, 11.65], arka_orta: [43.59, 56.8, 13.71, 11.65], arka_sag: [57.3, 56.8, 14.1, 11.65] };
 const KAPI = { on: 'on-sag', arka_sol: 'ark-sol', arka_orta: 'ark-sag', arka_sag: 'ark-sag' };
 const RENK = { on: ['#3b2416', '#7a2e2e'], arka_sol: ['#141414', '#2c4a7a'], arka_orta: ['#6b4a2a', '#555a60'], arka_sag: ['#1d1d1d', '#2e6b4f'] }; // [saç, gömlek]
 const KISI = (k, gir) => { const [s, g] = RENK[k]; return `<svg class="kisi${gir ? ' gir' : ''}" style="--dx:${KAPI[k].endsWith('sol') ? -90 : 90}%" viewBox="0 0 40 50" aria-hidden="true">
@@ -236,7 +243,10 @@ function ciz() {
   const bos = 4 - D.koltuklar.length;
   $('durum').textContent = D.kapali ? 'Bugün araba gitmiyor' : D.ben?.koltuk ? `Koltuğun: ${KOLTUKLAR[D.ben.koltuk]}` : bos ? `${bos} boş koltuk` : 'Araba dolu';
   const tarih = new Date(D.gun + 'T12:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
-  $('alt').textContent = D.kapali && D.aciklama ? D.aciklama : D.ben?.binis ? `Biniş: ${D.ben.binis} · ${tarih}` : `Araba ${PARK[D.park]} tarafında · ${tarih}`;
+  $('tarih').textContent = tarih;
+  $('parkChip').innerHTML = `Araba <b>${esc(PARK[D.park])}</b>`;
+  $('alt').textContent = D.kapali ? (D.aciklama || 'Şoför bugünü kapattı') : D.ben?.binis ? `Biniş: ${D.ben.binis}` : bos ? 'Boş koltuğa dokun, yerini ayır' : 'Yarın tekrar dene';
+  $('nokta').innerHTML = Object.keys(YER).map(k => `<i class="${D.ben?.koltuk === k ? 'sen' : dolu[k] ? '' : 'b'}"></i>`).join('');
   const hb = $('hesapBtn');
   if (D.ben) { hb.classList.add('dolu-hesap'); hb.textContent = (D.ben.ad[0] + D.ben.soyad[0]).toLocaleUpperCase('tr-TR'); }
   else { hb.classList.remove('dolu-hesap'); hb.innerHTML = HESAP_IC; }
