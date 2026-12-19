@@ -33,6 +33,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system
 .radyo.acik{border-color:#ffc21a66}.radyo.acik #rOyna{color:var(--amber)}
 .car{position:relative;z-index:1;height:min(100% - 12px,calc(92vw * var(--hk,2.133)),760px);aspect-ratio:var(--oran,1310/2630);container-type:size}
 .car.kapisiz .kapi{display:none}
+/* Küçük koltuklu araç: isim yolcuyu örtmesin; ön koltukta üste, arkada alta taşar */
+.car.dis .seat:not(.bos) .etiket{bottom:auto;top:92%;max-width:116%;padding:2px 3px;font-size:9px}.car.dis .seat[data-k="on"]:not(.bos) .etiket{top:auto;bottom:96%}
 .foto{position:absolute;inset:0;width:100%;height:100%;display:block;
   -webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 5%,#000 95%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 5%,#000 95%,#0000);mask-composite:intersect}
 /* Koltuklar: SVG'deki deri koltuğun üstünde şeffaf düğme; dolu koltukta yolcu, altta isim etiketi */
@@ -168,8 +170,8 @@ const ARACLAR = [
     yer: { on: [54.87, 41.55, 16.92, 11.24], arka_sol: [28.84, 56.8, 14.75, 11.65], arka_orta: [43.59, 56.8, 13.71, 11.65], arka_sag: [57.3, 56.8, 14.1, 11.65] } },
   { isim: 'Uzay gemisi', ad: 'Uzay gemisi, üstten', foto: 'uzay.jpg?v=1', oran: '1162/1958', hk: 1.788, kapi: false, sofor: [32.57, 36.25, 12.4, 13.9],
     yer: { on: [56.18, 38.75, 11.45, 10], arka_sol: [28.55, 55.83, 11.58, 12.22], arka_orta: [43.95, 55.83, 12.1, 12.22], arka_sag: [59.74, 55.83, 11.32, 12.22] } },
-  { isim: 'Dinozor', ad: 'Sırtında koltuklar olan triceratops, üstten', foto: 'dino.jpg?v=1', oran: '876/1946', hk: 2.221, kapi: false, sofor: [29.5, 37.4, 15.5, 7],
-    yer: { on: [55.1, 37.4, 15.7, 7], arka_sol: [26.3, 48.2, 15.4, 6.8], arka_orta: [42.5, 48.2, 15.1, 6.8], arka_sag: [58.4, 48.2, 15.5, 6.8] } },
+  { isim: 'Dinozor', ad: 'Sırtında koltuklar olan triceratops, üstten', foto: 'dino.jpg?v=2', oran: '1152/1800', hk: 1.5625, kapi: false, dis: true, sofor: [34.7, 36.1, 11, 11.9],
+    yer: { on: [54.3, 36.1, 11, 11.9], arka_sol: [32.3, 48.1, 11, 11.9], arka_orta: [44.3, 48.1, 11, 11.9], arka_sag: [56.7, 48.1, 11, 11.9] } },
 ];
 let YER = ARACLAR[0].yer, arac = null;
 function aracKur() {
@@ -178,7 +180,7 @@ function aracKur() {
   arac = a; YER = a.yer;
   const car = $('car'), f = car.querySelector('.foto');
   car.style.setProperty('--oran', a.oran); car.style.setProperty('--hk', a.hk);
-  car.classList.toggle('kapisiz', !a.kapi);
+  car.classList.toggle('kapisiz', !a.kapi); car.classList.toggle('dis', !!a.dis);
   f.src = a.foto; f.alt = a.ad;
   const [x, y, w, h] = a.sofor; $('sofor').style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
 }
