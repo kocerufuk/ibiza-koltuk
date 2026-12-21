@@ -362,8 +362,8 @@ function hesapCiz(not) {
 $('hesapBtn').onclick = () => { hesapCiz(); ac('hesap'); };
 function yonAyarla(v) { // yönetici paneli arabanın altında: oturum yolcu hesabının sicil + şifresiyle açılır (sunucu yönetici sicilini kendisi doğrular)
   $('yonBtn').hidden = !v; document.body.classList.toggle('yon', v); $('yonAlan').hidden = !v;
-  if (v && !$('yonF').dataset.acik) { sessionStorage.setItem('abbas-admin', JSON.stringify({ s: cred.sicil, p: cred.pin })); $('yonF').dataset.acik = 1; $('yonF').src = 'admin.html?gom=1&v=' + Date.now(); /* önbellekteki eski panel açılmasın */ }
-  if (!v && $('yonF').dataset.acik) { delete $('yonF').dataset.acik; $('yonF').src = 'about:blank'; sessionStorage.removeItem('abbas-admin'); }
+  if (v && !$('yonF').dataset.acik) { localStorage.setItem('abbas-admin', JSON.stringify({ s: cred.sicil, p: cred.pin })); $('yonF').dataset.acik = 1; $('yonF').src = 'admin.html?gom=1&v=' + Date.now(); /* önbellekteki eski panel açılmasın */ }
+  if (!v && $('yonF').dataset.acik) { delete $('yonF').dataset.acik; $('yonF').src = 'about:blank'; localStorage.removeItem('abbas-admin'); }
 }
 $('yonBtn').onclick = () => $('yonAlan').scrollIntoView({ behavior: 'smooth' });
 addEventListener('message', e => { if (e.origin !== location.origin) return; // panelden: yükseklik ve değişiklik

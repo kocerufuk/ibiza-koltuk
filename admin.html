@@ -112,7 +112,7 @@ label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
 {
 const $ = id => document.getElementById(id);
 const BINIS = { cargo: ['Cargo', 'Yönetim', 'Rudder'], otopark: ['Otopark', 'Güvenlik'] };
-let sifre = sessionStorage.getItem('abbas-admin') || '', D = null, ekle = null, sonId = 0;
+let sifre = localStorage.getItem('abbas-admin') || '', D = null, ekle = null, sonId = 0;
 const saat = z => new Date(z).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
 
 async function yukle() {
@@ -122,7 +122,7 @@ async function yukle() {
     ciz(); chat();
     $('msg').textContent = 'Güncellendi ' + saat(new Date());
   } catch (e) {
-    if (e.message === 'yetkisiz') { sifre = ''; sessionStorage.removeItem('abbas-admin'); $('panel').hidden = true; $('giris').hidden = false; $('gerr').textContent = 'Şifre yanlış.'; }
+    if (e.message === 'yetkisiz') { sifre = ''; localStorage.removeItem('abbas-admin'); $('panel').hidden = true; $('giris').hidden = false; $('gerr').textContent = 'Şifre yanlış.'; }
     else $('msg').textContent = e.message;
   }
 }
@@ -211,11 +211,11 @@ $('sendF').onsubmit = async e => {
   catch (er) { $('msg').textContent = er.message; }
 };
 
-$('gf').onsubmit = e => { e.preventDefault(); sifre = $('sifre').value.trim(); $('gerr').textContent = ''; sessionStorage.setItem('abbas-admin', sifre); yukle(); };
+$('gf').onsubmit = e => { e.preventDefault(); sifre = $('sifre').value.trim(); $('gerr').textContent = ''; localStorage.setItem('abbas-admin', sifre); yukle(); };
 const gomulu = window.parent !== window; // yolcu sayfasında arabanın altına gömülü: başlık ve Çıkış yok, yükseklik sayfaya bildirilir
 if (gomulu) { document.querySelector('.top h1').textContent = 'Yönetici'; $('cikis').hidden = true; $('kopya').hidden = false;
   const m = document.querySelector('main'); new ResizeObserver(() => parent.postMessage({ yonH: Math.ceil(m.getBoundingClientRect().bottom) }, location.origin)).observe(m); }
-$('cikis').onclick = () => { sessionStorage.removeItem('abbas-admin'); location.reload(); };
+$('cikis').onclick = () => { localStorage.removeItem('abbas-admin'); location.reload(); };
 $('yenile').onclick = yukle;
 $('kopya').onclick = async () => {
   const link = new URL('./', location.href).href;
@@ -226,7 +226,7 @@ $('sf').onsubmit = async e => {
   try {
     const r = await rpc('admin_sifre', { p_sifre: sifre, p_yeni: $('yeni').value });
     if (!r.ok) { $('serr').textContent = r.hata; return; }
-    sifre = $('yeni').value; sessionStorage.setItem('abbas-admin', sifre); $('yeni').value = ''; $('serr').textContent = 'Şifre değişti.';
+    sifre = $('yeni').value; localStorage.setItem('abbas-admin', sifre); $('yeni').value = ''; $('serr').textContent = 'Şifre değişti.';
   } catch (er) { $('serr').textContent = er.message; }
 };
 
