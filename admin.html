@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#121316">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Abbas">
 <title>Yolcudur Abbas · şoför paneli</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -208,7 +212,9 @@ $('sendF').onsubmit = async e => {
 };
 
 $('gf').onsubmit = e => { e.preventDefault(); sifre = $('sifre').value.trim(); $('gerr').textContent = ''; sessionStorage.setItem('abbas-admin', sifre); yukle(); };
-$('cikis').onclick = () => { sessionStorage.removeItem('abbas-admin'); location.reload(); };
+const gomulu = window.parent !== window; // yolcu sayfasının içinde açıldı: Çıkış paneli kapatır
+if (gomulu) $('cikis').textContent = 'Kapat';
+$('cikis').onclick = () => { sessionStorage.removeItem('abbas-admin'); if (gomulu) parent.postMessage('yon-kapat', location.origin); else location.reload(); };
 $('yenile').onclick = yukle;
 $('kopya').onclick = async () => {
   const link = new URL('./', location.href).href;
