@@ -360,7 +360,7 @@ function hesapCiz(not) {
 }
 $('hesapBtn').onclick = () => { hesapCiz(); ac('hesap'); };
 $('yonBtn').onclick = () => { // yönetici paneli: oturumu yolcu hesabının sicil + şifresiyle açar (sunucu yönetici sicilini kendisi doğrular)
-  sessionStorage.setItem('abbas-admin', JSON.stringify({ s: cred.sicil, p: cred.pin })); $('yonF').src = 'admin.html?gom=1'; $('yon').showModal();
+  sessionStorage.setItem('abbas-admin', JSON.stringify({ s: cred.sicil, p: cred.pin })); $('yonF').src = 'admin.html?gom=1&v=' + Date.now(); /* önbellekteki eski panel açılmasın */ $('yon').showModal();
 };
 addEventListener('message', e => { if (e.origin === location.origin && e.data === 'yon-kapat') { $('yon').close(); $('yonF').src = 'about:blank'; yukle(); } });
 
