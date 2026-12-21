@@ -155,7 +155,7 @@ function ciz() {
 async function islem(fn, args) {
   try { const r = await rpc(fn, { p_sifre: sifre, ...args }); if (r && r.ok === false) $('msg').textContent = r.hata; }
   catch (e) { $('msg').textContent = e.message; }
-  yukle();
+  yukle(); if (gomulu) parent.postMessage('yon-degisti', location.origin); // arabadaki koltuklar da yenilensin
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !$('panel').contains(b)) return;
@@ -182,7 +182,7 @@ $('ef').onsubmit = async e => {
   try {
     const r = await rpc('admin_rezerve', { p_sifre: sifre, p_koltuk: ekle, p_sicil: $('eUye').value, p_binis: $('eBinis').value });
     if (!r.ok) { $('eerr').textContent = r.hata; return; }
-    $('dlg').close(); yukle();
+    $('dlg').close(); yukle(); if (gomulu) parent.postMessage('yon-degisti', location.origin);
   } catch (er) { $('eerr').textContent = er.message; }
 };
 $('evaz').onclick = () => $('dlg').close();
@@ -212,9 +212,10 @@ $('sendF').onsubmit = async e => {
 };
 
 $('gf').onsubmit = e => { e.preventDefault(); sifre = $('sifre').value.trim(); $('gerr').textContent = ''; sessionStorage.setItem('abbas-admin', sifre); yukle(); };
-const gomulu = window.parent !== window; // yolcu sayfasının içinde açıldı: Çıkış paneli kapatır
-if (gomulu) $('cikis').textContent = 'Kapat';
-$('cikis').onclick = () => { sessionStorage.removeItem('abbas-admin'); if (gomulu) parent.postMessage('yon-kapat', location.origin); else location.reload(); };
+const gomulu = window.parent !== window; // yolcu sayfasında arabanın altına gömülü: başlık ve Çıkış yok, yükseklik sayfaya bildirilir
+if (gomulu) { document.querySelector('.top h1').textContent = 'Yönetici'; $('cikis').hidden = true; $('kopya').hidden = false;
+  const m = document.querySelector('main'); new ResizeObserver(() => parent.postMessage({ yonH: Math.ceil(m.getBoundingClientRect().bottom) }, location.origin)).observe(m); }
+$('cikis').onclick = () => { sessionStorage.removeItem('abbas-admin'); location.reload(); };
 $('yenile').onclick = yukle;
 $('kopya').onclick = async () => {
   const link = new URL('./', location.href).href;

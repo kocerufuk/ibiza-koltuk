@@ -84,7 +84,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system
 button:focus-visible,input:focus-visible,label:has(input:focus-visible){outline:3px solid #5aa2ff;outline-offset:2px}
 /* Sayfa altından açılan kartlar */
 dialog{border:0;padding:0;margin:auto auto 0;width:min(560px,100%);max-width:100%;max-height:88dvh;border-radius:24px 24px 0 0;background:var(--card);color:var(--ink);box-shadow:0 -10px 40px #000a}
-#yon{height:100dvh;max-height:100dvh;width:100%;max-width:100%;margin:0;border-radius:0}#yon iframe{display:block;width:100%;height:100%;border:0;background:var(--bg)} /* yönetici paneli: tam ekran, admin.html gömülü */
+body.yon{overflow-y:auto;overscroll-behavior-y:auto;height:auto} /* yönetici: ilk ekran araba, aşağı kaydırınca panel */
+#yonAlan{padding-bottom:env(safe-area-inset-bottom)}#yonAlan iframe{display:block;width:100%;height:var(--h,900px);border:0;background:var(--bg)}
 #yonBtn{color:var(--amber)}
 dialog::backdrop{background:#000a;backdrop-filter:blur(2px)}
 #koltuk::backdrop{background:#0005;backdrop-filter:none}
@@ -143,9 +144,9 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
   </div>
   </div>
 </div>
+<section id="yonAlan" aria-label="Yönetici paneli" hidden><iframe id="yonF" title="Yönetici paneli"></iframe></section>
 <div id="toast" role="status"></div>
 
-<dialog id="yon" aria-label="Yönetici paneli"><iframe id="yonF" title="Yönetici paneli"></iframe></dialog>
 <dialog id="hesap"><div class="sheet"><div class="grip"></div><div id="hesapIc"></div></div></dialog>
 <dialog id="arac"><div class="sheet"><div class="grip"></div><h2>Araç seç</h2><div class="araclar" id="aracList"></div></div></dialog>
 <dialog id="koltuk"><div class="sheet"><div class="grip"></div><div id="koltukIc"></div></div></dialog>
@@ -279,7 +280,7 @@ function ciz() {
   $('parkChip').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><b>${esc(PARK[D.park])}</b>`; $('parkChip').setAttribute('aria-label', 'Araba: ' + PARK[D.park]);
   $('alt').textContent = D.kapali ? (D.aciklama || 'Şoför bugünü kapattı') : D.ben?.binis ? `Biniş: ${D.ben.binis}` : bos ? 'Boş koltuğa dokun, yerini ayır' : 'Yarın tekrar dene';
   $('nokta').innerHTML = Object.keys(YER).map(k => `<i class="${D.ben?.koltuk === k ? 'sen' : dolu[k] ? '' : 'b'}"></i>`).join('');
-  $('yonBtn').hidden = !D.ben?.admin; // yalnız yönetici hesabında
+  yonAyarla(!!D.ben?.admin); // yalnız yönetici hesabında
   const hb = $('hesapBtn');
   if (D.ben) { hb.classList.add('dolu-hesap'); hb.textContent = (D.ben.ad[0] + D.ben.soyad[0]).toLocaleUpperCase('tr-TR'); }
   else { hb.classList.remove('dolu-hesap'); hb.innerHTML = HESAP_IC; }
@@ -359,10 +360,15 @@ function hesapCiz(not) {
   };
 }
 $('hesapBtn').onclick = () => { hesapCiz(); ac('hesap'); };
-$('yonBtn').onclick = () => { // yönetici paneli: oturumu yolcu hesabının sicil + şifresiyle açar (sunucu yönetici sicilini kendisi doğrular)
-  sessionStorage.setItem('abbas-admin', JSON.stringify({ s: cred.sicil, p: cred.pin })); $('yonF').src = 'admin.html?gom=1&v=' + Date.now(); /* önbellekteki eski panel açılmasın */ $('yon').showModal();
-};
-addEventListener('message', e => { if (e.origin === location.origin && e.data === 'yon-kapat') { $('yon').close(); $('yonF').src = 'about:blank'; yukle(); } });
+function yonAyarla(v) { // yönetici paneli arabanın altında: oturum yolcu hesabının sicil + şifresiyle açılır (sunucu yönetici sicilini kendisi doğrular)
+  $('yonBtn').hidden = !v; document.body.classList.toggle('yon', v); $('yonAlan').hidden = !v;
+  if (v && !$('yonF').dataset.acik) { sessionStorage.setItem('abbas-admin', JSON.stringify({ s: cred.sicil, p: cred.pin })); $('yonF').dataset.acik = 1; $('yonF').src = 'admin.html?gom=1&v=' + Date.now(); /* önbellekteki eski panel açılmasın */ }
+  if (!v && $('yonF').dataset.acik) { delete $('yonF').dataset.acik; $('yonF').src = 'about:blank'; sessionStorage.removeItem('abbas-admin'); }
+}
+$('yonBtn').onclick = () => $('yonAlan').scrollIntoView({ behavior: 'smooth' });
+addEventListener('message', e => { if (e.origin !== location.origin) return; // panelden: yükseklik ve değişiklik
+  if (e.data?.yonH) $('yonF').style.setProperty('--h', e.data.yonH + 'px');
+  if (e.data === 'yon-degisti') yukle(); });
 
 // Sohbet
 function mesajEkle(list) {
