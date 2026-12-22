@@ -38,10 +38,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system
 .car{position:relative;z-index:1;height:min(100% - 12px,calc(92vw * var(--hk,2.133)),760px);aspect-ratio:var(--oran,1310/2630);container-type:size}
 .car.kapisiz .kapi{display:none}
 .car.bekle{visibility:hidden} /* araç belli olup fotoğrafı inmeden hiçbir parça görünmesin */
-/* Eşek kervanı: etiket eşeğin yanında, dokunma alanı bütün eşek */
-.car.esek .seat:not(.sofor)::before{content:"";position:absolute;inset:-45% -45%}
-.car.esek .seat .etiket,.car.esek .seat.bos .etiket{left:100%;top:50%;bottom:auto;translate:22px -50%;max-width:none;white-space:nowrap}
-.car.esek .seat.benim{box-shadow:none}.car.esek .otur{display:none}.car:not(.esek) .bacak,.car:not(.esek) .etiket .yer{display:none}
+/* Eşek kervanı: etiket eşeğin sağrısında, dokunma alanı bütün eşek */
+.car.esek .seat:not(.sofor)::before{content:"";position:absolute;inset:-40% -11%}
+.car.esek .seat .etiket,.car.esek .seat.bos .etiket{top:92%;bottom:auto;max-width:122%;font-size:max(11px,3.7cqw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.car.esek .seat.benim{box-shadow:none}.car.esek .otur,.car.esek .tac,.car:not(.esek) .sapka{display:none}.car:not(.esek) .bacak,.car:not(.esek) .yer{display:none}
 /* Küçük koltuklu araç: isim yolcuyu örtmesin; ön koltukta üste, arkada alta taşar */
 .car.dis .seat:not(.bos) .etiket{bottom:auto;top:92%;max-width:116%;padding:2px 3px;font-size:9px}.car.dis .seat[data-k="on"]:not(.bos) .etiket{top:auto;bottom:96%}
 .foto{position:absolute;inset:0;width:100%;height:100%;display:block;
@@ -71,7 +71,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system
 .kisi.gir{animation:gir .6s cubic-bezier(.2,.75,.25,1) both}
 @keyframes gir{from{translate:var(--dx) -12%;opacity:0}}
 /* Eşeğe biniş: yandan yürür, zıplar, semere oturur. İniş aynı yolun tersi. */
-.car.esek .kisi{--dx:-90%!important} /* etiket sağda, yolcu soldan yaklaşır */
+.car.esek .seat[data-k="arka_orta"] .kisi{--dx:-90%!important} /* sol sütunda: soldan biner */
 .car.esek .kisi.gir{animation:bin 1.3s ease-in-out both}
 .car.esek .kisi.in{animation:inis 1.2s ease-in-out both}
 @keyframes bin{0%{translate:calc(var(--dx)*2.4) 25%;opacity:0}18%{opacity:1}52%{translate:calc(var(--dx)*1.15) 0;scale:1.2}76%{translate:calc(var(--dx)*.45) -14%;scale:1.6}100%{translate:0 0;scale:1.2}}
@@ -171,6 +171,8 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
 <script>
 {
 const $ = id => document.getElementById(id);
+// Kovboy şapkaları, üstten (yalnız eşek kervanında görünür); 0 şoförün, yıldızlı
+const SAPKA = (n, x, y, en) => `<g class="sapka"><ellipse cx="${x + 2}" cy="${y + 2.5}" rx="${en * .46}" ry="${en * .54}" fill="#000" opacity=".3"/><image href="sapka-${n}.webp" x="${x - en / 2}" y="${y - en * .588}" width="${en}" height="${en * 1.176}"/></g>`;
 // Şoför (sen): üstten görünüş; kollar direksiyonda, başta taç. Yüz katmanı yalnız ekrana bakınca açılır.
 const BEN = `<div class="seat sofor" id="sofor" role="img" aria-label="Şoför"><svg class="ben" viewBox="0 0 46 78" overflow="visible" aria-hidden="true">
 <defs><clipPath id="kafaKes"><circle cx="23" cy="60" r="9"/></clipPath><linearGradient id="altin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffc21a"/><stop offset="1" stop-color="#a86a00"/></linearGradient>
@@ -183,7 +185,7 @@ const BEN = `<div class="seat sofor" id="sofor" role="img" aria-label="Şoför">
 <path d="M2 60 Q2 51 13 50 L33 50 Q44 51 44 60 Q44 68 23 68 Q2 68 2 60Z" fill="#22304f"/><path d="M13 50.5 Q23 48 33 50.5" stroke="#3a4a6e" fill="none"/>
 <g class="kafa"><g fill="#c48d68"><ellipse cx="13.8" cy="60.5" rx="1.7" ry="2.6"/><ellipse cx="32.2" cy="60.5" rx="1.7" ry="2.6"/></g>
 <g clip-path="url(#kafaKes)"><circle cx="23" cy="60" r="9" fill="#d6a07a"/><circle cx="23" cy="62.3" r="9.5" fill="#2b1d14"/><path d="M17 56 Q23 53 29 56M16 60 Q23 57 30 60M18 64 Q23 62 28 64" stroke="#4a3426" stroke-width=".7" fill="none"/><circle cx="23" cy="60" r="9" fill="url(#kure)"/></g>
-<g><circle cx="23" cy="61" r="6.6" fill="none" stroke="url(#altin)" stroke-width="2"/><g fill="#ffe27a" stroke="#6e4a00" stroke-width=".4"><circle cx="23" cy="54.4" r="1.3"/><circle cx="29.3" cy="59" r="1.3"/><circle cx="26.9" cy="66.3" r="1.3"/><circle cx="19.1" cy="66.3" r="1.3"/><circle cx="16.7" cy="59" r="1.3"/></g></g></g></g></svg></div>`;
+${SAPKA(0, 23, 60, 30)}<g class="tac"><circle cx="23" cy="61" r="6.6" fill="none" stroke="url(#altin)" stroke-width="2"/><g fill="#ffe27a" stroke="#6e4a00" stroke-width=".4"><circle cx="23" cy="54.4" r="1.3"/><circle cx="29.3" cy="59" r="1.3"/><circle cx="26.9" cy="66.3" r="1.3"/><circle cx="19.1" cy="66.3" r="1.3"/><circle cx="16.7" cy="59" r="1.3"/></g></g></g></g></svg></div>`;
 // Araçlar: şoförün seçimi sunucuda durur ve herkeste açılır; yolcunun seçimi yalnız sayfa açık kaldıkça geçerli. Konumlar görselin yüzdesi: [sol, üst, en, boy]
 const ARACLAR = [
   { isim: 'Lamborghini', ad: 'Yeşil Lamborghini, üstten', foto: 'araba.jpg?v=4', oran: '1310/2630', hk: 2.133, kapi: true, sofor: [27.48, 38.78, 18.47, 15.59],
@@ -192,8 +194,8 @@ const ARACLAR = [
     yer: { on: [56.18, 38.75, 11.45, 10], arka_sol: [28.55, 55.83, 11.58, 12.22], arka_orta: [43.95, 55.83, 12.1, 12.22], arka_sag: [59.74, 55.83, 11.32, 12.22] } },
   { isim: 'Dinozor', ad: 'Sırtında koltuklar olan triceratops, üstten', foto: 'dino.jpg?v=2', oran: '1152/1800', hk: 1.5625, kapi: false, dis: true, sofor: [34.7, 36.1, 11, 11.9],
     yer: { on: [54.3, 36.1, 11, 11.9], arka_sol: [32.3, 48.1, 11, 11.9], arka_orta: [44.3, 48.1, 11, 11.9], arka_sag: [56.7, 48.1, 11, 11.9] } },
-  { isim: 'Eşek kervanı', ad: 'Birbirine bağlı beş eşek, üstten', foto: 'esek.jpg?v=1', oran: '9/16', hk: 1.778, kapi: false, esek: true, sofor: [44.4, 5.1, 11.6, 11.1],
-    yer: { on: [44.4, 27.9, 11.6, 8.1], arka_sol: [44.4, 45.7, 11.6, 8.1], arka_orta: [44.4, 64.2, 11.6, 8.1], arka_sag: [44.4, 83.4, 11.6, 8.1] } },
+  { isim: 'Eşek kervanı', ad: 'Birbirine bağlı beş eşek, üstten', foto: 'esek.jpg?v=2', oran: '9/16', hk: 1.778, kapi: false, esek: true, sofor: [41.2, 4, 17.8, 17],
+    yer: { on: [52.3, 43.5, 17.8, 12.5], arka_sol: [30.2, 42, 17.8, 12.5], arka_orta: [28.9, 74.3, 17.8, 12.5], arka_sag: [53.3, 76.5, 17.8, 12.5] } },
 ];
 let YER = ARACLAR[0].yer, arac = null, secim = null;
 localStorage.removeItem('arac'); // eski sürümün kalıcı seçimi
@@ -206,7 +208,9 @@ function aracKur() {
   car.classList.toggle('kapisiz', !a.kapi); car.classList.toggle('dis', !!a.dis); car.classList.toggle('esek', !!a.esek);
   if (a.kapi) car.querySelectorAll('.kanat img').forEach(i => i.src = a.foto);
   car.classList.add('bekle'); f.src = a.foto; f.alt = a.ad;
-  f.decode().catch(() => {}).then(() => { if (arac === a) car.classList.remove('bekle'); });
+  const hazir = [f];
+  if (a.esek) for (let i = 0; i < 5; i++) { const s = new Image(); s.src = `sapka-${i}.webp`; hazir.push(s); }
+  Promise.allSettled(hazir.map(i => i.decode())).then(() => { if (arac === a) car.classList.remove('bekle'); });
   const [x, y, w, h] = a.sofor; $('sofor').style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
 }
 const KAPI = { on: 'on-sag', arka_sol: 'ark-sol', arka_orta: 'ark-sag', arka_sag: 'ark-sag' };
@@ -215,7 +219,7 @@ const KISI = (k, gir) => { const [s, g] = RENK[k]; return `<svg class="kisi${gir
 <g class="bacak" fill="none" stroke-linecap="round"><path d="M11 32 Q2 32 1 41M29 32 Q38 32 39 41" stroke="#2c3850" stroke-width="6"/><path d="M1 42V39M39 42V39" stroke="#3a2417" stroke-width="5.5"/></g>
 <ellipse cx="20" cy="31" rx="16" ry="6" fill="#000" opacity=".35"/><g stroke="${g}" stroke-width="5" stroke-linecap="round" fill="none"><path d="M5 27 Q3 18 9 11"/><path d="M35 27 Q37 18 31 11"/></g>
 <g fill="#c99372"><circle cx="9" cy="10.5" r="2.6"/><circle cx="31" cy="10.5" r="2.6"/></g><path d="M2 29 Q2 22 11 21 L29 21 Q38 22 38 29 Q38 35 20 35 Q2 35 2 29Z" fill="${g}"/>
-<g fill="#b98262"><ellipse cx="12.2" cy="22.5" rx="1.5" ry="2.3"/><ellipse cx="27.8" cy="22.5" rx="1.5" ry="2.3"/></g><circle cx="20" cy="22" r="8" fill="#c99372"/><circle cx="20" cy="23.7" r="7.9" fill="${s}"/><circle cx="20" cy="22" r="8" fill="url(#kure)"/></svg>`; };
+<g fill="#b98262"><ellipse cx="12.2" cy="22.5" rx="1.5" ry="2.3"/><ellipse cx="27.8" cy="22.5" rx="1.5" ry="2.3"/></g><circle cx="20" cy="22" r="8" fill="#c99372"/><circle cx="20" cy="23.7" r="7.9" fill="${s}"/><circle cx="20" cy="22" r="8" fill="url(#kure)"/>${SAPKA(Object.keys(RENK).indexOf(k) + 1, 20, 22, 26)}</svg>`; };
 const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let acikKoltuk = null, oturan = null, mesgul = false;
 
@@ -286,7 +290,7 @@ function ciz() {
     b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
     b.className = 'seat ' + (mine ? 'benim' : r ? 'dolu' : 'bos');
     const ad = mine ? 'Sen' : r ? (r.isim || 'Dolu') : 'Boş';
-    b.innerHTML = (r ? KISI(k, oturan === k && !azHareket) : '') + `<span class="etiket">${esc(ad)}${r ? '' : `<span class="yer"> · ${KOLTUKLAR[k]}</span>`}${r?.binis ? `<small>${esc(r.binis)}</small>` : ''}</span>`;
+    b.innerHTML = (r ? KISI(k, oturan === k && !azHareket) : '') + `<span class="etiket">${esc(ad)}${r ? '' : `<small class="yer">${KOLTUKLAR[k]}</small>`}${r?.binis ? `<small>${esc(r.binis)}</small>` : ''}</span>`;
     b.setAttribute('aria-label', `${KOLTUKLAR[k]}: ${mine ? 'senin koltuğun' : r ? 'dolu' : 'boş'}`);
     b.onclick = () => koltukTik(k, r, mine);
     car.appendChild(b);
