@@ -38,9 +38,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system
 .car{position:relative;z-index:1;height:min(100% - 12px,calc(92vw * var(--hk,2.133)),760px);aspect-ratio:var(--oran,1310/2630);container-type:size}
 .car.kapisiz .kapi{display:none}
 .car.bekle{visibility:hidden} /* araç belli olup fotoğrafı inmeden hiçbir parça görünmesin */
-/* Eşek kervanı: etiket eşeğin sağrısında, dokunma alanı bütün eşek */
+/* Eşek kervanı: etiket eşeğin dış yanında (sol sütunda solda, sağda sağda), dokunma alanı bütün eşek */
 .car.esek .seat:not(.sofor)::before{content:"";position:absolute;inset:-40% -11%}
-.car.esek .seat .etiket,.car.esek .seat.bos .etiket{top:92%;bottom:auto;max-width:122%;font-size:max(11px,3.7cqw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.car.esek .seat .etiket,.car.esek .seat.bos .etiket{top:98%;bottom:auto;left:96%;translate:none;max-width:28cqw;font-size:max(11px,3.9cqw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.car.esek .seat:is([data-k="arka_sol"],[data-k="arka_orta"]) .etiket{left:auto!important;right:96%}
 .car.esek .seat.benim{box-shadow:none}.car.esek .otur,.car.esek .tac,.car:not(.esek) .sapka{display:none}.car:not(.esek) .bacak,.car:not(.esek) .yer{display:none}
 /* Küçük koltuklu araç: isim yolcuyu örtmesin; ön koltukta üste, arkada alta taşar */
 .car.dis .seat:not(.bos) .etiket{bottom:auto;top:92%;max-width:116%;padding:2px 3px;font-size:9px}.car.dis .seat[data-k="on"]:not(.bos) .etiket{top:auto;bottom:96%}
