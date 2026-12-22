@@ -40,7 +40,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system
 .car.bekle{visibility:hidden} /* araç belli olup fotoğrafı inmeden hiçbir parça görünmesin */
 /* Eşek kervanı: etiket eşeğin dış yanında (sol sütunda solda, sağda sağda), dokunma alanı bütün eşek */
 .car.esek .seat:not(.sofor)::before{content:"";position:absolute;inset:-40% -11%}
-.car.esek .seat .etiket,.car.esek .seat.bos .etiket{top:98%;bottom:auto;left:96%;translate:none;max-width:28cqw;font-size:max(11px,3.9cqw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.car.esek .seat .etiket,.car.esek .seat.bos .etiket{top:98%;bottom:auto;left:96%;translate:none;max-width:32cqw;font-size:max(11px,3.9cqw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .car.esek .seat:is([data-k="arka_sol"],[data-k="arka_orta"]) .etiket{left:auto!important;right:96%}
 .car.esek .seat.benim{box-shadow:none}.car.esek .otur,.car.esek .tac,.car:not(.esek) .sapka{display:none}.car:not(.esek) .bacak,.car:not(.esek) .yer{display:none}
 /* Küçük koltuklu araç: isim yolcuyu örtmesin; ön koltukta üste, arkada alta taşar */
@@ -71,19 +71,31 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system
 .seat.sars .etiket{animation:none}
 .kisi.gir{animation:gir .6s cubic-bezier(.2,.75,.25,1) both}
 @keyframes gir{from{translate:var(--dx) -12%;opacity:0}}
-/* Eşeğe biniş: yandan yürür, zıplar, semere oturur. İniş aynı yolun tersi. */
+/* Eşeğe biniş: yolcu arkadan koşup eşeğe yetişir, zıplar, semere oturur. İnişte atlar, yavaşlayıp kervanın gerisinde kalır. */
+.car.esek .seat{--dy:260%}.car.esek .seat:is([data-k="on"],[data-k="arka_sol"]){--dy:480%}
 .car.esek .seat[data-k="arka_orta"] .kisi{--dx:-90%!important} /* sol sütunda: soldan biner */
-.car.esek .kisi.gir{animation:bin 1.3s ease-in-out both}
-.car.esek .kisi.in{animation:inis 1.2s ease-in-out both}
-@keyframes bin{0%{translate:calc(var(--dx)*2.4) 25%;opacity:0}18%{opacity:1}52%{translate:calc(var(--dx)*1.15) 0;scale:1.2}76%{translate:calc(var(--dx)*.45) -14%;scale:1.6}100%{translate:0 0;scale:1.2}}
-@keyframes inis{0%{translate:0 0;scale:1.2}24%{translate:calc(var(--dx)*.45) -14%;scale:1.6}48%{translate:calc(var(--dx)*1.15) 0;scale:1.2}82%{opacity:1}100%{translate:calc(var(--dx)*2.4) 25%;opacity:0}}
+.car.esek .kisi,.car.esek .ben{transform:translate(var(--sx,0),var(--sy,0))} /* semerin salınımı, sahne() yazar */
+.car.esek .kisi.gir{animation:bin 2.4s both}
+.car.esek .kisi.in{animation:inis 2.2s both}
+@keyframes bin{0%{translate:calc(var(--dx)*1.5) var(--dy);opacity:0;animation-timing-function:cubic-bezier(.3,.3,.5,1)}10%{opacity:1}66%{translate:calc(var(--dx)*1.32) 4%;scale:1.2;animation-timing-function:ease-out}82%{translate:calc(var(--dx)*.5) -18%;scale:1.65;animation-timing-function:ease-in}92%{translate:0 2%;scale:1.12}100%{translate:0 0;scale:1.2}}
+@keyframes inis{0%{translate:0 0;scale:1.2;animation-timing-function:ease-out}18%{translate:calc(var(--dx)*.55) -18%;scale:1.6;animation-timing-function:ease-in}34%{translate:calc(var(--dx)*1.32) 0;scale:1.15;animation-timing-function:ease-in}88%{opacity:1}100%{translate:calc(var(--dx)*1.5) var(--dy);scale:1.2;opacity:0}}
+.kos{opacity:0}.kos path{transform-box:view-box;animation:adim .17s ease-in-out infinite alternate paused}.kos .t{animation-delay:-.17s}
+.kos .l{transform-origin:0 30px}.kos .k{transform-origin:0 27px}
+@keyframes adim{from{transform:scaleY(1)}to{transform:scaleY(-1)}}
+.gir .kos,.in .kos{animation:var(--ka) both}.gir{--ka:kosar 2.4s}.in{--ka:kosar 2.2s reverse}
+.car.esek :is(.gir,.in) .kos path{animation-play-state:running}
+.car.esek .gir :is(.kol,.bacak){animation:oturur 2.4s both}.car.esek .in :is(.kol,.bacak){animation:oturur 2.2s reverse both}
+@keyframes kosar{0%,68%{opacity:1}76%,100%{opacity:0}}@keyframes oturur{0%,68%{opacity:0}76%,100%{opacity:1}}
+.car.esek .seat:has(.in) .etiket{opacity:0}.car.esek .seat:has(.gir) .etiket{animation:etiketGel .3s 2.2s both}@keyframes etiketGel{from{opacity:0}}
+#yolCv{position:absolute;inset:0;width:100%;height:100%;display:none}.stage:has(.car.esek:not(.bekle)) #yolCv{display:block}
+.car.esek .foto{display:none}
 /* Şoför: arkasına yaslanmış; arada aynalara bakar, nefes alırken omuzlar hafifçe kalkar */
 .ben *{transform-box:view-box}
 .ben .kafa{transform-origin:23px 60px;animation:kafa 11s cubic-bezier(.45,0,.25,1) infinite}
 .ben .govde{transform-origin:23px 66px;animation:nefes 4.5s ease-in-out infinite}
 @keyframes kafa{0%,12%,30%,44%,60%,100%{transform:none}17%,25%{transform:rotate(-16deg)}49%,55%{transform:rotate(13deg)}}
 @keyframes nefes{50%{transform:scale(1.018)}}
-@media(prefers-reduced-motion:reduce){.ben *,.car .kisi.gir,.car .kisi.in,.sars{animation:none!important}.kanat{transition:none}}
+@media(prefers-reduced-motion:reduce){.ben *,.car .kisi.gir,.car .kisi.in,.kos path,.sars{animation:none!important}.kanat{transition:none}}
 .bar{position:absolute;z-index:4;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:12px;background:#121316c7;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid #ffffff17;border-radius:20px;padding:11px 11px 11px 16px;box-shadow:0 10px 28px #0007}
 .noktalar{display:flex;gap:5px;margin-top:8px}.noktalar i{width:24px;height:6px;border-radius:3px;background:#3d4047}.noktalar i.b{background:#e9e9e4}.noktalar i.sen{background:var(--amber)}
 .bar .txt{flex:1}
@@ -143,7 +155,7 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
 </head>
 <body>
 <div class="app">
-  <div class="stage"><div class="ust"><span class="chip" id="tarih"></span><button class="chip" id="aracBtn" aria-label="Aracı değiştir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l2 6v8H5v-8z"/><path d="M5 10h14M8 14h1M15 14h1M7 18v2M17 18v2"/></svg></button><span class="chip radyo" id="radyo"><button id="rOyna" aria-label="Radyoyu aç"></button><button id="rAd" aria-label="Sonraki istasyon">Radyo</button></span><span class="chip" id="parkChip"></span><audio id="rSes" preload="none"></audio></div><div class="car bekle" id="car">
+  <div class="stage"><canvas id="yolCv" aria-hidden="true"></canvas><div class="ust"><span class="chip" id="tarih"></span><button class="chip" id="aracBtn" aria-label="Aracı değiştir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l2 6v8H5v-8z"/><path d="M5 10h14M8 14h1M15 14h1M7 18v2M17 18v2"/></svg></button><span class="chip radyo" id="radyo"><button id="rOyna" aria-label="Radyoyu aç"></button><button id="rAd" aria-label="Sonraki istasyon">Radyo</button></span><span class="chip" id="parkChip"></span><audio id="rSes" preload="none"></audio></div><div class="car bekle" id="car">
     <img class="foto" alt="">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="kure" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient></defs></svg>
     <div class="kapi sol" id="kapi-on-sol" style="left:13.05%;top:31.91%;width:14.99%;height:18.07%"><div class="kanat"><img alt="" style="width:667.11%;left:-87.06%;top:-176.59%"></div></div><div class="kapi sag" id="kapi-on-sag" style="left:71.96%;top:31.91%;width:14.99%;height:18.07%"><div class="kanat"><img alt="" style="width:667.11%;left:-480.05%;top:-176.59%"></div></div><div class="kapi sol" id="kapi-ark-sol" style="left:12.72%;top:50.18%;width:15.55%;height:18.27%"><div class="kanat"><img alt="" style="width:643.09%;left:-81.80%;top:-274.66%"></div></div><div class="kapi sag" id="kapi-ark-sag" style="left:71.72%;top:50.18%;width:15.55%;height:18.27%"><div class="kanat"><img alt="" style="width:643.09%;left:-461.22%;top:-274.66%"></div></div>
@@ -187,6 +199,7 @@ const BEN = `<div class="seat sofor" id="sofor" role="img" aria-label="Şoför">
 <g class="kafa"><g fill="#c48d68"><ellipse cx="13.8" cy="60.5" rx="1.7" ry="2.6"/><ellipse cx="32.2" cy="60.5" rx="1.7" ry="2.6"/></g>
 <g clip-path="url(#kafaKes)"><circle cx="23" cy="60" r="9" fill="#d6a07a"/><circle cx="23" cy="62.3" r="9.5" fill="#2b1d14"/><path d="M17 56 Q23 53 29 56M16 60 Q23 57 30 60M18 64 Q23 62 28 64" stroke="#4a3426" stroke-width=".7" fill="none"/><circle cx="23" cy="60" r="9" fill="url(#kure)"/></g>
 ${SAPKA(0, 23, 60, 30)}<g class="tac"><circle cx="23" cy="61" r="6.6" fill="none" stroke="url(#altin)" stroke-width="2"/><g fill="#ffe27a" stroke="#6e4a00" stroke-width=".4"><circle cx="23" cy="54.4" r="1.3"/><circle cx="29.3" cy="59" r="1.3"/><circle cx="26.9" cy="66.3" r="1.3"/><circle cx="19.1" cy="66.3" r="1.3"/><circle cx="16.7" cy="59" r="1.3"/></g></g></g></g></svg></div>`;
+const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Araçlar: şoförün seçimi sunucuda durur ve herkeste açılır; yolcunun seçimi yalnız sayfa açık kaldıkça geçerli. Konumlar görselin yüzdesi: [sol, üst, en, boy]
 const ARACLAR = [
   { isim: 'Lamborghini', ad: 'Yeşil Lamborghini, üstten', foto: 'araba.jpg?v=4', oran: '1310/2630', hk: 2.133, kapi: true, sofor: [27.48, 38.78, 18.47, 15.59],
@@ -195,8 +208,8 @@ const ARACLAR = [
     yer: { on: [56.18, 38.75, 11.45, 10], arka_sol: [28.55, 55.83, 11.58, 12.22], arka_orta: [43.95, 55.83, 12.1, 12.22], arka_sag: [59.74, 55.83, 11.32, 12.22] } },
   { isim: 'Dinozor', ad: 'Sırtında koltuklar olan triceratops, üstten', foto: 'dino.jpg?v=2', oran: '1152/1800', hk: 1.5625, kapi: false, dis: true, sofor: [34.7, 36.1, 11, 11.9],
     yer: { on: [54.3, 36.1, 11, 11.9], arka_sol: [32.3, 48.1, 11, 11.9], arka_orta: [44.3, 48.1, 11, 11.9], arka_sag: [56.7, 48.1, 11, 11.9] } },
-  { isim: 'Eşek kervanı', ad: 'Birbirine bağlı beş eşek, üstten', foto: 'esek.jpg?v=2', oran: '9/16', hk: 1.778, kapi: false, esek: true, sofor: [41.2, 4, 17.8, 17],
-    yer: { on: [52.3, 43.5, 17.8, 12.5], arka_sol: [30.2, 42, 17.8, 12.5], arka_orta: [28.9, 74.3, 17.8, 12.5], arka_sag: [53.3, 76.5, 17.8, 12.5] } },
+  { isim: 'Eşek kervanı', ad: 'Birbirine bağlı beş eşek, üstten', foto: 'esek.jpg?v=3', oran: '860/1920', hk: 2.233, kapi: false, esek: true, sofor: [39.8, 6.2, 19.4, 14.8],
+    yer: { on: [54.7, 43.7, 19.4, 10.9], arka_sol: [27, 43.5, 19.4, 10.9], arka_orta: [25.6, 74.2, 19.4, 10.9], arka_sag: [55, 75.2, 19.4, 10.9] } },
 ];
 let YER = ARACLAR[0].yer, arac = null, secim = null;
 localStorage.removeItem('arac'); // eski sürümün kalıcı seçimi
@@ -208,20 +221,72 @@ function aracKur() {
   car.style.setProperty('--oran', a.oran); car.style.setProperty('--hk', a.hk);
   car.classList.toggle('kapisiz', !a.kapi); car.classList.toggle('dis', !!a.dis); car.classList.toggle('esek', !!a.esek);
   if (a.kapi) car.querySelectorAll('.kanat img').forEach(i => i.src = a.foto);
-  car.classList.add('bekle'); f.src = a.foto; f.alt = a.ad;
-  const hazir = [f];
-  if (a.esek) for (let i = 0; i < 5; i++) { const s = new Image(); s.src = `sapka-${i}.webp`; hazir.push(s); }
-  Promise.allSettled(hazir.map(i => i.decode())).then(() => { if (arac === a) car.classList.remove('bekle'); });
+  car.classList.add('bekle'); if (!a.esek) f.src = a.foto; f.alt = a.ad;
+  const hazir = a.esek ? sahneYukle() : [f];
+  Promise.allSettled(hazir.map(i => i.decode())).then(() => { if (arac !== a) return; car.classList.remove('bekle'); if (a.esek) sahneBasla(); });
   const [x, y, w, h] = a.sofor; $('sofor').style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
 }
+// Eşek kervanı sahnesi: durum yalnız zamana bağlı (sahne(t)). Yol karosu dikişsiz akar, her eşeğin yürüyüşü kendi
+// adım süresinde kapanan döngüdür; süreler farklı olduğundan tekrar anı göze çarpmaz. Ölçüler 1080x1920 sahne biriminde.
+const ESEK = [
+  { ad: 'lider', yer: 'sofor', x: 400, y: 60, w: 223, h: 443, kol: 8, n: 49,
+    sx: [-5.2,-4.6,-3.9,-3.0,-2.2,-1.3,-0.4,0.4,1.2,1.9,2.5,3.1,3.6,4.1,4.5,4.9,5.3,5.6,5.9,6.1,6.2,6.3,6.2,5.9,5.6,5.1,4.4,3.7,2.9,2.0,1.1,0.3,-0.6,-1.4,-2.1,-2.8,-3.4,-4.0,-4.5,-4.9,-5.4,-5.7,-6.0,-6.3,-6.4,-6.4,-6.4,-6.1,-5.8], sy: [3.7,4.0,4.0,3.8,3.3,2.7,1.9,1.0,0.1,-0.8,-1.5,-2.2,-2.7,-3.0,-3.0,-2.9,-2.6,-2.2,-1.7,-1.0,-0.4,0.2,0.8,1.3,1.7,2.0,2.1,2.0,1.8,1.5,1.0,0.4,-0.2,-0.9,-1.5,-2.1,-2.6,-2.9,-3.0,-3.0,-2.8,-2.3,-1.7,-0.9,-0.0,0.9,1.8,2.6,3.3] },
+  { ad: 'gri', yer: 'arka_sol', x: 285, y: 665, w: 198, h: 389, kol: 8, n: 37,
+    sx: [-5.3,-5.4,-5.3,-5.0,-4.5,-3.8,-3.1,-2.2,-1.4,-0.5,0.3,1.1,1.9,2.5,3.2,3.7,4.2,4.5,4.8,4.9,4.9,4.7,4.4,4.0,3.4,2.8,2.1,1.3,0.5,-0.3,-1.1,-1.9,-2.6,-3.4,-4.0,-4.6,-5.0], sy: [-4.2,-3.4,-2.4,-1.2,0.0,1.1,1.9,2.4,2.5,2.2,1.6,0.9,0.2,-0.4,-0.7,-0.7,-0.5,-0.0,0.6,1.2,1.8,2.3,2.6,2.7,2.7,2.5,2.1,1.6,1.0,0.3,-0.6,-1.5,-2.5,-3.3,-4.0,-4.4,-4.5] },
+  { ad: 'beyaz', yer: 'on', x: 545, y: 665, w: 198, h: 389, kol: 8, n: 36,
+    sx: [3.1,3.6,4.0,4.3,4.4,4.4,4.2,3.8,3.3,2.7,2.1,1.4,0.7,-0.0,-0.7,-1.3,-1.9,-2.4,-2.9,-3.4,-3.8,-4.0,-4.2,-4.2,-4.1,-3.8,-3.4,-2.9,-2.3,-1.6,-0.9,-0.2,0.5,1.3,1.9,2.6], sy: [-1.3,-0.8,-0.3,0.3,0.9,1.5,2.1,2.6,2.9,2.9,2.6,1.9,0.9,-0.4,-1.7,-2.9,-3.9,-4.3,-4.2,-3.5,-2.4,-1.1,0.4,1.6,2.6,3.0,3.0,2.6,1.8,0.9,-0.0,-0.8,-1.4,-1.7,-1.7,-1.6] },
+  { ad: 'siyah', yer: 'arka_orta', x: 280, y: 1236, w: 205, h: 368, kol: 8, n: 37,
+    sx: [-4.0,-3.7,-3.3,-2.8,-2.3,-1.8,-1.3,-0.8,-0.2,0.4,1.1,1.9,2.7,3.4,4.1,4.6,4.9,5.0,4.9,4.6,4.0,3.4,2.6,1.9,1.1,0.4,-0.2,-0.9,-1.5,-2.1,-2.6,-3.2,-3.6,-4.0,-4.2,-4.3,-4.3], sy: [0.7,1.2,1.6,1.9,1.9,1.8,1.5,0.9,0.3,-0.5,-1.2,-1.7,-2.1,-2.3,-2.1,-1.7,-1.1,-0.4,0.4,1.0,1.5,1.8,1.9,1.7,1.3,0.7,0.2,-0.4,-0.9,-1.3,-1.5,-1.5,-1.4,-1.2,-0.8,-0.3,0.2] },
+  { ad: 'benekli', yer: 'arka_sag', x: 545, y: 1236, w: 205, h: 393, kol: 8, n: 37,
+    sx: [-2.9,-3.4,-3.8,-4.0,-4.1,-4.0,-3.8,-3.5,-3.1,-2.7,-2.3,-1.9,-1.4,-0.9,-0.3,0.4,1.1,1.8,2.5,3.2,3.8,4.2,4.5,4.5,4.4,4.1,3.6,3.1,2.5,1.9,1.3,0.7,0.1,-0.5,-1.1,-1.7,-2.3], sy: [-1.3,-1.1,-0.8,-0.5,-0.2,0.1,0.4,0.7,1.0,1.3,1.6,1.7,1.8,1.6,1.3,0.8,0.1,-0.6,-1.2,-1.6,-1.8,-1.8,-1.4,-0.9,-0.2,0.4,1.0,1.3,1.4,1.2,0.8,0.3,-0.2,-0.8,-1.1,-1.4,-1.4] }
+];
+const ATLAS = .62, FPS = 24, HIZ = 220; // atlas ölçeği, kare hızı, yolun akışı (birim/sn)
+let yolImg, sapkalar, kervan = 0, olcu;
+function sahneYukle() {
+  const al = u => { const i = new Image(); i.src = u; return i; };
+  yolImg ??= al('yol.jpg'); ESEK.forEach(e => e.img ??= al(`esek-${e.ad}.webp`)); sapkalar ??= [0, 1, 2, 3, 4].map(n => al(`sapka-${n}.webp`));
+  return [yolImg, ...sapkalar, ...ESEK.map(e => e.img)];
+}
+function sahneOlc() {
+  const cv = $('yolCv'), d = Math.min(devicePixelRatio || 1, 2), c = $('car'), W = cv.clientWidth, H = cv.clientHeight, s = c.clientHeight / 1920;
+  cv.width = W * d; cv.height = H * d;
+  olcu = { d, W, H, s, x: c.offsetLeft - 90 * s, y: c.offsetTop, z: Math.max(s, W / 1080) };
+}
+function sahne(t) {
+  const { d, W, H, s, x, y, z } = olcu, g = $('yolCv').getContext('2d');
+  g.setTransform(d, 0, 0, d, 0, 0);
+  const kw = 1080 * z, kh = kw * yolImg.height / yolImg.width; // yol karosu
+  for (let k = (t * HIZ * s) % kh - kh; k < H; k += kh) g.drawImage(yolImg, (W - kw) / 2, k, kw, kh + .6);
+  g.setTransform(d * s, 0, 0, d * s, d * x, d * y);
+  const o = {};
+  for (const e of ESEK) {
+    const q = Math.floor(t * FPS) % e.n; o[e.yer] = [e.sx[q], e.sy[q]];
+    g.drawImage(e.img, q % e.kol * e.w, Math.floor(q / e.kol) * e.h, e.w, e.h, e.x, e.y, e.w / ATLAS, e.h / ATLAS);
+    const el = e.yer === 'sofor' ? $('sofor') : document.querySelector(`.seat[data-k="${e.yer}"]`);
+    if (el) { el.style.setProperty('--sx', e.sx[q] * s + 'px'); el.style.setProperty('--sy', e.sy[q] * s + 'px'); }
+  }
+  // Yular ipleri: semerin arkasından arkadakinin başlığına
+  for (const [a, b, x1, y1, x2, y2, bel] of [['sofor', 'arka_sol', 512, 415, 428, 738, 40], ['sofor', 'on', 522, 415, 624, 738, 30], ['arka_sol', 'arka_orta', 412, 1005, 420, 1312, 46], ['on', 'arka_sag', 650, 1008, 672, 1330, 40]]) {
+    g.beginPath(); g.moveTo(x1 + o[a][0], y1 + o[a][1]);
+    g.quadraticCurveTo((x1 + x2) / 2 + bel + 7 * Math.sin(t * 4.1 + x1), (y1 + y2) / 2 + 30, x2 + o[b][0], y2 + o[b][1]);
+    g.lineCap = 'round'; g.setLineDash([]); g.lineWidth = 8; g.strokeStyle = '#6b5236'; g.stroke();
+    g.lineWidth = 5.5; g.strokeStyle = '#c9ab7c'; g.stroke(); g.setLineDash([3, 6]); g.lineWidth = 5; g.strokeStyle = '#a3855a'; g.stroke();
+  }
+}
+function sahneBasla() {
+  cancelAnimationFrame(kervan); sahneOlc();
+  if (azHareket) return sahne(0);
+  const adim = ms => { if (!arac.esek) return; sahne(ms / 1000); kervan = requestAnimationFrame(adim); };
+  kervan = requestAnimationFrame(adim);
+}
+new ResizeObserver(() => { if (olcu && arac?.esek) { sahneOlc(); sahne(azHareket ? 0 : performance.now() / 1000); } }).observe($('car'));
 const KAPI = { on: 'on-sag', arka_sol: 'ark-sol', arka_orta: 'ark-sag', arka_sag: 'ark-sag' };
 const RENK = { on: ['#3b2416', '#7a2e2e'], arka_sol: ['#141414', '#2c4a7a'], arka_orta: ['#6b4a2a', '#555a60'], arka_sag: ['#1d1d1d', '#2e6b4f'] }; // [saç, gömlek]
 const KISI = (k, gir) => { const [s, g] = RENK[k]; return `<svg class="kisi${gir ? ' gir' : ''}" style="--dx:${KAPI[k].endsWith('sol') ? -90 : 90}%" viewBox="0 0 40 50" aria-hidden="true">
 <g class="bacak" fill="none" stroke-linecap="round"><path d="M11 32 Q2 32 1 41M29 32 Q38 32 39 41" stroke="#2c3850" stroke-width="6"/><path d="M1 42V39M39 42V39" stroke="#3a2417" stroke-width="5.5"/></g>
-<ellipse cx="20" cy="31" rx="16" ry="6" fill="#000" opacity=".35"/><g stroke="${g}" stroke-width="5" stroke-linecap="round" fill="none"><path d="M5 27 Q3 18 9 11"/><path d="M35 27 Q37 18 31 11"/></g>
-<g fill="#c99372"><circle cx="9" cy="10.5" r="2.6"/><circle cx="31" cy="10.5" r="2.6"/></g><path d="M2 29 Q2 22 11 21 L29 21 Q38 22 38 29 Q38 35 20 35 Q2 35 2 29Z" fill="${g}"/>
+<ellipse cx="20" cy="31" rx="16" ry="6" fill="#000" opacity=".35"/><g class="kos" fill="none" stroke-linecap="round"><path class="l" d="M14 30V15" stroke="#2c3850" stroke-width="6.5"/><path class="l t" d="M26 30V15" stroke="#2c3850" stroke-width="6.5"/><path class="k t" d="M4 27Q2 20 7 14" stroke="${g}" stroke-width="5"/><path class="k" d="M36 27Q38 20 33 14" stroke="${g}" stroke-width="5"/></g><g class="kol" stroke="${g}" stroke-width="5" stroke-linecap="round" fill="none"><path d="M5 27 Q3 18 9 11"/><path d="M35 27 Q37 18 31 11"/></g>
+<g class="kol" fill="#c99372"><circle cx="9" cy="10.5" r="2.6"/><circle cx="31" cy="10.5" r="2.6"/></g><path d="M2 29 Q2 22 11 21 L29 21 Q38 22 38 29 Q38 35 20 35 Q2 35 2 29Z" fill="${g}"/>
 <g fill="#b98262"><ellipse cx="12.2" cy="22.5" rx="1.5" ry="2.3"/><ellipse cx="27.8" cy="22.5" rx="1.5" ry="2.3"/></g><circle cx="20" cy="22" r="8" fill="#c99372"/><circle cx="20" cy="23.7" r="7.9" fill="${s}"/><circle cx="20" cy="22" r="8" fill="url(#kure)"/>${SAPKA(Object.keys(RENK).indexOf(k) + 1, 20, 22, 26)}</svg>`; };
-const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let acikKoltuk = null, oturan = null, mesgul = false;
 
 // Sesler Web Audio ile üretilir (dosya yok). Gürültü tohumlu: her çalışta aynı ses.
@@ -246,6 +311,7 @@ function ses(tip, gec = 0) {
     };
     if (tip === 'kilit') for (const d of [0, .12]) { gurultu(t0 + d, .06, 'bandpass', 1800, 3, .8); ton(t0 + d, .08, 160, 70, .5); }
     if (tip === 'ac') { gurultu(t0, .05, 'bandpass', 2500, 2, .4); gurultu(t0 + .03, .55, 'bandpass', 500, 1.2, .18, 1400); }
+    if (tip === 'kos') { for (let i = 0; i < 9; i++) gurultu(t0 + i * .17, .05, 'lowpass', 700, .8, .12 + i * .035, 250); ton(t0 + 2.15, .16, 120, 50, .5); gurultu(t0 + 2.15, .1, 'lowpass', 500, .7, .4, 150); }
     if (tip === 'nal') for (const d of [0, .16, .34, .5]) { gurultu(t0 + d, .05, 'bandpass', 900, 4, .7); ton(t0 + d, .06, 420, 180, .25); }
     if (tip === 'kapa') { ton(t0, .22, 95, 40, .9); gurultu(t0, .14, 'lowpass', 600, .7, .7, 150); }
   } catch {}
@@ -339,7 +405,7 @@ function koltukTik(k, r, mine) {
         if (!r.ok) { $('kErr').textContent = r.hata; $('ayirB').disabled = false; yukle(); return; }
         // Yolcu koltuğa girer, sonra kapı kapanır.
         oturan = k; acikKoltuk = null; $('koltuk').close(); toast('Koltuk senin.');
-        await yukle(); if (arac.esek) ses('nal'); setTimeout(() => kapi(k, false), azHareket ? 0 : 650);
+        await yukle(); if (arac.esek && !azHareket) { ses('kos'); mesgul = true; setTimeout(() => mesgul = false, 2400); } setTimeout(() => kapi(k, false), azHareket ? 0 : 650);
       } catch (er) { $('kErr').textContent = er.message; $('ayirB').disabled = false; }
     };
   }
@@ -351,8 +417,8 @@ function koltukTik(k, r, mine) {
 async function inis(k) {
   const s = document.querySelector(`.seat[data-k="${k}"] .kisi`);
   if (!arac.esek || azHareket || !s) return;
-  s.classList.remove('gir'); void s.getBoundingClientRect(); s.classList.add('in'); ses('nal', .5);
-  mesgul = true; await new Promise(r => setTimeout(r, 1200)); mesgul = false;
+  s.classList.remove('gir'); void s.getBoundingClientRect(); s.classList.add('in'); ses('nal', .7);
+  mesgul = true; await new Promise(r => setTimeout(r, 2200)); mesgul = false;
 }
 // Seçmeden kapatırsa kapı boş kapanır.
 $('koltuk').addEventListener('close', () => { const k = acikKoltuk; acikKoltuk = null; if (k) setTimeout(() => kapi(k, false), 120); });
