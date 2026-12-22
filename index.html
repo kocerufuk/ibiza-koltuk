@@ -37,6 +37,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system
 .radyo.acik{border-color:#ffc21a66}.radyo.acik #rOyna{color:var(--amber)}
 .car{position:relative;z-index:1;height:min(100% - 12px,calc(92vw * var(--hk,2.133)),760px);aspect-ratio:var(--oran,1310/2630);container-type:size}
 .car.kapisiz .kapi{display:none}
+.car.bekle{visibility:hidden} /* araç belli olup fotoğrafı inmeden hiçbir parça görünmesin */
+/* Eşek kervanı: etiket eşeğin yanında, dokunma alanı bütün eşek */
+.car.esek .seat:not(.sofor)::before{content:"";position:absolute;inset:-45% -45%}
+.car.esek .seat .etiket,.car.esek .seat.bos .etiket{left:100%;top:50%;bottom:auto;translate:22px -50%;max-width:none;white-space:nowrap}
+.car.esek .seat.benim{box-shadow:none}.car.esek .otur{display:none}.car:not(.esek) .bacak,.car:not(.esek) .etiket .yer{display:none}
 /* Küçük koltuklu araç: isim yolcuyu örtmesin; ön koltukta üste, arkada alta taşar */
 .car.dis .seat:not(.bos) .etiket{bottom:auto;top:92%;max-width:116%;padding:2px 3px;font-size:9px}.car.dis .seat[data-k="on"]:not(.bos) .etiket{top:auto;bottom:96%}
 .foto{position:absolute;inset:0;width:100%;height:100%;display:block;
@@ -65,20 +70,26 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system
 .seat.sars .etiket{animation:none}
 .kisi.gir{animation:gir .6s cubic-bezier(.2,.75,.25,1) both}
 @keyframes gir{from{translate:var(--dx) -12%;opacity:0}}
+/* Eşeğe biniş: yandan yürür, zıplar, semere oturur. İniş aynı yolun tersi. */
+.car.esek .kisi{--dx:-90%!important} /* etiket sağda, yolcu soldan yaklaşır */
+.car.esek .kisi.gir{animation:bin 1.3s ease-in-out both}
+.car.esek .kisi.in{animation:inis 1.2s ease-in-out both}
+@keyframes bin{0%{translate:calc(var(--dx)*2.4) 25%;opacity:0}18%{opacity:1}52%{translate:calc(var(--dx)*1.15) 0;scale:1.2}76%{translate:calc(var(--dx)*.45) -14%;scale:1.6}100%{translate:0 0;scale:1.2}}
+@keyframes inis{0%{translate:0 0;scale:1.2}24%{translate:calc(var(--dx)*.45) -14%;scale:1.6}48%{translate:calc(var(--dx)*1.15) 0;scale:1.2}82%{opacity:1}100%{translate:calc(var(--dx)*2.4) 25%;opacity:0}}
 /* Şoför: arkasına yaslanmış; arada aynalara bakar, nefes alırken omuzlar hafifçe kalkar */
 .ben *{transform-box:view-box}
 .ben .kafa{transform-origin:23px 60px;animation:kafa 11s cubic-bezier(.45,0,.25,1) infinite}
 .ben .govde{transform-origin:23px 66px;animation:nefes 4.5s ease-in-out infinite}
 @keyframes kafa{0%,12%,30%,44%,60%,100%{transform:none}17%,25%{transform:rotate(-16deg)}49%,55%{transform:rotate(13deg)}}
 @keyframes nefes{50%{transform:scale(1.018)}}
-@media(prefers-reduced-motion:reduce){.ben *,.kisi.gir,.sars{animation:none!important}.kanat{transition:none}}
+@media(prefers-reduced-motion:reduce){.ben *,.car .kisi.gir,.car .kisi.in,.sars{animation:none!important}.kanat{transition:none}}
 .bar{position:absolute;z-index:4;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:12px;background:#121316c7;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid #ffffff17;border-radius:20px;padding:11px 11px 11px 16px;box-shadow:0 10px 28px #0007}
 .noktalar{display:flex;gap:5px;margin-top:8px}.noktalar i{width:24px;height:6px;border-radius:3px;background:#3d4047}.noktalar i.b{background:#e9e9e4}.noktalar i.sen{background:var(--amber)}
 .bar .txt{flex:1}
 #durum{font-weight:800;font-size:18px;line-height:1.2}
 #alt{color:var(--mute);font-size:13px;margin-top:2px}
 .ic{position:relative;flex:none;width:50px;height:50px;border-radius:16px;border:0;background:var(--card2);color:var(--ink);display:grid;place-items:center;cursor:pointer;font:800 16px Figtree,sans-serif}
-.ic svg{width:24px;height:24px}
+.ic[hidden]{display:none}.ic svg{width:24px;height:24px}
 .ic.dolu-hesap{background:var(--amber);color:#1a1300}
 .dot{position:absolute;top:8px;right:8px;width:11px;height:11px;border-radius:50%;background:var(--amber);border:2px solid var(--card2)}
 button:focus-visible,input:focus-visible,label:has(input:focus-visible){outline:3px solid #5aa2ff;outline-offset:2px}
@@ -131,10 +142,10 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
 </head>
 <body>
 <div class="app">
-  <div class="stage"><div class="ust"><span class="chip" id="tarih"></span><button class="chip" id="aracBtn" aria-label="Aracı değiştir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l2 6v8H5v-8z"/><path d="M5 10h14M8 14h1M15 14h1M7 18v2M17 18v2"/></svg></button><span class="chip radyo" id="radyo"><button id="rOyna" aria-label="Radyoyu aç"></button><button id="rAd" aria-label="Sonraki istasyon">Radyo</button></span><span class="chip" id="parkChip"></span><audio id="rSes" preload="none"></audio></div><div class="car" id="car">
+  <div class="stage"><div class="ust"><span class="chip" id="tarih"></span><button class="chip" id="aracBtn" aria-label="Aracı değiştir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l2 6v8H5v-8z"/><path d="M5 10h14M8 14h1M15 14h1M7 18v2M17 18v2"/></svg></button><span class="chip radyo" id="radyo"><button id="rOyna" aria-label="Radyoyu aç"></button><button id="rAd" aria-label="Sonraki istasyon">Radyo</button></span><span class="chip" id="parkChip"></span><audio id="rSes" preload="none"></audio></div><div class="car bekle" id="car">
     <img class="foto" alt="">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="kure" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient></defs></svg>
-    <div class="kapi sol" id="kapi-on-sol" style="left:13.05%;top:31.91%;width:14.99%;height:18.07%"><div class="kanat"><img src="araba.jpg?v=4" alt="" style="width:667.11%;left:-87.06%;top:-176.59%"></div></div><div class="kapi sag" id="kapi-on-sag" style="left:71.96%;top:31.91%;width:14.99%;height:18.07%"><div class="kanat"><img src="araba.jpg?v=4" alt="" style="width:667.11%;left:-480.05%;top:-176.59%"></div></div><div class="kapi sol" id="kapi-ark-sol" style="left:12.72%;top:50.18%;width:15.55%;height:18.27%"><div class="kanat"><img src="araba.jpg?v=4" alt="" style="width:643.09%;left:-81.80%;top:-274.66%"></div></div><div class="kapi sag" id="kapi-ark-sag" style="left:71.72%;top:50.18%;width:15.55%;height:18.27%"><div class="kanat"><img src="araba.jpg?v=4" alt="" style="width:643.09%;left:-461.22%;top:-274.66%"></div></div>
+    <div class="kapi sol" id="kapi-on-sol" style="left:13.05%;top:31.91%;width:14.99%;height:18.07%"><div class="kanat"><img alt="" style="width:667.11%;left:-87.06%;top:-176.59%"></div></div><div class="kapi sag" id="kapi-on-sag" style="left:71.96%;top:31.91%;width:14.99%;height:18.07%"><div class="kanat"><img alt="" style="width:667.11%;left:-480.05%;top:-176.59%"></div></div><div class="kapi sol" id="kapi-ark-sol" style="left:12.72%;top:50.18%;width:15.55%;height:18.27%"><div class="kanat"><img alt="" style="width:643.09%;left:-81.80%;top:-274.66%"></div></div><div class="kapi sag" id="kapi-ark-sag" style="left:71.72%;top:50.18%;width:15.55%;height:18.27%"><div class="kanat"><img alt="" style="width:643.09%;left:-461.22%;top:-274.66%"></div></div>
   </div>
   <div class="bar">
     <div class="txt"><div id="durum" role="status">Yükleniyor…</div><div id="alt"></div><div class="noktalar" id="nokta" aria-hidden="true"></div></div>
@@ -148,7 +159,7 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
 <div id="toast" role="status"></div>
 
 <dialog id="hesap"><div class="sheet"><div class="grip"></div><div id="hesapIc"></div></div></dialog>
-<dialog id="arac"><div class="sheet"><div class="grip"></div><h2>Araç seç</h2><div class="araclar" id="aracList"></div></div></dialog>
+<dialog id="arac"><div class="sheet"><div class="grip"></div><h2>Araç seç</h2><p class="muted" id="aracNot"></p><div class="araclar" id="aracList"></div></div></dialog>
 <dialog id="koltuk"><div class="sheet"><div class="grip"></div><div id="koltukIc"></div></div></dialog>
 <dialog id="chat"><div class="sheet">
   <div class="chathead"><h2>Sohbet</h2><button class="x" id="chatX" aria-label="Kapat">×</button></div>
@@ -165,15 +176,15 @@ const BEN = `<div class="seat sofor" id="sofor" role="img" aria-label="Şoför">
 <defs><clipPath id="kafaKes"><circle cx="23" cy="60" r="9"/></clipPath><linearGradient id="altin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffc21a"/><stop offset="1" stop-color="#a86a00"/></linearGradient>
 <linearGradient id="kot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a3d"/><stop offset=".35" stop-color="#34445f"/><stop offset="1" stop-color="#2b3850"/></linearGradient></defs>
 <ellipse cx="23" cy="50" rx="19" ry="22" fill="#000" opacity=".35"/>
-<g fill="url(#kot)"><rect x="12.5" y="20" width="9.5" height="34" rx="4.6"/><rect x="24" y="20" width="9.5" height="34" rx="4.6"/></g>
+<g class="bacak" fill="none" stroke-linecap="round"><path d="M13 62 Q3 60 2 74M33 62 Q43 60 44 74" stroke="#34445f" stroke-width="7"/><path d="M2 75V72M44 75V72" stroke="#3a2417" stroke-width="6.5"/></g><g class="otur" fill="url(#kot)"><rect x="12.5" y="20" width="9.5" height="34" rx="4.6"/><rect x="24" y="20" width="9.5" height="34" rx="4.6"/></g>
 <g class="govde">
-<g fill="none" stroke="#22304f" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 57 Q2 44 4 36 Q6 22 11 7"/><path d="M40 57 Q45 46 43 39 Q40 33 33 30"/></g>
-<g fill="#d6a07a"><circle cx="11" cy="6.5" r="3"/><ellipse cx="31.5" cy="29.5" rx="3.2" ry="2.8"/></g>
+<g class="bacak"><path d="M7 57 Q3 46 15 37M39 57 Q43 46 31 37" fill="none" stroke="#22304f" stroke-width="5.5" stroke-linecap="round"/><g fill="#d6a07a"><circle cx="16" cy="36" r="3"/><circle cx="30" cy="36" r="3"/></g></g><g class="otur" fill="none" stroke="#22304f" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 57 Q2 44 4 36 Q6 22 11 7"/><path d="M40 57 Q45 46 43 39 Q40 33 33 30"/></g>
+<g class="otur" fill="#d6a07a"><circle cx="11" cy="6.5" r="3"/><ellipse cx="31.5" cy="29.5" rx="3.2" ry="2.8"/></g>
 <path d="M2 60 Q2 51 13 50 L33 50 Q44 51 44 60 Q44 68 23 68 Q2 68 2 60Z" fill="#22304f"/><path d="M13 50.5 Q23 48 33 50.5" stroke="#3a4a6e" fill="none"/>
 <g class="kafa"><g fill="#c48d68"><ellipse cx="13.8" cy="60.5" rx="1.7" ry="2.6"/><ellipse cx="32.2" cy="60.5" rx="1.7" ry="2.6"/></g>
 <g clip-path="url(#kafaKes)"><circle cx="23" cy="60" r="9" fill="#d6a07a"/><circle cx="23" cy="62.3" r="9.5" fill="#2b1d14"/><path d="M17 56 Q23 53 29 56M16 60 Q23 57 30 60M18 64 Q23 62 28 64" stroke="#4a3426" stroke-width=".7" fill="none"/><circle cx="23" cy="60" r="9" fill="url(#kure)"/></g>
 <g><circle cx="23" cy="61" r="6.6" fill="none" stroke="url(#altin)" stroke-width="2"/><g fill="#ffe27a" stroke="#6e4a00" stroke-width=".4"><circle cx="23" cy="54.4" r="1.3"/><circle cx="29.3" cy="59" r="1.3"/><circle cx="26.9" cy="66.3" r="1.3"/><circle cx="19.1" cy="66.3" r="1.3"/><circle cx="16.7" cy="59" r="1.3"/></g></g></g></g></svg></div>`;
-// Araçlar: menüden seçilir, seçim bu cihazda saklanır. Konumlar görselin yüzdesi: [sol, üst, en, boy]
+// Araçlar: şoförün seçimi sunucuda durur ve herkeste açılır; yolcunun seçimi yalnız sayfa açık kaldıkça geçerli. Konumlar görselin yüzdesi: [sol, üst, en, boy]
 const ARACLAR = [
   { isim: 'Lamborghini', ad: 'Yeşil Lamborghini, üstten', foto: 'araba.jpg?v=4', oran: '1310/2630', hk: 2.133, kapi: true, sofor: [27.48, 38.78, 18.47, 15.59],
     yer: { on: [54.87, 41.55, 16.92, 11.24], arka_sol: [28.84, 56.8, 14.75, 11.65], arka_orta: [43.59, 56.8, 13.71, 11.65], arka_sag: [57.3, 56.8, 14.1, 11.65] } },
@@ -181,21 +192,27 @@ const ARACLAR = [
     yer: { on: [56.18, 38.75, 11.45, 10], arka_sol: [28.55, 55.83, 11.58, 12.22], arka_orta: [43.95, 55.83, 12.1, 12.22], arka_sag: [59.74, 55.83, 11.32, 12.22] } },
   { isim: 'Dinozor', ad: 'Sırtında koltuklar olan triceratops, üstten', foto: 'dino.jpg?v=2', oran: '1152/1800', hk: 1.5625, kapi: false, dis: true, sofor: [34.7, 36.1, 11, 11.9],
     yer: { on: [54.3, 36.1, 11, 11.9], arka_sol: [32.3, 48.1, 11, 11.9], arka_orta: [44.3, 48.1, 11, 11.9], arka_sag: [56.7, 48.1, 11, 11.9] } },
+  { isim: 'Eşek kervanı', ad: 'Birbirine bağlı beş eşek, üstten', foto: 'esek.jpg?v=1', oran: '9/16', hk: 1.778, kapi: false, esek: true, sofor: [44.4, 5.1, 11.6, 11.1],
+    yer: { on: [44.4, 27.9, 11.6, 8.1], arka_sol: [44.4, 45.7, 11.6, 8.1], arka_orta: [44.4, 64.2, 11.6, 8.1], arka_sag: [44.4, 83.4, 11.6, 8.1] } },
 ];
-let YER = ARACLAR[0].yer, arac = null;
+let YER = ARACLAR[0].yer, arac = null, secim = null;
+localStorage.removeItem('arac'); // eski sürümün kalıcı seçimi
 function aracKur() {
-  const a = ARACLAR[+localStorage.arac] || ARACLAR[0];
+  const a = ARACLAR[secim ?? D.arac] || ARACLAR[0];
   if (a === arac) return;
   arac = a; YER = a.yer;
   const car = $('car'), f = car.querySelector('.foto');
   car.style.setProperty('--oran', a.oran); car.style.setProperty('--hk', a.hk);
-  car.classList.toggle('kapisiz', !a.kapi); car.classList.toggle('dis', !!a.dis);
-  f.src = a.foto; f.alt = a.ad;
+  car.classList.toggle('kapisiz', !a.kapi); car.classList.toggle('dis', !!a.dis); car.classList.toggle('esek', !!a.esek);
+  if (a.kapi) car.querySelectorAll('.kanat img').forEach(i => i.src = a.foto);
+  car.classList.add('bekle'); f.src = a.foto; f.alt = a.ad;
+  f.decode().catch(() => {}).then(() => { if (arac === a) car.classList.remove('bekle'); });
   const [x, y, w, h] = a.sofor; $('sofor').style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
 }
 const KAPI = { on: 'on-sag', arka_sol: 'ark-sol', arka_orta: 'ark-sag', arka_sag: 'ark-sag' };
 const RENK = { on: ['#3b2416', '#7a2e2e'], arka_sol: ['#141414', '#2c4a7a'], arka_orta: ['#6b4a2a', '#555a60'], arka_sag: ['#1d1d1d', '#2e6b4f'] }; // [saç, gömlek]
 const KISI = (k, gir) => { const [s, g] = RENK[k]; return `<svg class="kisi${gir ? ' gir' : ''}" style="--dx:${KAPI[k].endsWith('sol') ? -90 : 90}%" viewBox="0 0 40 50" aria-hidden="true">
+<g class="bacak" fill="none" stroke-linecap="round"><path d="M11 32 Q2 32 1 41M29 32 Q38 32 39 41" stroke="#2c3850" stroke-width="6"/><path d="M1 42V39M39 42V39" stroke="#3a2417" stroke-width="5.5"/></g>
 <ellipse cx="20" cy="31" rx="16" ry="6" fill="#000" opacity=".35"/><g stroke="${g}" stroke-width="5" stroke-linecap="round" fill="none"><path d="M5 27 Q3 18 9 11"/><path d="M35 27 Q37 18 31 11"/></g>
 <g fill="#c99372"><circle cx="9" cy="10.5" r="2.6"/><circle cx="31" cy="10.5" r="2.6"/></g><path d="M2 29 Q2 22 11 21 L29 21 Q38 22 38 29 Q38 35 20 35 Q2 35 2 29Z" fill="${g}"/>
 <g fill="#b98262"><ellipse cx="12.2" cy="22.5" rx="1.5" ry="2.3"/><ellipse cx="27.8" cy="22.5" rx="1.5" ry="2.3"/></g><circle cx="20" cy="22" r="8" fill="#c99372"/><circle cx="20" cy="23.7" r="7.9" fill="${s}"/><circle cx="20" cy="22" r="8" fill="url(#kure)"/></svg>`; };
@@ -224,10 +241,12 @@ function ses(tip, gec = 0) {
     };
     if (tip === 'kilit') for (const d of [0, .12]) { gurultu(t0 + d, .06, 'bandpass', 1800, 3, .8); ton(t0 + d, .08, 160, 70, .5); }
     if (tip === 'ac') { gurultu(t0, .05, 'bandpass', 2500, 2, .4); gurultu(t0 + .03, .55, 'bandpass', 500, 1.2, .18, 1400); }
+    if (tip === 'nal') for (const d of [0, .16, .34, .5]) { gurultu(t0 + d, .05, 'bandpass', 900, 4, .7); ton(t0 + d, .06, 420, 180, .25); }
     if (tip === 'kapa') { ton(t0, .22, 95, 40, .9); gurultu(t0, .14, 'lowpass', 600, .7, .7, 150); }
   } catch {}
 }
 function kapi(k, acik) {
+  if (arac.esek) return;
   const d = $('kapi-' + KAPI[k]);
   if (d.classList.contains('acik') === acik) return;
   d.classList.toggle('acik', acik);
@@ -267,7 +286,7 @@ function ciz() {
     b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
     b.className = 'seat ' + (mine ? 'benim' : r ? 'dolu' : 'bos');
     const ad = mine ? 'Sen' : r ? (r.isim || 'Dolu') : 'Boş';
-    b.innerHTML = (r ? KISI(k, oturan === k && !azHareket) : '') + `<span class="etiket">${esc(ad)}${r?.binis ? `<small>${esc(r.binis)}</small>` : ''}</span>`;
+    b.innerHTML = (r ? KISI(k, oturan === k && !azHareket) : '') + `<span class="etiket">${esc(ad)}${r ? '' : `<span class="yer"> · ${KOLTUKLAR[k]}</span>`}${r?.binis ? `<small>${esc(r.binis)}</small>` : ''}</span>`;
     b.setAttribute('aria-label', `${KOLTUKLAR[k]}: ${mine ? 'senin koltuğun' : r ? 'dolu' : 'boş'}`);
     b.onclick = () => koltukTik(k, r, mine);
     car.appendChild(b);
@@ -300,7 +319,7 @@ function koltukTik(k, r, mine) {
     ic.innerHTML = `<h2>${esc(KOLTUKLAR[k])}</h2><p class="muted">Senin koltuğun · Biniş: ${esc(D.ben.binis)}</p><button class="btn ghost" id="iptalB">Rezervasyonu iptal et</button><p class="err" id="kErr"></p>`;
     $('iptalB').onclick = async () => {
       $('iptalB').disabled = true;
-      try { await rpc('iptal_et', { p_sicil: cred.sicil, p_pin: cred.pin }); acikKoltuk = null; $('koltuk').close(); toast('İptal edildi.'); await yukle(); kapi(k, false); }
+      try { await rpc('iptal_et', { p_sicil: cred.sicil, p_pin: cred.pin }); acikKoltuk = null; $('koltuk').close(); toast('İptal edildi.'); await inis(k); await yukle(); kapi(k, false); }
       catch (e) { $('kErr').textContent = e.message; $('iptalB').disabled = false; }
     };
   } else {
@@ -315,13 +334,20 @@ function koltukTik(k, r, mine) {
         if (!r.ok) { $('kErr').textContent = r.hata; $('ayirB').disabled = false; yukle(); return; }
         // Yolcu koltuğa girer, sonra kapı kapanır.
         oturan = k; acikKoltuk = null; $('koltuk').close(); toast('Koltuk senin.');
-        await yukle(); setTimeout(() => kapi(k, false), azHareket ? 0 : 650);
+        await yukle(); if (arac.esek) ses('nal'); setTimeout(() => kapi(k, false), azHareket ? 0 : 650);
       } catch (er) { $('kErr').textContent = er.message; $('ayirB').disabled = false; }
     };
   }
   // Önce kapı açılır, sonra alttan kart gelir.
   acikKoltuk = k; kapi(k, true); mesgul = true;
-  setTimeout(() => { mesgul = false; ac('koltuk'); }, azHareket ? 0 : 550);
+  setTimeout(() => { mesgul = false; ac('koltuk'); }, azHareket || arac.esek ? 0 : 550);
+}
+// Eşekten iniş bitince koltuk boş çizilir.
+async function inis(k) {
+  const s = document.querySelector(`.seat[data-k="${k}"] .kisi`);
+  if (!arac.esek || azHareket || !s) return;
+  s.classList.remove('gir'); void s.getBoundingClientRect(); s.classList.add('in'); ses('nal', .5);
+  mesgul = true; await new Promise(r => setTimeout(r, 1200)); mesgul = false;
 }
 // Seçmeden kapatırsa kapı boş kapanır.
 $('koltuk').addEventListener('close', () => { const k = acikKoltuk; acikKoltuk = null; if (k) setTimeout(() => kapi(k, false), 120); });
@@ -427,15 +453,20 @@ rCiz();
 
 $('aracBtn').onclick = () => {
   $('aracList').innerHTML = ARACLAR.map((a, i) => `<button type="button" data-i="${i}" aria-pressed="${a === arac}"><img src="${a.foto}" alt="">${a.isim}</button>`).join('');
+  $('aracNot').textContent = D?.ben?.admin ? 'Seçtiğin araç herkesin ana ekranında açılır.' : 'Seçimin uygulamayı kapatana kadar geçerli.';
   ac('arac');
 };
 $('aracList').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
-  localStorage.arac = b.dataset.i; $('arac').close(); if (D) ciz();
+  $('arac').close(); if (!D) return;
+  const i = +b.dataset.i;
+  if (!D.ben?.admin) { secim = i; return ciz(); }
+  secim = null; D.arac = i; ciz();
+  rpc('admin_arac', { p_sifre: JSON.stringify({ s: cred.sicil, p: cred.pin }), p_arac: i }).catch(() => { toast('Araç kaydedilemedi, tekrar dene.'); yukle(); });
 };
 
 const acik = () => [...document.querySelectorAll('dialog')].some(d => d.open && d.id !== 'chat');
-setInterval(() => document.visibilityState === 'visible' && !acik() && yukle(), 15000);
+setInterval(() => document.visibilityState === 'visible' && !acik() && !mesgul && yukle(), 15000);
 setInterval(() => document.visibilityState === 'visible' && $('chat').open && chatYukle(), 4000);
 document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && yukle());
 yukle();
