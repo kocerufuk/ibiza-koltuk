@@ -26,7 +26,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system
 .chip b{font-weight:800;color:var(--amber)}
 #parkChip{display:flex;align-items:center;gap:4px}#parkChip svg{width:14px;height:14px;color:var(--amber)}
 .ust .chip{white-space:nowrap;flex:none}.ust .radyo{flex:0 1 auto;min-width:0}.radyo #rAd{display:block;line-height:32px;overflow:hidden;text-overflow:ellipsis;min-width:0}
-#aracBtn,#sesBtn{pointer-events:auto;flex:none;display:grid;place-items:center;width:34px;padding:0;cursor:pointer}:is(#aracBtn,#sesBtn) svg{width:18px;height:18px}#sesBtn{position:absolute;top:calc(100% + 8px);right:0;height:34px}.stage:not(:has(.car.esek)) #sesBtn{display:none}
+#aracBtn,#sesBtn{pointer-events:auto;flex:none;display:grid;place-items:center;width:34px;padding:0;cursor:pointer}:is(#aracBtn,#sesBtn) svg{width:18px;height:18px}#sesBtn{position:absolute;top:calc(100% + 8px);right:0;height:34px}.stage:not(:has(.car:is(.esek,.solucan))) #sesBtn{display:none}
 .araclar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .araclar button{display:grid;gap:8px;justify-items:center;padding:8px 8px 10px;border:2px solid transparent;border-radius:16px;background:var(--card2);color:var(--ink);font:700 15px Figtree,sans-serif;cursor:pointer}
 .araclar img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
@@ -42,7 +42,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system
 .car.esek .seat:not(.sofor)::before{content:"";position:absolute;inset:-40% -11%}
 .car.esek .seat .etiket,.car.esek .seat.bos .etiket{top:98%;bottom:auto;left:96%;translate:none;max-width:32cqw;font-size:max(11px,3.9cqw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .car.esek .seat:is([data-k="arka_sol"],[data-k="arka_orta"]) .etiket{left:auto!important;right:96%}
-.car.esek .seat.benim{box-shadow:none}.car.esek .otur,.car.esek .tac,.car:not(.esek) .sapka{display:none}.car:not(.esek) .bacak,.car:not(.esek) .yer{display:none}
+.car.esek .seat.benim{box-shadow:none}.car.esek .otur,.car.esek .tac,.car:not(.esek) .sapka{display:none}.car:not(.esek) .bacak,.car:not(.esek,.solucan) .yer{display:none}
 /* Küçük koltuklu araç: isim yolcuyu örtmesin; ön koltukta üste, arkada alta taşar */
 .car.dis .seat:not(.bos) .etiket{bottom:auto;top:92%;max-width:116%;padding:2px 3px;font-size:9px}.car.dis .seat[data-k="on"]:not(.bos) .etiket{top:auto;bottom:96%}
 .foto{position:absolute;inset:0;width:100%;height:100%;display:block;
@@ -88,7 +88,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system
 @keyframes kosar{0%,68%{opacity:1}76%,100%{opacity:0}}@keyframes oturur{0%,68%{opacity:0}76%,100%{opacity:1}}
 .car.esek .seat:has(.in) .etiket{opacity:0}.car.esek .seat:has(.gir) .etiket{animation:etiketGel .3s 2.2s both}@keyframes etiketGel{from{opacity:0}}
 #yolCv{position:absolute;inset:0;width:100%;height:100%;display:none}.stage:has(.car.esek:not(.bekle)) #yolCv{display:block}
-.car.esek .foto{display:none}
+.car:is(.esek,.solucan) .foto{display:none}
+/* Çöl solucanı: sahne tüm ekranı kaplar, koltuk düğmeleri solucanla birlikte gezer (solucanCiz yazar); solucan dalınca koltuk yok */
+.stage:has(.car.solucan:not(.bekle)) #yolCv{display:block}
+#solVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}.stage:has(.car.solucan) #solVid{display:block}
+.car.solucan{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;overflow:hidden}.car.solucan .ben{display:none}
+.car.solucan.dalista .seat{visibility:hidden}.car.solucan .seat:is(.benim,.bos:hover,.bos:active){box-shadow:none}
+.car.solucan .seat .etiket,.car.solucan .seat.bos .etiket{top:44%;bottom:auto;left:84%;translate:none;max-width:min(30cqw,var(--bosluk));font-size:clamp(11px,3.4cqw,15px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.car.solucan .seat .etiket small{font-size:clamp(9px,2.9cqw,13px);overflow:hidden;text-overflow:ellipsis}
+.car.solucan .seat:is([data-k="arka_sol"],[data-k="arka_orta"]) .etiket{left:auto!important;right:84%}
 /* Şoför: arkasına yaslanmış; arada aynalara bakar, nefes alırken omuzlar hafifçe kalkar */
 .ben *{transform-box:view-box}
 .ben .kafa{transform-origin:23px 60px;animation:kafa 11s cubic-bezier(.45,0,.25,1) infinite}
@@ -155,7 +163,7 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
 </head>
 <body>
 <div class="app">
-  <div class="stage"><canvas id="yolCv" aria-hidden="true"></canvas><div class="ust"><span class="chip" id="tarih"></span><button class="chip" id="aracBtn" aria-label="Aracı değiştir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l2 6v8H5v-8z"/><path d="M5 10h14M8 14h1M15 14h1M7 18v2M17 18v2"/></svg></button><button class="chip" id="sesBtn"></button><span class="chip radyo" id="radyo"><button id="rOyna" aria-label="Radyoyu aç"></button><button id="rAd" aria-label="Sonraki istasyon">Radyo</button></span><span class="chip" id="parkChip"></span><audio id="rSes" preload="none"></audio></div><div class="car bekle" id="car">
+  <div class="stage"><video id="solVid" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video><canvas id="yolCv" aria-hidden="true"></canvas><div class="ust"><span class="chip" id="tarih"></span><button class="chip" id="aracBtn" aria-label="Aracı değiştir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l2 6v8H5v-8z"/><path d="M5 10h14M8 14h1M15 14h1M7 18v2M17 18v2"/></svg></button><button class="chip" id="sesBtn"></button><span class="chip radyo" id="radyo"><button id="rOyna" aria-label="Radyoyu aç"></button><button id="rAd" aria-label="Sonraki istasyon">Radyo</button></span><span class="chip" id="parkChip"></span><audio id="rSes" preload="none"></audio></div><div class="car bekle" id="car">
     <img class="foto" alt="">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="kure" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient></defs></svg>
     <div class="kapi sol" id="kapi-on-sol" style="left:13.05%;top:31.91%;width:14.99%;height:18.07%"><div class="kanat"><img alt="" style="width:667.11%;left:-87.06%;top:-176.59%"></div></div><div class="kapi sag" id="kapi-on-sag" style="left:71.96%;top:31.91%;width:14.99%;height:18.07%"><div class="kanat"><img alt="" style="width:667.11%;left:-480.05%;top:-176.59%"></div></div><div class="kapi sol" id="kapi-ark-sol" style="left:12.72%;top:50.18%;width:15.55%;height:18.27%"><div class="kanat"><img alt="" style="width:643.09%;left:-81.80%;top:-274.66%"></div></div><div class="kapi sag" id="kapi-ark-sag" style="left:71.72%;top:50.18%;width:15.55%;height:18.27%"><div class="kanat"><img alt="" style="width:643.09%;left:-461.22%;top:-274.66%"></div></div>
@@ -210,6 +218,8 @@ const ARACLAR = [
     yer: { on: [54.3, 36.1, 11, 11.9], arka_sol: [32.3, 48.1, 11, 11.9], arka_orta: [44.3, 48.1, 11, 11.9], arka_sag: [56.7, 48.1, 11, 11.9] } },
   { isim: 'Eşek kervanı', ad: 'Birbirine bağlı beş eşek, üstten', foto: 'esek.jpg?v=3', oran: '860/1920', hk: 2.233, kapi: false, esek: true, sofor: [39.8, 6.2, 19.4, 14.8],
     yer: { on: [54.7, 43.7, 19.4, 10.9], arka_sol: [27, 43.5, 19.4, 10.9], arka_orta: [25.6, 74.2, 19.4, 10.9], arka_sag: [55, 75.2, 19.4, 10.9] } },
+  { isim: 'Çöl solucanı', ad: 'Beş çöl yolcusunu taşıyan dev kum solucanı', foto: 'solucan-kapak.jpg?v=1', oran: '9/16', hk: 1.778, kapi: false, solucan: true, sofor: [0, 0, 0, 0],
+    yer: { on: [0, 0, 0, 0], arka_sol: [0, 0, 0, 0], arka_orta: [0, 0, 0, 0], arka_sag: [0, 0, 0, 0] } }, // yerleri solucanCiz verir
 ];
 let YER = ARACLAR[0].yer, arac = null, secim = null;
 localStorage.removeItem('arac'); // eski sürümün kalıcı seçimi
@@ -219,11 +229,13 @@ function aracKur() {
   arac = a; YER = a.yer;
   const car = $('car'), f = car.querySelector('.foto');
   car.style.setProperty('--oran', a.oran); car.style.setProperty('--hk', a.hk);
-  car.classList.toggle('kapisiz', !a.kapi); car.classList.toggle('dis', !!a.dis); car.classList.toggle('esek', !!a.esek);
+  car.classList.toggle('kapisiz', !a.kapi); car.classList.toggle('dis', !!a.dis); car.classList.toggle('esek', !!a.esek); car.classList.toggle('solucan', !!a.solucan); car.classList.remove('dalista');
+  if (!a.solucan) { $('solVid').pause(); solSus(); }
   if (a.kapi) car.querySelectorAll('.kanat img').forEach(i => i.src = a.foto);
-  car.classList.add('bekle'); if (!a.esek) f.src = a.foto; f.alt = a.ad;
-  const hazir = a.esek ? sahneYukle() : [f];
-  Promise.allSettled(hazir.map(i => i.decode())).then(() => { if (arac !== a) return; car.classList.remove('bekle'); if (a.esek) sahneBasla(); });
+  car.classList.add('bekle'); if (!a.esek && !a.solucan) f.src = a.foto; f.alt = a.ad;
+  const hazir = a.esek ? sahneYukle() : a.solucan ? solucanYukle() : [f];
+  Promise.allSettled(hazir.map(i => i.decode())).then(() => { if (arac !== a) return; car.classList.remove('bekle'); if (a.esek) sahneBasla(); if (a.solucan) solucanBasla(); });
+  if (AC) sesAc();
   const [x, y, w, h] = a.sofor; $('sofor').style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
 }
 // Eşek kervanı sahnesi: durum yalnız zamana bağlı (sahne(t)). Yol karosu dikişsiz akar, her eşeğin yürüyüşü kendi
@@ -279,7 +291,94 @@ function sahneBasla() {
   const adim = ms => { if (!arac.esek) return; sahne(ms / 1000); kervanSes(ms / 1000); kervan = requestAnimationFrame(adim); };
   kervan = requestAnimationFrame(adim);
 }
-new ResizeObserver(() => { if (olcu && arac?.esek) { sahneOlc(); sahne(azHareket ? 0 : performance.now() / 1000); } }).observe($('car'));
+new ResizeObserver(() => { if (sol && arac?.solucan) return solucanOlc(); if (olcu && arac?.esek) { sahneOlc(); sahne(azHareket ? 0 : performance.now() / 1000); } }).observe($('car'));
+// Çöl solucanı: solucan.mp4 dikişsiz döngü (kumdan çıkar, koşar, dalar). Karenin solunda dört semeri boş sahne, sağında aynı anın
+// yolculu hali durur; dolu koltuğun yolcusu yumuşak maskeyle (solucan-maske) boş sahnenin üstüne konur. Ölçüler 720x1280 sahne biriminde.
+const SOL_IZ = { arka_sol: [277,805,276,797,276,786,273,770,271,754,268,741,267,731,267,722,267,714,267,706,267,700,267,695,267,691,267,688,267,688,268,686,269,686,270,685,272,684,273,682,275,680,274,676,274,674,272,672,271,668,275,663,283,659,288,655,292,653,291,654,285,655,276,656,270,653,268,647,274,640,284,635,293,633,297,635,296,637,290,640,283,640,277,636,276,629,277,622,282,618,286,616,291,617,295,622,296,623,295,622,289,620,283,618,278,617,277,615,282,611,292,606,300,600,304,597,305,596,301,595,296,595,299,598,304,598,310,602,315,606,322,609], on: [437,818,434,807,433,790,433,772,433,757,434,745,434,735,434,725,434,715,434,707,434,701,434,696,434,693,434,691,434,691,435,690,435,690,435,689,437,688,438,686,439,684,438,680,437,676,435,671,435,667,439,664,446,664,449,664,449,661,447,661,441,659,434,654,428,648,425,642,430,639,440,641,448,643,450,647,447,648,442,646,436,642,431,634,429,626,428,620,432,619,435,622,437,626,441,631,442,631,441,628,437,624,432,619,425,614,423,611,427,610,436,611,443,610,446,608,443,606,438,602,434,599,435,602,437,604,437,607,436,610,433,612], arka_orta: [235,1043,234,1041,233,1031,231,1013,228,994,226,976,224,961,223,947,221,934,221,924,221,916,221,909,221,903,221,900,221,900,222,901,223,901,224,900,226,898,227,895,229,892,229,887,229,884,228,880,228,874,232,866,241,859,248,853,252,849,252,851,246,854,235,852,227,847,224,837,232,827,246,820,258,816,265,817,265,820,259,824,251,825,245,821,240,812,239,802,243,794,247,789,252,788,256,792,257,794,256,794,251,793,244,791,236,786,234,781,239,774,250,768,260,761,264,758,265,757,261,756,256,753,258,753,260,748,265,743,271,737,279,727], arka_sag: [460,1048,463,1046,462,1033,460,1013,460,994,461,979,461,965,462,952,462,940,462,930,462,921,462,914,462,908,462,905,461,905,462,907,463,909,464,908,466,907,467,903,469,898,470,893,469,887,465,880,461,872,463,865,471,861,479,857,485,852,485,850,475,849,461,846,451,839,445,831,450,826,464,827,478,826,487,826,488,828,481,828,470,825,461,816,456,806,453,797,456,794,462,793,466,793,470,797,471,799,470,798,466,794,458,788,449,781,444,775,446,770,457,770,469,769,479,767,480,764,474,759,466,753,463,751,462,747,462,743,458,737,452,728] }; // baş merkezleri [x, y], 44. kareden başlayıp 4 karede bir
+const SOL_K = ['arka_sol', 'on', 'arka_orta', 'arka_sag']; // maske ve atlayış karolarının sırası
+const SOL_AN = 170, SOL_CIK = 60, SOL_DAL = 298; // duran fotoğrafın karesi; koltuklara dokunulabilen aralık
+let sol, solRes, solKare, solAlt = '', solDolu = {}, solGec = {};
+const solParca = Object.assign(document.createElement('canvas'), { width: 368, height: 392 });
+function solucanYukle() {
+  const v = $('solVid');
+  if (!solRes) {
+    solRes = ['solucan.jpg?v=1', 'solucan-maske.webp?v=1', 'solucan-atla.webp?v=1'].map(u => { const i = new Image(); i.src = u; return i; });
+    v.muted = true;
+    v.addEventListener('loadedmetadata', () => v.currentTime = (SOL_AN - 1) / 24, { once: true }); // fotoğraftan videoya sıçramasız geç
+    const kare = (_, m) => { solKare = m.mediaTime * 24 + 1; v.requestVideoFrameCallback(kare); };
+    v.requestVideoFrameCallback?.(kare);
+    if (!azHareket) v.src = 'solucan.mp4?v=1';
+  }
+  return solRes;
+}
+const solOyna = () => { if (arac?.solucan && !azHareket && $('solVid').paused) $('solVid').play().catch(() => {}); }; // düşük güç modunda ilk dokunuşta açılır
+function solucanOlc() {
+  const cv = $('yolCv'), W = cv.clientWidth, H = cv.clientHeight, s = Math.max(W / 720, H / 1280), d = Math.min(devicePixelRatio || 1, Math.max(1, 1.5 / s));
+  cv.width = W * d; cv.height = H * d;
+  sol = { d, s, x: (W - 720 * s) / 2, y: (H - 1280 * s) / 2 };
+  solucanCiz(performance.now() / 1000);
+}
+function solucanBasla() {
+  cancelAnimationFrame(kervan); solucanOlc(); solOyna();
+  if (azHareket) return;
+  const adim = ms => { if (!arac.solucan) return; solucanCiz(ms / 1000); solSes(); kervan = requestAnimationFrame(adim); };
+  kervan = requestAnimationFrame(adim);
+}
+function solYer(k, f) {
+  const a = SOL_IZ[k], u = Math.min(Math.max((f - 44) / 4, 0), a.length / 2 - 1.001), i = Math.floor(u) * 2, v = u % 1;
+  return [a[i] + (a[i + 2] - a[i]) * v, a[i + 1] + (a[i + 3] - a[i + 1]) * v];
+}
+const solSimdi = () => { const v = $('solVid'); return v.paused || v.readyState < 2 || (!solKare && v.requestVideoFrameCallback) ? SOL_AN : v.requestVideoFrameCallback ? solKare : v.currentTime * 24 + 1; };
+function solucanCiz(t) {
+  const v = $('solVid'), duran = v.paused || !v.currentTime;
+  if (!duran && v.readyState < 2) return; // ara bellek bekleniyor: son kare kalsın
+  const f = duran ? SOL_AN : solSimdi(), src = duran ? solRes[0] : v, g = $('yolCv').getContext('2d'), o = solParca.getContext('2d'), { d, s, x: ox, y: oy } = sol;
+  g.setTransform(d * s, 0, 0, d * s, d * ox, d * oy); g.globalAlpha = 1;
+  g.drawImage(src, 0, 0, 720, 1280, 0, 0, 720, 1280);
+  const parca = (k, a, bos) => { // koltuğun çevresini yolculu (bos: yolcusuz) kareden al
+    const [x, y] = solYer(k, f);
+    if (a <= 0) return;
+    o.globalCompositeOperation = 'copy'; o.drawImage(src, x - 110 + (bos ? 0 : 580), y - 60 - (bos ? 0 : 544), 368, 392, 0, 0, 368, 392);
+    o.globalCompositeOperation = 'destination-in'; o.drawImage(solRes[1], SOL_K.indexOf(k) * 184, 0, 184, 196, 0, 0, 368, 392);
+    g.globalAlpha = a; g.drawImage(solParca, x - 110, y - 60); g.globalAlpha = 1;
+  };
+  const gorunur = f >= SOL_CIK && f <= SOL_DAL, son = Math.min(1, (f - 41) / 3, (311 - f) / 14);
+  const oran = k => { // yolcunun semerdeki görünürlüğü
+    const e = solGec[k]; if (!e) return solDolu[k] ? 1 : 0;
+    if (e.tip === 'bin' && !e.t0 && f > 76 && f < 262) { e.t0 = t; ses('kos'); } // solucan kumun altındaysa çıkmasını bekle
+    const u = e.t0 ? t - e.t0 : 0;
+    return Math.min(1, Math.max(0, e.tip === 'bin' ? (u - .85) / .15 : 1 - u / .12));
+  };
+  for (const k of ['arka_sol', 'on']) parca(k, son * oran(k));
+  for (const k of ['arka_orta', 'arka_sag']) { const a = oran(k); if (a < 1) parca(k, son, true); parca(k, son * a); } // boş arka semer, öndekinin maskesinden sızan yolcuyu örter
+  for (const k in solGec) {
+    const e = solGec[k], n = SOL_K.indexOf(k), yon = n % 2 ? 1 : -1, [x, y] = solYer(k, f), u = e.t0 ? t - e.t0 : -1;
+    if (u < 0) continue;
+    const bin = e.tip === 'bin', w = Math.min(1, u / .9), uzak = bin ? 1 - w : w, px = x + yon * uzak * 340, py = y - Math.sin(Math.PI * w) * 130 + uzak * (bin ? -90 : 130);
+    const olc = (n < 2 ? .92 : 1.08) * (bin ? 1 + uzak * .5 : 1 + Math.sin(Math.PI * w) * .22), a = bin ? Math.min(1, (1.02 - u) / .12) : Math.min(1, u / .06, (1 - u) / .1);
+    if (a > 0) {
+      g.fillStyle = `rgba(20,10,4,${.4 * a * (1 - uzak * .7)})`; g.beginPath(); g.ellipse(x + yon * uzak * 340 + 26, y + 125, 52, 24, .3, 0, 7); g.fill();
+      g.globalAlpha = a; g.drawImage(solRes[2], n * 300, 0, 300, 300, px - 150 * olc, py - 40 * olc, 300 * olc, 300 * olc); g.globalAlpha = 1;
+    }
+    const p = (u - .85) / .8; // konduğu yerde toz
+    if (p > 0 && p < 1) for (let i = 0; i < 9; i++) {
+      const c = i / 9 * 6.28, q = 30 + 75 * Math.sqrt(p) * (.6 + zar(i + n * 9) * .6), tx = (bin ? x : px) + Math.cos(c) * q, ty = (bin ? y + 105 : py + 170) + Math.sin(c) * q * .45 - p * 18, b = 24 + 44 * p, z = g.createRadialGradient(tx, ty, 0, tx, ty, b);
+      z.addColorStop(0, `rgba(205,160,104,${.42 * (1 - p)})`); z.addColorStop(1, 'rgba(205,160,104,0)'); g.fillStyle = z; g.fillRect(tx - b, ty - b, b * 2, b * 2);
+    }
+    if (bin && p >= 1) delete solGec[k];
+  }
+  $('car').classList.toggle('dalista', !gorunur);
+  for (const el of document.querySelectorAll('#car .seat:not(.sofor)')) {
+    const k = el.dataset.k, arka = SOL_K.indexOf(k) > 1, [x, y] = solYer(k, f), w = arka ? 150 : 128;
+    el.style.width = w * s + 'px'; el.style.height = (arka ? 215 : 165) * s + 'px'; el.lastElementChild.style.opacity = solGec[k] ? 0 : 1;
+    const sol0 = ox + (x - w / 2) * s; el.style.setProperty('--bosluk', (k === 'on' || k === 'arka_sag' ? $('car').clientWidth - sol0 - w * s * .84 : sol0 + w * s * .16) - 5 + 'px'); // etiket ekrandan taşmasın
+    el.style.transform = `translate(${sol0}px,${oy + (y - 30) * s}px)`;
+  }
+  // Yer kapma süresi: solucan dalana kadar
+  const yazi = !D || D.kapali || D.ben?.koltuk || D.koltuklar.length > 3 ? '' : duran ? 'Boş koltuğa dokun, yerini ayır' : gorunur ? `Dalmadan koltuğu kap: ${Math.ceil((SOL_DAL + 1 - f) / 24)}` : 'Solucan kumda, birazdan çıkar';
+  if (yazi && yazi !== solAlt) $('alt').textContent = yazi;
+  solAlt = yazi;
+}
 const KAPI = { on: 'on-sag', arka_sol: 'ark-sol', arka_orta: 'ark-sag', arka_sag: 'ark-sag' };
 const RENK = { on: ['#3b2416', '#7a2e2e'], arka_sol: ['#141414', '#2c4a7a'], arka_orta: ['#6b4a2a', '#555a60'], arka_sag: ['#1d1d1d', '#2e6b4f'] }; // [saç, gömlek]
 const KISI = (k, gir) => { const [s, g] = RENK[k]; return `<svg class="kisi${gir ? ' gir' : ''}" style="--dx:${KAPI[k].endsWith('sol') ? -90 : 90}%" viewBox="0 0 40 50" aria-hidden="true">
@@ -311,7 +410,12 @@ function ses(tip, gec = 0) {
     };
     if (tip === 'kilit') for (const d of [0, .12]) { gurultu(t0 + d, .06, 'bandpass', 1800, 3, .8); ton(t0 + d, .08, 160, 70, .5); }
     if (tip === 'ac') { gurultu(t0, .05, 'bandpass', 2500, 2, .4); gurultu(t0 + .03, .55, 'bandpass', 500, 1.2, .18, 1400); }
-    if (arac?.esek && sessiz) return;
+    if ((arac?.esek || arac?.solucan) && sessiz) return;
+    if (arac?.solucan) { // sıçrayış: kumaş hışırtısı, bininde deriye konma
+      if (tip === 'kos') { gurultu(t0 + .1, .7, 'bandpass', 500, .8, .3, 1500); ton(t0 + .88, .22, 110, 42, .8); gurultu(t0 + .88, .16, 'lowpass', 700, .7, .6, 180); }
+      if (tip === 'inis') { gurultu(t0, .7, 'bandpass', 1400, .8, .3, 450); gurultu(t0 + .88, .3, 'lowpass', 1200, .7, .35, 250); }
+      return;
+    }
     if (tip === 'kos') { for (let i = 0; i < 9; i++) kayit(t0 + i * .17, 8 + i % 4, .35 + i * .08); ton(t0 + 2.15, .16, 120, 50, .5); gurultu(t0 + 2.15, .1, 'lowpass', 500, .7, .4, 150); }
     if (tip === 'inis') for (let i = 0; i < 8; i++) kayit(t0 + i * .17, 8 + i % 4, 1 - i * .11);
     if (tip === 'kapa') { ton(t0, .22, 95, 40, .9); gurultu(t0, .14, 'lowpass', 600, .7, .7, 150); }
@@ -330,10 +434,12 @@ function kayit(t, goz, v, pan = 0, hiz = 1) {
 }
 // Tarayıcı sesi ancak ilk dokunuştan sonra açar.
 function sesAc() {
-  if (!arac?.esek || sessiz) return;
+  solOyna();
+  if (!(arac?.esek || arac?.solucan) || sessiz) return;
   try {
     AC ??= new (window.AudioContext || window.webkitAudioContext)();
     if (AC.state !== 'running') AC.resume();
+    if (arac.solucan) return solSesYukle();
     if (sesCikis) return;
     sesCikis = AC.createGain(); sesCikis.connect(AC.destination);
     fetch('esek-ses.mp3?v=1').then(r => { if (!r.ok) throw r; return r.arrayBuffer(); }).then(b => AC.decodeAudioData(b)).then(b => kervanBuf = b).catch(() => sesCikis = null);
@@ -360,18 +466,42 @@ function kervanSes(t) {
   kayit(AC.currentTime, 12 + j, .6, (e.x + e.w / ATLAS / 2) / 540 - 1, .96 + zar(anirN + .2) * .08);
   anirT = t + ANIR[j][1] + 12 + zar(anirN++ + .8) * 18;
 }
+// Çöl solucanının sesi: özgün müzik (kendi içinde döner) ve videonun kum/gürleme sesi (videonun saatine bağlı).
+const SOL_DON = [12.1, 79.2473]; // müziğin dikişsiz döngüsü
+let solBuf, solCal;
+function solSesYukle() {
+  if (solBuf) return;
+  const al = u => fetch(u).then(r => { if (!r.ok) throw r; return r.arrayBuffer(); }).then(b => AC.decodeAudioData(b));
+  solBuf = []; Promise.all(['solucan-muzik.mp3?v=1', 'solucan-ses.mp3?v=1'].map(al)).then(b => { solBuf = b; if (azHareket) solSes(); }).catch(() => solBuf = null);
+}
+function solSus() {
+  if (!solCal) return;
+  for (const c of [solCal.m, solCal.e]) if (c) { c.g.gain.setTargetAtTime(0, AC.currentTime, .06); c.s.stop(AC.currentTime + .4); }
+  solCal = null;
+}
+function solSes() {
+  if (sessiz || !solBuf?.length || !arac.solucan || AC.state !== 'running') return;
+  const cal = (b, bas, bit, yer) => { const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = b; s.loop = true; s.loopStart = bas; s.loopEnd = bit; g.gain.value = 0; s.connect(g).connect(AC.destination); s.start(0, yer); return { s, g, t: AC.currentTime - yer }; };
+  solCal ??= { m: cal(solBuf[0], ...SOL_DON, 0) };
+  const rad = !!rs.getAttribute('src'), v = $('solVid'), T = 15.0417; // radyo çalarken müzik susar
+  solCal.m.g.gain.setTargetAtTime(rad ? 0 : .5, AC.currentTime, .3);
+  if (v.paused) return;
+  const yer = (solSimdi() - 1) / 24, fark = solCal.e ? Math.abs((((AC.currentTime - solCal.e.t - yer) % T) + T * 1.5) % T - T / 2) : 9;
+  if (fark > .25) { if (solCal.e) { solCal.e.g.gain.setTargetAtTime(0, AC.currentTime, .05); solCal.e.s.stop(AC.currentTime + .3); } solCal.e = cal(solBuf[1], 0, T, yer % T); }
+  solCal.e.g.gain.setTargetAtTime(rad ? .25 : .7, AC.currentTime, .1);
+}
 function sesCiz() {
   $('sesBtn').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z"/><path d="${sessiz ? 'M16 9.5l5 5M21 9.5l-5 5' : 'M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11'}"/></svg>`;
-  $('sesBtn').ariaLabel = sessiz ? 'Eşek seslerini aç' : 'Eşek seslerini kapat';
+  $('sesBtn').ariaLabel = sessiz ? 'Sesi aç' : 'Sesi kapat';
 }
 $('sesBtn').onclick = () => {
   sessiz = !sessiz; localStorage.esekSessiz = sessiz ? '1' : '0'; sesCiz();
-  if (sessiz) { if (sesCikis) { sesCikis.disconnect(); sesCikis = AC.createGain(); sesCikis.connect(AC.destination); } }
+  if (sessiz) { solSus(); if (sesCikis) { sesCikis.disconnect(); sesCikis = AC.createGain(); sesCikis.connect(AC.destination); } }
   else { anirT = undefined; sesAc(); }
 };
 sesCiz();
 function kapi(k, acik) {
-  if (arac.esek) return;
+  if (arac.esek || arac.solucan) return;
   const d = $('kapi-' + KAPI[k]);
   if (d.classList.contains('acik') === acik) return;
   d.classList.toggle('acik', acik);
@@ -411,10 +541,15 @@ function ciz() {
     b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
     b.className = 'seat ' + (mine ? 'benim' : r ? 'dolu' : 'bos');
     const ad = mine ? 'Sen' : r ? (r.isim || 'Dolu') : 'Boş';
-    b.innerHTML = (r ? KISI(k, oturan === k && !azHareket) : '') + `<span class="etiket">${esc(ad)}${r ? '' : `<small class="yer">${KOLTUKLAR[k]}</small>`}${r?.binis ? `<small>${esc(r.binis)}</small>` : ''}</span>`;
+    b.innerHTML = (r && !arac.solucan ? KISI(k, oturan === k && !azHareket) : '') + `<span class="etiket">${esc(ad)}${r ? '' : `<small class="yer">${KOLTUKLAR[k]}</small>`}${r?.binis ? `<small>${esc(r.binis)}</small>` : ''}</span>`;
     b.setAttribute('aria-label', `${KOLTUKLAR[k]}: ${mine ? 'senin koltuğun' : r ? 'dolu' : 'boş'}`);
     b.onclick = () => koltukTik(k, r, mine);
     car.appendChild(b);
+  }
+  if (arac.solucan) {
+    solDolu = Object.fromEntries(Object.keys(YER).map(k => [k, !!dolu[k]]));
+    for (const k in solGec) if (!dolu[k]) delete solGec[k];
+    if (oturan && !azHareket) solGec[oturan] = { tip: 'bin' };
   }
   oturan = null;
   const bos = 4 - D.koltuklar.length;
@@ -424,6 +559,7 @@ function ciz() {
   $('parkChip').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><b>${esc(PARK[D.park])}</b>`; $('parkChip').setAttribute('aria-label', 'Araba: ' + PARK[D.park]);
   $('alt').textContent = D.kapali ? (D.aciklama || 'Şoför bugünü kapattı') : D.ben?.binis ? `Biniş: ${D.ben.binis}` : bos ? 'Boş koltuğa dokun, yerini ayır' : 'Yarın tekrar dene';
   $('nokta').innerHTML = Object.keys(YER).map(k => `<i class="${D.ben?.koltuk === k ? 'sen' : dolu[k] ? '' : 'b'}"></i>`).join('');
+  solAlt = ''; if (arac.solucan && sol) solucanCiz(performance.now() / 1000);
   yonAyarla(!!D.ben?.admin); // yalnız yönetici hesabında
   const hb = $('hesapBtn');
   if (D.ben) { hb.classList.add('dolu-hesap'); hb.textContent = (D.ben.ad[0] + D.ben.soyad[0]).toLocaleUpperCase('tr-TR'); }
@@ -465,10 +601,14 @@ function koltukTik(k, r, mine) {
   }
   // Önce kapı açılır, sonra alttan kart gelir.
   acikKoltuk = k; kapi(k, true); mesgul = true;
-  setTimeout(() => { mesgul = false; ac('koltuk'); }, azHareket || arac.esek ? 0 : 550);
+  setTimeout(() => { mesgul = false; ac('koltuk'); }, azHareket || arac.esek || arac.solucan ? 0 : 550);
 }
 // Eşekten iniş bitince koltuk boş çizilir.
 async function inis(k) {
+  if (arac.solucan && !azHareket && !$('car').classList.contains('dalista')) {
+    solGec[k] = { tip: 'in', t0: performance.now() / 1000 }; ses('inis');
+    mesgul = true; await new Promise(r => setTimeout(r, 1700)); mesgul = false; solDolu[k] = false; delete solGec[k];
+  }
   const s = document.querySelector(`.seat[data-k="${k}"] .kisi`);
   if (!arac.esek || azHareket || !s) return;
   s.classList.remove('gir'); void s.getBoundingClientRect(); s.classList.add('in'); ses('inis', .7);
@@ -593,7 +733,7 @@ $('aracList').onclick = e => {
 const acik = () => [...document.querySelectorAll('dialog')].some(d => d.open && d.id !== 'chat');
 setInterval(() => document.visibilityState === 'visible' && !acik() && !mesgul && yukle(), 15000);
 setInterval(() => document.visibilityState === 'visible' && $('chat').open && chatYukle(), 4000);
-document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && yukle());
+document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') return solSus(); solOyna(); yukle(); });
 yukle();
 }
 </script>
