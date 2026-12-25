@@ -104,7 +104,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system
 .car.filo .seat:is(.benim,.bos:hover,.bos:active){box-shadow:none}
 .car.filo .seat .etiket,.car.filo .seat.bos .etiket{top:97%;bottom:auto;max-width:120%;font-size:clamp(11px,3.4cqw,15px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.car.filo .etiket small{font-size:clamp(9px,2.9cqw,13px);overflow:hidden;text-overflow:ellipsis}
 .car.filo #soforAd.sen{background:var(--amber);color:#1a1300}
-#filoBas{position:absolute;white-space:nowrap;z-index:4;left:50%;translate:-50% 0;width:auto;margin:0;padding:0 26px;box-shadow:0 8px 26px #0009}.stage:not(:has(.car.filo:not(.bekle))) #filoBas,.savas #filoBas{display:none}
+#filoDugme{position:absolute;z-index:4;left:0;right:0;display:flex;justify-content:center;gap:10px;pointer-events:none}#filoDugme .btn{width:auto;margin:0;padding:0 20px;font-size:16px;white-space:nowrap;pointer-events:auto;box-shadow:0 8px 26px #0009}#filoYerB{background:#f3f3ef;color:#121316}#filoYerB[hidden],.stage:not(:has(.car.filo:not(.bekle))) #filoDugme,.savas #filoDugme{display:none}
+.savas .bar :is(.ic,.noktalar){visibility:hidden}
+#filoDuyuru{position:absolute;z-index:4;left:16px;right:16px;top:98px;display:grid;gap:2px;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s;text-shadow:0 2px 10px #000,0 0 3px #000}#filoDuyuru.on{opacity:1}#filoDuyuru b{font-weight:800;font-size:24px;line-height:1.15}#filoDuyuru span{font-weight:600;font-size:15px}
+.koltuklar{display:grid;gap:10px;margin-top:14px}.koltuklar .btn{margin:0}
 .stage.savas{touch-action:none;user-select:none;-webkit-user-select:none}.savas .seat{pointer-events:none}.savas .etiket small{display:none!important}
 .savas .ust>:not(#sesBtn){visibility:hidden}
 #filoHud{display:none;position:absolute;z-index:5;top:12px;left:12px;right:12px;pointer-events:none}.savas #filoHud{display:grid;grid-template-columns:1fr auto 1fr;gap:12px 8px;align-items:center}
@@ -178,7 +181,7 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
 <body>
 <div class="app">
   <div class="stage"><video id="solVid" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video><canvas id="yolCv" aria-hidden="true"></canvas><div class="ust"><span class="chip" id="tarih"></span><button class="chip" id="aracBtn" aria-label="Aracı değiştir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l2 6v8H5v-8z"/><path d="M5 10h14M8 14h1M15 14h1M7 18v2M17 18v2"/></svg></button><button class="chip" id="sesBtn"></button><span class="chip radyo" id="radyo"><button id="rOyna" aria-label="Radyoyu aç"></button><button id="rAd" aria-label="Sonraki istasyon">Radyo</button></span><span class="chip" id="parkChip"></span><audio id="rSes" preload="none"></audio></div>
-    <button class="btn" id="filoBas" type="button">Savaşa başla</button>
+    <div id="filoDugme"><button class="btn" id="filoBas" type="button">Savaşa başla</button><button class="btn" id="filoYerB" type="button" hidden></button></div><div id="filoDuyuru" role="status"><b></b><span></span></div>
     <div id="filoHud"><span class="chip" id="fDalga"></span><span id="fSkor"></span><button class="chip" id="fCik" type="button">Çık</button><div class="kalkan">Kalkan<span><i id="fKalkan"></i></span></div></div>
     <div id="filoSon" role="status" hidden><h2>Filo düştü</h2><p id="fSonuc"></p><p class="muted" id="fEn"></p><button class="btn" id="fTekrar" type="button">Tekrar savaş</button><button class="btn ghost" id="fDon" type="button">Filoya dön</button></div><div class="car bekle" id="car">
     <img class="foto" alt="">
@@ -197,7 +200,7 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
 <div id="toast" role="status"></div>
 
 <dialog id="hesap"><div class="sheet"><div class="grip"></div><div id="hesapIc"></div></div></dialog>
-<dialog id="arac"><div class="sheet"><div class="grip"></div><h2>Araç seç</h2><p class="muted" id="aracNot"></p><div class="araclar" id="aracList"></div><p class="muted" style="font-size:11px;margin:12px 0 0">Kumgezer müziği: “Ibn Al-Noor”, Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener" style="color:inherit">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>, kısaltıldı.<br>Uzay filosu müziği: “Space Fighter Loop”, Kevin MacLeod (incompetech.com), CC BY 4.0, düzenlendi.</p></div></dialog>
+<dialog id="arac"><div class="sheet"><div class="grip"></div><h2>Araç seç</h2><p class="muted" id="aracNot"></p><div class="araclar" id="aracList"></div><p class="muted" style="font-size:11px;margin:12px 0 0">Kumgezer müziği: “Ibn Al-Noor”, Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener" style="color:inherit">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>, kısaltıldı.<br>Uzay filosu müziği: “Space Fighter Loop”, “Rocket” ve “Movement Proposition”, Kevin MacLeod (incompetech.com), CC BY 4.0, düzenlendi. Uzay filosu efektleri: freesound.org, CC0.</p></div></dialog>
 <dialog id="koltuk"><div class="sheet"><div class="grip"></div><div id="koltukIc"></div></div></dialog>
 <dialog id="chat"><div class="sheet">
   <div class="chathead"><h2>Sohbet</h2><button class="x" id="chatX" aria-label="Kapat">×</button></div>
@@ -420,6 +423,7 @@ function solucanCiz(t) {
 }
 // Uzay filosu: her koltuk bir gemi. Ana ekranda filo uçar, boş koltuk mavi hologramdır; "Savaşa başla" filoyu düşmana sokar.
 // Sahne birimi 390 geniş. Derinlik z: filo z=1'de, düşman z=15'te doğar; ekran = ufuk + dünya / z. gemi.x/y: 780'lik sahnede merkez.
+// Akış: her bölge ayrı fonda 5 dalga; dalga türleri torbadan tekrarsız çekilir, beşincisi ana gemidir, sonra yeni bölgeye sıçranır.
 const FILO = [
   { yer: 'sofor', x: 0, y: 440, w: 138, mot: [[-.165, .17], [0, .2], [.165, .17]] },
   { yer: 'arka_sol', x: -124, y: 500, w: 112, mot: [[-.225, .2], [.225, .2]] },
@@ -427,28 +431,38 @@ const FILO = [
   { yer: 'arka_orta', x: -92, y: 612, w: 122, mot: [[0, .22]] },
   { yer: 'arka_sag', x: 92, y: 612, w: 122, mot: [[-.2, .09], [.17, .09]] },
 ];
-const DUSMAN = [{ w: 170, can: 3, puan: 100, dur: .8 }, { w: 230, can: 7, puan: 200, dur: 3 }, { w: 250, can: 12, puan: 300, dur: 4.5 }]; // dur: yakında oyalandığı sn
-const ANA_W = 900, KULE = [[-.361, -.1], [.361, -.1], [-.187, .04], [.187, .04]]; // ana geminin topları, genişliğin kesri
-let fl, filoRes, filoHolo, filoParla, filoDolu = {}, filoGec = {}, filoSon = 0, filoYol = 0, filoBic = 0, oyun = null, filoCek = null;
-const fz = (() => { let n = 0; return () => zar(n++ * 1.37 + .7); })();
-function filoYukle() {
-  return filoRes ??= ['filo-uzay.jpg', ...[0, 1, 2, 3, 4].map(n => `filo-gemi-${n}.webp`), ...[0, 1, 2, 3].map(n => `filo-dusman-${n}.webp`)].map(u => { const i = new Image(); i.src = u + '?v=1'; return i; });
-}
+// Sıra filoRes2 ile aynı: 0-2 avcılar, 3/6/7 ana gemiler, 4 dalıcı, 5 kıdemli, 8-10 kaya, 11 mayın, 12 kapsül. dur: yakında oyalandığı sn
+const DUSMAN = [{ w: 170, can: 3, puan: 100, dur: .8 }, { w: 230, can: 7, puan: 200, dur: 3 }, { w: 250, can: 12, puan: 300, dur: 4.5 },, { w: 170, can: 2, puan: 150 }, { w: 400, can: 45, puan: 1200 },,, { w: 210, can: 4, puan: 50 }, { w: 170, can: 3, puan: 50 }, { w: 240, can: 5, puan: 50 }, { w: 130, can: 2, puan: 120 }, { w: 90 }];
+// Ana gemiler: genişlik, topların ve çekirdeğin yeri (genişliğin kesri)
+const ANA = { 3: { w: 900, cy: .16, kule: [[-.361, -.1], [.361, -.1], [-.187, .04], [.187, .04]] }, 7: { w: 800, cy: 0, kule: [[-.28, -.29], [.28, -.29], [.28, .29], [-.28, .29]] }, 6: { w: 860, cy: .1, kule: [[-.367, -.09], [.367, -.09], [-.15, -.2], [.15, -.2]] } };
+const BOLGE = [['Yörünge', 3], ['Halkalı dev', 7], ['Kızıl yıldız', 6], ['Kara delik', 3]];
+const DALGA = { // duyuru başlığı ve ipucu
+  kanat: ['Avcı kanadı', 'Nişanı üstlerine getir'], yilan: ['Yılan dizisi', 'Diziyi takip et'], kiskac: ['Kıskaç', 'İki yandan geliyorlar'],
+  kaya: ['Asteroit kuşağı', 'Kaç ya da parçala'], mayin: ['Mayın tarlası', 'Vurduğun mayın yanındakini de patlatır'], dalis: ['Dalıcılar', 'Üstüne dalana çarpma, kaç'], kidemli: ['Kıdemli pilot', 'Zırhı kalın, üçlü ateş eder'],
+};
+const GUC = { kalkan: ['mavi', 'Kalkan +30'], uclu: ['alev', 'Çift ateş gücü'], fuze: ['kirmizi', 'Füze salvosu'] };
+const FILO_HASAR = 4;
+let fl, filoRes, filoRes2, filoHazir2, filoHolo, filoParla, filoDolu = {}, filoGec = {}, filoSon = 0, filoYol = 0, filoBic = 0, oyun = null, filoCek = null, filoTohum = 0;
+const fz = () => zar(filoTohum++ * 1.37 + .7), fSec = d => d[Math.floor(fz() * d.length)];
+const fAl = l => l.map(u => { const i = new Image(); i.src = u + '?v=1'; return i; });
+const filoYukle = () => filoRes ??= fAl(['filo-uzay.jpg', ...[0, 1, 2, 3, 4].map(n => `filo-gemi-${n}.webp`)]);
+// Savaşın görselleri ana ekranı bekletmesin diye ayrı iner
+const filoYukle2 = () => { filoRes2 ??= fAl([...[0, 1, 2, 3, 4, 5, 6, 7].map(n => `filo-dusman-${n}.webp`), 'filo-kaya-0.webp', 'filo-kaya-1.webp', 'filo-kaya-2.webp', 'filo-mayin.webp', 'filo-kapsul.webp', 'filo-uzay-2.jpg', 'filo-uzay-3.jpg', 'filo-uzay-4.jpg']); return filoHazir2 ??= Promise.all(filoRes2.map(i => i.decode())).then(() => { filoParla.beyaz = filoRes2.slice(0, 13).map(i => fBoya(i, 'rgba(255,225,190,.6)')); }).catch(e => { filoRes2 = filoHazir2 = null; throw e; }); };
 // Boyanmış kopyalar bir kez hazırlanır (Safari tuvalde filter bilmez)
+const fTuval = (w, h, f) => { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }); f(c.getContext('2d')); return c; };
+const fBoya = (i, renk) => fTuval(i.width, i.height, g => { g.drawImage(i, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = renk; g.fillRect(0, 0, i.width, i.height); });
 function filoHazir() {
   if (filoHolo) return;
-  const tuval = (w, h, f) => { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }); f(c.getContext('2d')); return c; };
-  const boya = (i, renk) => tuval(i.width, i.height, g => { g.drawImage(i, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = renk; g.fillRect(0, 0, i.width, i.height); });
-  filoHolo = filoRes.slice(1, 6).map(i => boya(i, 'rgba(60,170,235,.62)'));
-  const top = (...d) => tuval(128, 128, g => { const q = g.createRadialGradient(64, 64, 0, 64, 64, 64); d.forEach(([o, c]) => q.addColorStop(o, c)); g.fillStyle = q; g.fillRect(0, 0, 128, 128); });
+  filoHolo = filoRes.slice(1).map(i => fBoya(i, 'rgba(60,170,235,.62)'));
+  const top = (...d) => fTuval(128, 128, g => { const q = g.createRadialGradient(64, 64, 0, 64, 64, 64); d.forEach(([o, c]) => q.addColorStop(o, c)); g.fillStyle = q; g.fillRect(0, 0, 128, 128); });
   filoParla = { mavi: top([0, '#fff'], [.25, 'rgba(70,170,255,.85)'], [1, 'rgba(70,170,255,0)']), kirmizi: top([0, '#fff'], [.25, 'rgba(255,60,30,.85)'], [1, 'rgba(255,60,30,0)']),
-    alev: top([0, 'rgba(255,235,170,.75)'], [.35, 'rgba(255,130,40,.5)'], [1, 'rgba(150,30,0,0)']), beyaz: filoRes.slice(6).map(i => boya(i, 'rgba(255,225,190,.6)')) };
+    alev: top([0, 'rgba(255,235,170,.75)'], [.35, 'rgba(255,130,40,.5)'], [1, 'rgba(150,30,0,0)']) };
 }
 function filoOlc() {
   const cv = $('yolCv'), W = cv.clientWidth, H = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2), s = Math.min(W / 390, H / 780);
   cv.width = W * d; cv.height = H * d;
   fl = { d, s, W: W / s, H: H / s, cx: W / s / 2, hy: H / s * .37, alt: (document.querySelector('.bar').offsetTop - 2) / s };
-  $('filoBas').style.top = (fl.alt - 398) * s + 'px';
+  $('filoDugme').style.top = (fl.alt - 398) * s + 'px';
   filoCiz(performance.now() / 1000);
 }
 function filoBasla() {
@@ -457,7 +471,7 @@ function filoBasla() {
   const adim = ms => {
     if (!arac.filo) return;
     const t = ms / 1000, dt = Math.min(.05, Math.max(0, t - (filoSon || t))); filoSon = t;
-    if (!document.querySelector('dialog[open]')) { filoYol += dt * (.05 + .3 * filoBic); if (oyun) filoAdim(dt); } // kart açıkken savaş durur
+    if (!document.querySelector('dialog[open]')) { filoYol += dt * (.05 + .3 * filoBic + (oyun ? 2.6 * filoSicra(oyun) : 0)); if (oyun) filoAdim(dt); } // kart açıkken savaş durur
     filoBic = Math.min(1, Math.max(0, filoBic + (oyun ? dt : -dt) * 1.6));
     filoCiz(t); filoSes();
     if (!azHareket || oyun) kervan = requestAnimationFrame(adim); else { filoBic = 0; filoCiz(t); }
@@ -471,119 +485,183 @@ function filoYer(i, t) { // geminin ekrandaki yeri: [x, y, en]
 }
 const filoNisan = o => [fl.cx + o.x * 1.75, fl.hy + 10 + o.y * 1.7]; // filo kaydıkça nişan daha çok kayar
 const filoEkran = (o, x, y, z) => [fl.cx + (x - o.x * .5) / z, fl.hy + (y - o.y * .5) / z];
+const filoDunya = (o, x, y) => [x - fl.cx + o.x * .5, y - fl.hy + o.y * .5]; // filo düzlemindeki ekran noktası -> dünya
+const filoSicra = o => o.sicra > 0 ? Math.sin(Math.min(1, o.sicra / 2.4) * Math.PI) : 0; // ışık hızına sıçrayışın şiddeti
 
-function savasBasla() {
-  $('filoSon').hidden = true;
-  oyun = { t: 0, x: 0, y: 0, hx: 0, hy: 0, vx: 0, dalga: 0, ara: 1.2, skor: 0, kalkan: 100, dus: [], sira: [], mer: [], kir: [], pat: [], ates: FILO.map(() => 0), kanat: 0, vur: 0, bitti: 0 };
-  document.querySelector('.stage').classList.add('savas'); scrollTo(0, 0); ses('dalga'); filoYazi(); filoBasla();
+async function savasBasla() {
+  const b = $('filoBas');
+  if (b.disabled) return;
+  b.disabled = true; b.textContent = 'Hazırlanıyor…';
+  try { await filoYukle2(); } catch { return toast('Savaş yüklenemedi, tekrar dene.'); } finally { b.disabled = false; b.textContent = 'Savaşa başla'; }
+  if (!arac.filo) return;
+  $('filoSon').hidden = true; filoTohum = Math.floor(performance.now() * 7) % 1e5; // her savaş başka
+  oyun = { t: 0, x: 0, y: 0, hx: 0, hy: 0, vx: 0, dalga: 0, bolge: 0, torba: [], ara: 1.2, skor: 0, seri: 0, seriT: 0, kalkan: 100, uclu: 0, sicra: 0, dus: [], sira: [], mer: [], kir: [], pat: [], kap: [], fuz: 0, ates: FILO.map(() => 0), kanat: 0, vur: 0, bitti: 0 };
+  document.querySelector('.stage').classList.add('savas'); scrollTo(0, 0); fSes('gecis', .5); filoYazi(); filoDuyur('Yörünge', 'Sürükle, ateş kendiliğinden'); filoBasla();
 }
 function savasBit() {
-  oyun = null; filoCek = null; $('filoSon').hidden = true;
+  oyun = null; filoCek = null; $('filoSon').hidden = true; $('filoDuyuru').classList.remove('on');
   document.querySelector('.stage').classList.remove('savas'); ciz();
 }
+function filoDuyur(b, a) { const e = $('filoDuyuru'); e.firstChild.textContent = b; e.lastChild.textContent = a; e.classList.add('on'); clearTimeout(filoDuyur.t); filoDuyur.t = setTimeout(() => e.classList.remove('on'), 2300); }
 function filoYazi() { // alt çubuk ve üst göstergeler
   const o = oyun, y = (id, v) => { if ($(id).textContent !== v) $(id).textContent = v; };
   if (!o) return;
-  const ana = o.dus.some(e => e.ana), kule = o.dus.some(e => e.kule);
-  y('fDalga', 'Dalga ' + Math.max(1, o.dalga)); y('fSkor', o.skor.toLocaleString('tr-TR')); $('fKalkan').style.width = Math.max(0, o.kalkan) + '%';
+  const ana = o.dus.some(e => e.ana), kule = o.dus.some(e => e.kule), carp = filoCarp(o);
+  y('fDalga', 'Dalga ' + Math.max(1, o.dalga)); y('fSkor', o.skor.toLocaleString('tr-TR') + (carp > 1 ? ` ×${carp}` : '')); $('fKalkan').style.width = Math.max(0, o.kalkan) + '%';
   $('fKalkan').parentNode.classList.toggle('az', o.kalkan < 30);
-  y('durum', ana ? 'Ana gemi' : `${FILO.filter((_, i) => filoVar(i)).length} gemi ateşte`); y('alt', ana ? (kule ? 'Önce toplarını tek tek vur' : 'Toplar sustu, burnuna ateş et') : 'Sürükle, filoyu yönlendir');
+  y('durum', ana ? 'Ana gemi' : `${FILO.filter((_, i) => filoVar(i)).length} gemi ateşte`);
+  y('alt', ana ? (kule ? 'Önce toplarını tek tek vur' : 'Toplar sustu, çekirdeğe ateş et') : o.uclu > 0 ? `Çift ateş gücü: ${Math.ceil(o.uclu)}` : 'Sürükle, filoyu yönlendir');
 }
+const filoCarp = o => 1 + Math.min(4, Math.floor(o.seri / 5)); // art arda vurdukça puan katlanır
 function dalgaKur(o) {
-  const d = ++o.dalga; ses('dalga');
-  if (d % 5 === 0) {
-    const can = 14 + d * 2, ana = { ana: 1, n: 3, x: 0, y: -20, z: 26, can: can * 2, tam: can * 2, t: 0, f: 0, ates: 9e9 };
-    o.dus.push(ana, ...KULE.map(([kx, ky], i) => ({ kule: ana, kx, ky, x: 0, y: 0, z: 26, can, tam: can, t: 0, f: 0, ates: 5 + i * .5 })));
+  const d = ++o.dalga, m = (d - 1) % 5, yan = () => fz() < .5 ? -1 : 1, ek = (n, yol, bekle, q = {}) => o.sira.push({ n, yol, bekle, x0: 0, y0: 0, a: 0, w: 1, f: fz() * 6.28, yon: 1, ...q });
+  if (m === 4) {
+    const n = BOLGE[o.bolge % 4][1], can = 13 + d * 2, ana = { ana: 1, n, w: ANA[n].w, cy: ANA[n].cy, x: 0, y: -20, z: 26, don: 0, can: can * 2, tam: can * 2, t: 0, ates: 4, tur: 0 };
+    o.dus.push(ana, ...ANA[n].kule.map(([kx, ky], i) => ({ kule: ana, n, kx, ky, x: 0, y: 0, z: 26, can, tam: can, t: 0, ates: 5 + i * .5 })));
+    for (let i = 0; i < 4; i++) ek(0, 'kanat', 9 + i * .4, { x0: (i - 1.5) * 110, y0: -80, a: 60 });
+    fSes('alarm', .5); return filoDuyur('Ana gemi', 'Önce toplarını sustur');
   }
-  const n = d % 5 === 0 ? 4 : Math.min(18, 4 + d * 2);
-  for (let i = 0; i < n; i++) {
-    const tur = d > 2 && i % 5 === 4 ? 2 : d > 1 && i % 3 === 2 ? 1 : 0, grup = Math.floor(i / 3), yan = fz() * 2 - 1;
-    o.sira.push({ bekle: (d % 5 ? .3 : 6) + grup * Math.max(1.7, 2.9 - d * .1) + i % 3 * .25, n: tur, x0: (i % 3 - 1) * 120 + yan * 110, y0: -110 + fz() * 210, a: 40 + fz() * 70, w: .8 + fz() * .9, f: fz() * 6.28, yon: yan < 0 ? -1 : 1 });
-  }
+  if (!o.torba.length) { o.torba = Object.keys(DALGA); for (let i = o.torba.length; --i;) { const j = Math.floor(fz() * (i + 1)); [o.torba[i], o.torba[j]] = [o.torba[j], o.torba[i]]; } if (o.torba.at(-1) === o.tip) o.torba.reverse(); } // tür, torba bitmeden tekrarlanmaz
+  let tip = o.torba.pop();
+  if (d === 1) { o.torba = o.torba.concat(tip === 'kanat' ? [] : [tip]).filter(x => x !== 'kanat'); tip = 'kanat'; } // ilk dalga hep sade
+  o.tip = tip;
+  const z = Math.min(1, d / 14); // zorluk
+  if (tip === 'kanat') { const n = Math.min(17, 5 + d); for (let i = 0; i < n; i++) { const g = Math.floor(i / 3), r = fz() * 2 - 1; ek(d > 3 && i % 6 === 5 ? 2 : d > 1 && i % 3 === 2 ? 1 : 0, 'kanat', .3 + g * (2.7 - z) + i % 3 * .25, { x0: (i % 3 - 1) * 120 + r * 110, y0: -110 + fz() * 210, a: 40 + fz() * 70, w: .8 + fz() * .9, yon: r < 0 ? -1 : 1 }); } }
+  if (tip === 'yilan') for (let k = 0; k < (d > 6 ? 3 : 2); k++) { const f = fz() * 6, yon = yan(), y0 = -50 + fz() * 90; for (let i = 0; i < 7; i++) ek(i ? 0 : 1, 'yilan', .3 + k * 6.5 + i * .34, { y0, f, yon }); }
+  if (tip === 'kiskac') for (let k = 0; k < 4 + Math.floor(z * 3); k++) for (const yon of [-1, 1]) ek(k % 2, 'kiskac', .3 + k * 1.9, { y0: -130 + fz() * 230, yon, w: 1 + fz() });
+  if (tip === 'kaya') { const n = 16 + Math.floor(z * 14); for (let i = 0; i < n; i++) ek(8 + i % 3, 'kaya', .3 + i * (.75 - z * .25), { x0: (fz() * 2 - 1) * 210, y0: 20 + fz() * 270, w: 3 + fz() * 1.4 + z, f: (fz() - .5) * 3 }); }
+  if (tip === 'mayin') { for (let k = 0; k < 5 + Math.floor(z * 4); k++) { const x = (fz() * 2 - 1) * 170, y = 40 + fz() * 220; for (let i = 0; i < 3; i++) ek(11, 'kaya', .3 + k * 1.7 + i * .12, { x0: x + (i - 1) * 85, y0: y + (i % 2) * 60, w: 2.6 + z, f: .6 }); } for (let i = 0; i < 3; i++) ek(1, 'kanat', 3 + i * 3, { x0: (fz() * 2 - 1) * 160, y0: -120, a: 60 }); }
+  if (tip === 'dalis') for (let i = 0; i < 8 + Math.floor(z * 8); i++) ek(4, 'dalis', .3 + i * (1.25 - z * .4), { x0: (fz() * 2 - 1) * 330, y0: -160 + fz() * 200, a: 60, w: 2 });
+  if (tip === 'kidemli') { ek(5, 'kidemli', .3); for (let i = 0; i < 4 + Math.floor(z * 4); i++) ek(0, 'kanat', 3 + i * 1.6, { x0: (fz() * 2 - 1) * 170, y0: -110 + fz() * 180, a: 60, w: 1.2, yon: yan() }); }
+  fSes('radar', .35); filoDuyur(...DALGA[tip]);
 }
 function patlat(o, x, y, z, r) { o.pat.push({ x, y, z, r, t: 0, n: fz() * 99 }); }
+function filoVurul(o, h, x, y) { if (o.bitti) return; o.kalkan -= h; o.vur = 1; o.seri = 0; patlat(o, x, y, 1, 22); fSes('vurus', .8); if (o.kalkan <= 0) { o.kalkan = 0; o.bitti = .001; } }
+function dusmanVur(o, e, h) { // h: hasar
+  if (e.git || e.can <= 0) return;
+  e.par = 1;
+  if ((e.can -= h) > 0) return;
+  e.git = 1; const pan = Math.max(-1, Math.min(1, e.x / e.z / 170));
+  o.seri++; o.seriT = 3; const carp = filoCarp(o);
+  if (e.ana) {
+    o.skor += (3000 + o.dalga * 200) * carp; for (let i = 0; i < 9; i++) patlat(o, e.x + (fz() - .5) * e.w * .8, e.y + (fz() - .5) * 260, e.z, 130 + fz() * 170);
+    for (const y of o.dus) if (!y.git) { y.git = 1; patlat(o, y.x, y.y, y.z, 110); }
+    o.sira = []; o.kir = []; o.kalkan = Math.min(100, o.kalkan + 35); o.vur = .6; fSes('patlabuyuk', 1); o.zafer = 1.5; return;
+  }
+  const w = e.kule ? 200 : DUSMAN[e.n].w; o.skor += (e.kule ? 500 : DUSMAN[e.n].puan) * carp; patlat(o, e.x, e.y, e.z, w * .55);
+  if (e.n >= 8 && e.n < 11) fSes('kaya', Math.min(.8, 1.6 / e.z), pan); else if (e.n === 5 || e.kule) fSes('patlabuyuk', .6, pan); else fSes('patla', Math.min(.9, 2 / e.z), pan);
+  if (e.n === 11) for (const y of o.dus) if (y !== e && !y.git && !y.ana && Math.hypot(y.x - e.x, y.y - e.y) < 190 && Math.abs(y.z - e.z) < 1.5) dusmanVur(o, y, 6); // zincir
+  o.sayac = (o.sayac || 0) + 1;
+  if (e.n === 5 || (!e.kule && o.sayac % 11 === 0)) o.kap.push({ x: e.x, y: e.y, z: e.z, z0: e.z, u: 0, hx: (fz() * 2 - 1) * 90, hy: fl.alt - 190 - fl.hy - fz() * 60, tip: o.kalkan < 45 ? 'kalkan' : fSec(Object.keys(GUC)) });
+}
+const YOL = { // düşmanın t anındaki yeri; bitti derse çekilir
+  kanat(e) { const D2 = DUSMAN[e.n], yak = 2 + e.n * .35; e.z = yak + (15 - yak) * Math.exp(-e.t / 1.5); e.x = e.x0 + e.a * Math.sin(e.w * e.t + e.f); e.y = e.y0 + 30 * Math.sin(e.w * 1.3 * e.t + e.f); e.egim = .28 * Math.cos(e.w * e.t + e.f); this.cekil(e, (15 - yak) / 3 + D2.dur); },
+  yilan(e) { e.z = 2.6 + 10 * Math.exp(-e.t / 1.1); e.x = e.yon * 310 * Math.sin(e.t * 1.05 + e.f); e.y = e.y0 + 110 * Math.sin(e.t * 1.9 + e.f); e.egim = e.yon * .5 * Math.cos(e.t * 1.05 + e.f); this.cekil(e, 9); },
+  kiskac(e) { e.z = 3.1; e.x = e.yon * (690 - 210 * e.t); e.y = e.y0 + 45 * Math.sin(e.w * 2 * e.t + e.f); e.egim = -e.yon * .35; if (e.x * e.yon < -690) e.git = 1; },
+  kidemli(e) { e.z = 3 + 11 * Math.exp(-e.t / .9); e.x = 260 * Math.sin(e.t * .8 + e.f); e.y = -20 + 80 * Math.sin(e.t * 1.3); e.egim = .3 * Math.cos(e.t * .8 + e.f); this.cekil(e, 24); },
+  cekil(e, son) { const k = e.t - son; if (k > 0) { e.kac = k; e.x += e.yon * 520 * k * k; e.y -= 420 * k * k; if (k > 1.3) e.git = 1; } },
+};
+const FATES = { 0: 1, 1: 1, 2: 1, 5: 1 }; // ateş eden türler
 function filoAdim(dt) {
-  const o = oyun; o.t += dt; o.vur = Math.max(0, o.vur - dt * 2.5);
+  const o = oyun; o.t += dt; o.vur = Math.max(0, o.vur - dt * 2.5); o.uclu = Math.max(0, o.uclu - dt); if ((o.seriT -= dt) <= 0) o.seri = 0;
   // Filo parmağı yumuşak izler
-  const tx = filoTus.x, ty = filoTus.y;
-  o.hx = Math.min(76, Math.max(-76, o.hx + tx * dt * 190)); o.hy = Math.min(34, Math.max(-72, o.hy + ty * dt * 190));
+  o.hx = Math.min(76, Math.max(-76, o.hx + filoTus.x * dt * 190)); o.hy = Math.min(34, Math.max(-72, o.hy + filoTus.y * dt * 190));
   const ex = o.x, k = 1 - Math.exp(-dt * 13); o.x += (o.hx - o.x) * k; o.y += (o.hy - o.y) * k;
   o.vx += ((o.x - ex) / Math.max(dt, .001) - o.vx) * Math.min(1, dt * 9);
   for (const p of o.pat) p.t += dt; o.pat = o.pat.filter(p => p.t < .8);
+  if (o.sicra > 0) { const e = o.sicra; o.sicra -= dt; if (e > 1.2 && o.sicra <= 1.2) o.bolge++; if (o.sicra <= 0) filoDuyur(`${o.bolge + 1}. bölge: ${BOLGE[o.bolge % 4][0]}`, 'Düşman güçleniyor'); }
+  if (o.zafer > 0 && (o.zafer -= dt) <= 0 && !o.bitti) { o.sicra = 2.4; o.kap = []; fSes('sicra', .9); filoDuyur('Ana gemi yok edildi', 'Işık hızına geçiliyor'); }
+  const bos = !o.dus.length && !o.sira.length && !(o.sicra > 0) && !(o.zafer > 0);
   if (o.bitti) { // filo sırayla düşer, sonra sonuç
     const e = o.bitti; o.bitti += dt;
-    FILO.forEach((_, i) => { const a = .1 + i * .22; if (filoVar(i) && e < a && o.bitti >= a) { const [x, y, w] = filoYer(i, filoSon); patlat(o, x - fl.cx + o.x * .5, y - fl.hy + o.y * .5, 1, w * .6); ses('patla'); } });
+    FILO.forEach((_, i) => { const a = .1 + i * .22; if (filoVar(i) && e < a && o.bitti >= a) { const [x, y, w] = filoYer(i, filoSon); patlat(o, ...filoDunya(o, x, y), 1, w * .6); fSes(i ? 'patla' : 'patlabuyuk', .9); } });
     if (e < 1.7 && o.bitti >= 1.7) {
       const en = +localStorage.filoEn || 0, yeni = o.skor > en; if (yeni) localStorage.filoEn = o.skor;
       $('fSonuc').textContent = o.skor.toLocaleString('tr-TR') + ' puan'; $('fEn').textContent = yeni ? 'Yeni rekorun!' : `Dalga ${o.dalga} · Rekorun ${en.toLocaleString('tr-TR')}`; $('filoSon').hidden = false; $('fTekrar').focus({ preventScroll: true });
     }
-  } else if (!o.dus.length && !o.sira.length) { if ((o.ara -= dt) <= 0) { if (o.dalga) o.kalkan = Math.min(100, o.kalkan + 15); o.ara = 1.6; dalgaKur(o); } }
+  } else if (bos && (o.ara -= dt) <= 0) { if (o.dalga) o.kalkan = Math.min(100, o.kalkan + 12); o.ara = 1.4; dalgaKur(o); }
   for (const e of o.sira) e.bekle -= dt;
-  for (const e of o.sira.filter(e => e.bekle <= 0)) { const can = Math.round(DUSMAN[e.n].can * (1 + o.dalga * .05)); o.dus.push({ ...e, x: e.x0, y: e.y0, z: 15, can, tam: can, t: 0, f2: e.f, vz: 0, ates: 1.6 + fz() * 1.6 }); }
+  for (const e of o.sira.filter(e => e.bekle <= 0)) { const can = Math.max(1, Math.round(DUSMAN[e.n].can * (1 + o.dalga * .05))); o.dus.push({ ...e, x: e.x0, y: e.y0, z: 15, can, tam: can, t: 0, ates: 1.5 + fz() * 1.6 }); if (e.n === 5) fSes('gecis', .5); }
   o.sira = o.sira.filter(e => e.bekle > 0);
-  const gemiler = FILO.map((_, i) => filoVar(i) ? filoYer(i, filoSon) : null);
-  for (const e of o.dus) {
+  const gemiler = FILO.map((_, i) => filoVar(i) ? filoYer(i, filoSon) : null), canli = gemiler.filter(Boolean);
+  const degdi = (x, y, r) => canli.some(g => Math.hypot(g[0] - x, (g[1] - y) * 1.2) < g[2] * .33 + r); // ekran noktası bir gemiye değiyor mu
+  const at = (x, y, z, hx, hy, s = 1.25) => o.kir.push({ x, y, z0: z, hx, hy, u: 0, s });
+  for (const e of [...o.dus]) {
     e.t += dt; e.par = Math.max(0, (e.par || 0) - dt * 8);
-    if (e.ana) { e.z = 2.7 + 23 * Math.exp(-e.t * .75); e.x = 40 * Math.sin(e.t * .45); if (!o.dus.some(k => k.kule === e) && e.ates > 1e9) e.ates = .8; }
-    else if (e.kule) { e.x = e.kule.x + e.kx * ANA_W; e.y = e.kule.y + e.ky * ANA_W; e.z = e.kule.z - .02; }
-    else {
-      const yak = 2 + e.n * .35, D2 = DUSMAN[e.n], var_ = (15 - yak) / 3; e.z = yak + (15 - yak) * Math.exp(-e.t / 1.5);
-      e.x = e.x0 + e.a * Math.sin(e.w * e.t + e.f2); e.y = e.y0 + 30 * Math.sin(e.w * 1.3 * e.t + e.f2);
-      const kac = e.t - var_ - D2.dur; if (kac > 0) { e.x += e.yon * 520 * kac * kac; e.y -= 420 * kac * kac; e.kac = kac; if (kac > 1.3) e.git = 1; }
-    }
-    if ((e.ates -= dt) <= 0 && !e.kac && !o.bitti) {
-      e.ates = e.ana ? .7 : Math.max(1.7, 3.9 - o.dalga * .12) * (.7 + .6 * fz());
-      const h = gemiler.filter(Boolean), [hx, hy] = h[Math.floor(fz() * h.length)];
-      const [bx, by] = e.ana ? [e.x, e.y + .16 * ANA_W] : [e.x, e.y + 10];
-      o.kir.push({ x: bx, y: by, z: e.z, z0: e.z, hx: hx - fl.cx + o.x * .5 + (fz() - .5) * 40, hy: hy - fl.hy + o.y * .5 + (fz() - .5) * 30, u: 0, s: 1.25 }); ses('kirmizi');
-    }
+    if (e.git) continue;
+    if (e.ana) { e.z = 2.7 + 23 * Math.exp(-e.t * .75); e.x = 40 * Math.sin(e.t * .45); if (e.n === 7) e.don = e.t * .35; }
+    else if (e.kule) { const a = e.kule, c = Math.cos(a.don), s = Math.sin(a.don); e.x = a.x + (e.kx * c - e.ky * s) * a.w; e.y = a.y + (e.kx * s + e.ky * c) * a.w; e.z = a.z - .02; }
+    else if (e.yol === 'kaya') { e.z = 15 - e.w * e.t; e.x = e.x0; e.y = e.y0; e.egim = e.f * e.t; if (e.z <= 1) { e.git = 1; const [x, y] = filoEkran(o, e.x, e.y, 1), mayin = e.n === 11; if (degdi(x, y, mayin ? 36 : 40)) { filoVurul(o, mayin ? 11 : 9, e.x, e.y); patlat(o, e.x, e.y, 1, 60); fSes(mayin ? 'patla' : 'kaya', .9); } } }
+    else if (e.yol === 'dalis') {
+      if (e.t < 2.1) { e.z = 4.6 + 10 * Math.exp(-e.t / .55); e.x = e.x0 + 60 * Math.sin(e.t * 3 + e.f); e.y = e.y0; e.egim = .3 * Math.cos(e.t * 3 + e.f); }
+      else { if (!e.hed) { const g = fSec(canli); e.hed = filoDunya(o, g[0], g[1]); e.bx = e.x; e.by = e.y; fSes('gecis', .35, e.x / 400); } const u = (e.t - 2.1) / 1.25, v = u * u; e.z = 1 / (1 / 4.6 + (1 - 1 / 4.6) * v); e.x = e.bx + (e.hed[0] - e.bx) * v; e.y = e.by + (e.hed[1] - e.by) * v; e.egim = 0; if (u >= 1) { e.git = 1; const [x, y] = filoEkran(o, e.x, e.y, 1); if (degdi(x, y, 16)) { filoVurul(o, 10, e.x, e.y); patlat(o, e.x, e.y, 1, 70); fSes('patla', 1); } } }
+    } else YOL[e.yol](e);
+    if ((e.ates -= dt) > 0 || e.kac || o.bitti || e.git || e.z > 9) continue;
+    const h = fSec(canli), [hx, hy] = filoDunya(o, h[0], h[1]), sap = (n = 40) => (fz() - .5) * n;
+    if (e.ana) { // her ana geminin kendi saldırısı
+      const sustu = !o.dus.some(q => q.kule === e), cy = e.y + e.cy * e.w, my = fl.alt - 175 - fl.hy;
+      if (e.n === 3) { e.ates = sustu ? 1.7 : 5; if (e.tur++) for (let i = -2; i <= 2; i++) at(e.x, cy, e.z, hx + i * 95, hy + sap(), 1.35); } // yelpaze
+      if (e.n === 7) { e.ates = sustu ? .3 : .55; const a = e.tur++ * .7; at(e.x, cy, e.z, 190 * Math.cos(a), my + 170 * Math.sin(a), 1.5); } // dönen sarmal
+      if (e.n === 6) { e.ates = sustu ? 4 : 5.5; for (let i = 0; i < 3; i++) o.sira.push({ n: 4, yol: 'dalis', bekle: i * .4, x0: (i - 1) * 200, y0: -60, a: 0, w: 2, f: i, yon: 1 }); } // dalıcı salar
+    } else if (e.kule || FATES[e.n]) {
+      e.ates = (e.kule ? 3 : Math.max(1.7, 3.9 - o.dalga * .12)) * (.7 + .6 * fz());
+      if (e.n === 5 && !e.kule) { e.ates = 1.5; for (const i of [-1, 0, 1]) at(e.x + i * 60, e.y + 20, e.z, hx + i * 80, hy + sap(20)); } else at(e.x, e.y + 10, e.z, hx + sap(), hy + sap(30));
+    } else { e.ates = 9e9; continue; }
+    fSes('dusmanates', .3, e.x / e.z / 170);
   }
   // Kendi ateşimiz: nişana en yakın düşmana kilitlenir
-  const [nx, ny] = filoNisan(o), aday = o.dus.filter(e => e.z < 4.6 && !e.git && (!e.ana || !o.dus.some(k => k.kule === e))).map(e => { const [x, y] = filoEkran(o, e.x, e.ana ? e.y + .16 * ANA_W : e.y, e.z); return [Math.hypot(x - nx, y - ny) - 85 / e.z, e]; }).sort((a, b) => a[0] - b[0]);
+  const acik = o.dus.filter(e => e.z < 4.6 && e.z > 1.1 && !e.git && (!e.ana || !o.dus.some(q => q.kule === e))), my = e => e.ana ? e.y + e.cy * e.w : e.y;
+  const [nx, ny] = filoNisan(o), aday = acik.map(e => { const [x, y] = filoEkran(o, e.x, my(e), e.z); return [Math.hypot(x - nx, y - ny) - (e.ana || e.kule ? 85 : DUSMAN[e.n].w * .4) / e.z, e]; }).sort((a, b) => a[0] - b[0]);
   o.kilit = aday[0]?.[0] < 40 ? aday[0][1] : null;
-  if (!o.bitti && o.t > .8) gemiler.forEach((g, i) => {
+  if (!o.bitti && !(o.sicra > 0) && o.t > .8) gemiler.forEach((g, i) => {
     if (!g || (o.ates[i] -= dt) > 0) return;
     o.ates[i] = i ? .3 : .15; o.kanat++;
-    const h = aday[0]?.[0] < (i ? 75 : 40) ? aday[0][1] : null, yan = (i ? Math.floor(o.kanat / 5) + i : o.kanat) % 2 ? 1 : -1;
-    o.mer.push({ x: g[0] + yan * g[2] * .4 - fl.cx + o.x * .5, y: g[1] - fl.hy + o.y * .5, h, z: h ? h.z : 9, hx: (nx - fl.cx) * 9 + o.x * .5, hy: (ny - fl.hy) * 9 + o.y * .5, u: 0 });
-    if (!i) ses('lazer');
+    const h = aday[0]?.[0] < (i ? 75 : 40) ? aday[0][1] : null, yan = (i ? Math.floor(o.kanat / 5) + i : o.kanat) % 2 ? 1 : -1, [x, y] = filoDunya(o, g[0] + yan * g[2] * .4, g[1]);
+    o.mer.push({ x, y, h, z: h ? h.z : 9, hx: (nx - fl.cx) * 9 + o.x * .5, hy: (ny - fl.hy) * 9 + o.y * .5, u: 0, g: o.uclu > 0 ? 2 : 1 });
+    if (!i) fSes(o.uclu > 0 ? 'lazer2' : 'lazer', .22, o.x / 200);
   });
+  if (o.fuz > 0 && acik.length && !o.bitti) { o.fuzT = (o.fuzT || 0) - dt; if (o.fuzT <= 0) { o.fuzT = .12; o.fuz--; const h = acik[o.fuz % acik.length], g = canli[o.fuz % canli.length], [x, y] = filoDunya(o, g[0], g[1]); o.mer.push({ x, y, h, z: h.z, hx: h.x, hy: my(h), u: 0, g: 8, fuze: 1, yay: (o.fuz % 2 ? 1 : -1) * 120 }); fSes('gecis', .25, h.x / 500); } }
   for (const m of o.mer) {
-    if (m.h && !m.h.git) { m.hx = m.h.x; m.hy = m.h.ana ? m.h.y + .16 * ANA_W : m.h.y; m.z = m.h.z; }
-    m.u += dt / (.12 + m.z * .035);
-    if (m.u < 1) continue;
-    const e = m.h; if (!e || e.git || e.can <= 0) continue;
-    e.par = 1;
-    if (--e.can > 0) continue;
-    e.git = 1; ses('patla');
-    if (e.ana) { o.skor += 3000 + o.dalga * 200; for (let i = 0; i < 9; i++) patlat(o, e.x + (fz() - .5) * ANA_W * .8, e.y + (fz() - .5) * 260, e.z, 130 + fz() * 170); for (const y of o.dus) if (!y.git) { y.git = 1; patlat(o, y.x, y.y, y.z, 110); } o.sira = []; o.kir = []; o.kalkan = Math.min(100, o.kalkan + 25); break; }
-    o.skor += e.kule ? 500 : DUSMAN[e.n].puan; patlat(o, e.x, e.y, e.z, e.kule ? 110 : DUSMAN[e.n].w * .55);
+    if (m.h && !m.h.git) { m.hx = m.h.x; m.hy = my(m.h); m.z = Math.max(1.05, m.h.z); }
+    m.u += dt / (m.fuze ? .7 : .12 + m.z * .035);
+    if (m.u < 1 || !m.h || m.h.git) continue;
+    if (m.fuze) patlat(o, m.hx, m.hy, m.z, 60);
+    if (m.h.can > m.g) fSes('metal', .22, m.hx / m.z / 170);
+    dusmanVur(o, m.h, m.g);
   }
   o.mer = o.mer.filter(m => m.u < 1); o.dus = o.dus.filter(e => !e.git);
   for (const m of o.kir) {
     m.u += dt / m.s; if (m.u < 1 || m.gecti || o.bitti) continue;
     m.gecti = 1; // tek kez vurur
-    const x = fl.cx + m.hx - o.x * .5, y = fl.hy + m.hy - o.y * .5;
-    if (!gemiler.some(g => g && Math.hypot(g[0] - x, (g[1] - y) * 1.3) < g[2] * .36)) continue; // kaçtın
-    o.kalkan -= 4 + Math.min(5, o.dalga * .25); o.vur = 1; patlat(o, m.hx, m.hy, 1, 20); m.u = 9; ses('vurus');
-    if (o.kalkan <= 0) { o.kalkan = 0; o.bitti = .001; }
+    const [x, y] = filoEkran(o, m.hx, m.hy, 1);
+    if (!canli.some(g => Math.hypot(g[0] - x, (g[1] - y) * 1.3) < g[2] * .36)) continue; // kaçtın
+    filoVurul(o, FILO_HASAR + Math.min(5, o.dalga * .25), m.hx, m.hy); m.u = 9;
   }
   o.kir = o.kir.filter(m => m.u < 1.12);
+  // Ödül kapsülleri filoya doğru süzülür, değen gemi alır
+  for (const c of o.kap) {
+    c.u += dt / 3.4; const v = Math.min(1, c.u); c.zz = 1 / (1 / c.z0 + (1 - 1 / c.z0) * v * v); c.xx = c.x + (c.hx - c.x) * v; c.yy = c.y + (c.hy - c.y) * v;
+    if (c.u < .93 || o.bitti) continue;
+    const [x, y] = filoEkran(o, c.xx, c.yy, c.zz);
+    if (degdi(x, y, 34)) { c.u = 9; if (c.tip === 'kalkan') o.kalkan = Math.min(100, o.kalkan + 30); if (c.tip === 'uclu') o.uclu = 10; if (c.tip === 'fuze') o.fuz += 10; fSes('odul', .7); filoDuyur(GUC[c.tip][1], ''); }
+  }
+  o.kap = o.kap.filter(c => c.u < 1.25);
   filoYazi();
 }
 function filoCiz(t) {
   if (!filoHolo) return;
-  const g = $('yolCv').getContext('2d'), { d, s, W, H, cx, hy } = fl, o = oyun, ox = o?.x || 0, oy = o?.y || 0, R = filoRes;
-  const sar = o && !azHareket ? o.vur * o.vur * 5 : 0;
+  const g = $('yolCv').getContext('2d'), { d, s, W, H, cx, hy } = fl, o = oyun, ox = o?.x || 0, oy = o?.y || 0, R = filoRes, Q = filoRes2, sic = o ? filoSicra(o) : 0;
+  const sar = o && !azHareket ? o.vur * o.vur * 5 + sic * 1.5 : 0;
   g.setTransform(d * s, 0, 0, d * s, d * s * sar * Math.sin(t * 71), d * s * sar * Math.sin(t * 57 + 1)); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-  const k = Math.max((W + 50) / 1080, (H + 50) / 1912); g.drawImage(R[0], (W - 1080 * k) / 2 - ox * .22, (H - 1912 * k) / 2 - oy * .22, 1080 * k, 1912 * k);
+  const b = o ? o.bolge % 4 : 0, fon = b ? Q[12 + b] : R[0], k = Math.max((W + 50) / 1080, (H + 50) / 1912) * (1 + .5 * sic + (o ? .06 * (1 - Math.exp(-o.t / 60)) : 0)); g.drawImage(fon, cx - 540 * k - ox * .22, hy - 1912 * .37 * k - 8 - oy * .22, 1080 * k, 1912 * k);
   const isik = (r, x, y, b, a = 1) => { g.globalAlpha = a; g.drawImage(filoParla[r], x - b, y - b, 2 * b, 2 * b); g.globalAlpha = 1; };
-  // Üstümüze akan yıldızlar
+  // Üstümüze akan yıldızlar; sıçrayışta uzayıp tünele döner
   g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
-  for (let i = 0; i < 80; i++) {
-    const z = 1 - (zar(i) + filoYol * (.6 + zar(i + .4))) % 1, a = zar(i + .5) * 6.28, q = 26 + zar(i + .2) * 70, r1 = q / (z + .05), r2 = q / (z + .05 + .008 + .035 * filoBic); if (r2 > 900) continue;
-    g.strokeStyle = `rgba(200,225,255,${.5 * Math.min(1, (1 - z) * 2)})`; g.lineWidth = Math.min(2, .5 + .12 / (z + .05)); g.beginPath(); g.moveTo(cx + Math.cos(a) * r1 - ox * .4, hy + Math.sin(a) * r1 - oy * .4); g.lineTo(cx + Math.cos(a) * r2 - ox * .4, hy + Math.sin(a) * r2 - oy * .4); g.stroke();
+  for (let i = 0; i < (sic ? 170 : 80); i++) {
+    const z = 1 - (zar(i) + filoYol * (.6 + zar(i + .4))) % 1, a = zar(i + .5) * 6.28, q = 26 + zar(i + .2) * 70, r1 = q / (z + .05), r2 = q / Math.max(.02, z + .05 + .008 + .035 * filoBic - .5 * sic * z) + sic * 60; if (r1 > 900) continue;
+    g.strokeStyle = `rgba(200,225,255,${(.5 + .4 * sic) * Math.min(1, (1 - z) * 2)})`; g.lineWidth = Math.min(2 + sic, .5 + .12 / (z + .05)); g.beginPath(); g.moveTo(cx + Math.cos(a) * r1 - ox * .4, hy + Math.sin(a) * r1 - oy * .4); g.lineTo(cx + Math.cos(a) * r2 - ox * .4, hy + Math.sin(a) * r2 - oy * .4); g.stroke();
   }
+  if (sic) { isik('mavi', cx, hy, 60 + 420 * sic ** 3, .75 * sic); }
   g.globalCompositeOperation = 'source-over';
   const cizgi = (x1, y1, x2, y2, w, renk) => { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); for (const [kat, a, c] of [[4.5, .16, renk], [2.4, .5, renk], [1, 1, '255,255,255']]) { g.lineWidth = Math.max(.6, w * kat); g.strokeStyle = `rgba(${c},${a})`; g.stroke(); } };
   const patla = p => {
@@ -595,30 +673,36 @@ function filoCiz(t) {
     for (let i = 0; i < 18; i++) { const a = zar(i + p.n + .1) * 6.28, q = r * ac * (.9 + 1.3 * zar(i + p.n + .8)); g.moveTo(x + Math.cos(a) * q, y + Math.sin(a) * q); g.lineTo(x + Math.cos(a) * q * 1.12, y + Math.sin(a) * q * 1.12); }
     g.stroke(); g.globalCompositeOperation = 'source-over';
   };
-  if (o) {
-    for (const e of [...o.dus].sort((a, b) => b.z - a.z)) {
-      const [x, y] = filoEkran(o, e.x, e.y, e.z);
-      if (e.kule) { const c = e.can / e.tam; g.globalCompositeOperation = 'lighter'; isik('kirmizi', x, y, (26 + 7 * Math.sin(t * 7 + e.kx * 9)) / e.z * 2, .55 + .45 * e.par); g.globalCompositeOperation = 'source-over'; g.lineWidth = 3; g.strokeStyle = '#0009'; g.beginPath(); g.moveTo(x - 13, y - 22); g.lineTo(x + 13, y - 22); g.stroke(); g.strokeStyle = '#ff6a4d'; g.beginPath(); g.moveTo(x - 13, y - 22); g.lineTo(x - 13 + 26 * c, y - 22); g.stroke(); continue; }
-      const n = e.n, i = R[6 + n], w = (e.ana ? ANA_W : DUSMAN[n].w) / e.z, h = w * i.height / i.width;
-      g.save(); g.translate(x, y); g.globalAlpha = Math.min(1, e.t * 1.5); g.rotate(e.ana ? 0 : .28 * Math.cos(e.w * e.t + e.f2) + (e.kac ? e.yon * Math.min(1, e.kac) : 0));
-      g.drawImage(i, -w / 2, -h / 2, w, h); if (e.par) { g.globalAlpha *= e.par * (e.ana ? .35 : .8); g.drawImage(filoParla.beyaz[n], -w / 2, -h / 2, w, h); }
-      g.restore();
-      if (e.ana) { g.globalCompositeOperation = 'lighter'; // susmuş toplar yanar
-        for (const [kx, ky] of KULE) if (!o.dus.some(q => q.kule === e && q.kx === kx && q.ky === ky)) for (let j = 0; j < 3; j++) { const u = (t * .9 + j / 3) % 1; isik('alev', x + kx * w + 5 * Math.sin(j * 4 + t), y + ky * w - u * 24, 8 + 11 * u, (1 - u) * .8); }
-        if (!o.dus.some(q => q.kule === e)) isik('kirmizi', x, y + .16 * w, 22 + 5 * Math.sin(t * 9), .9);
-        g.globalCompositeOperation = 'source-over'; }
+  const dusman = e => {
+    const [x, y] = filoEkran(o, e.x, e.y, e.z);
+    if (e.kule) { const c = e.can / e.tam; g.globalCompositeOperation = 'lighter'; isik('kirmizi', x, y, (26 + 7 * Math.sin(t * 7 + e.kx * 9)) / e.z * 2, .55 + .45 * e.par); g.globalCompositeOperation = 'source-over'; g.lineWidth = 3; g.strokeStyle = '#0009'; g.beginPath(); g.moveTo(x - 13, y - 22); g.lineTo(x + 13, y - 22); g.stroke(); g.strokeStyle = '#ff6a4d'; g.beginPath(); g.moveTo(x - 13, y - 22); g.lineTo(x - 13 + 26 * c, y - 22); g.stroke(); return; }
+    const i = Q[e.n], w = (e.w > 99 ? e.w : DUSMAN[e.n].w) / e.z, h = w * i.height / i.width;
+    g.save(); g.translate(x, y); g.globalAlpha = Math.min(1, e.t * 1.5); g.rotate(e.ana ? e.don : (e.egim || 0) + (e.kac ? e.yon * Math.min(1, e.kac) : 0));
+    g.drawImage(i, -w / 2, -h / 2, w, h); if (e.par) { g.globalAlpha *= e.par * (e.ana ? .35 : .8); g.drawImage(filoParla.beyaz[e.n], -w / 2, -h / 2, w, h); }
+    g.restore(); g.globalCompositeOperation = 'lighter';
+    if (e.n === 11) isik('kirmizi', x, y, w * .5 * (1 + .3 * Math.sin(t * 12)), .45);
+    if (e.n === 4 && e.hed) isik('kirmizi', x, y, w * .55, .8);
+    if (e.ana) { // susmuş toplar yanar
+      const c = Math.cos(e.don), q = Math.sin(e.don);
+      for (const [kx, ky] of ANA[e.n].kule) if (!o.dus.some(z => z.kule === e && z.kx === kx && z.ky === ky)) for (let j = 0; j < 3; j++) { const u = (t * .9 + j / 3) % 1; isik('alev', x + (kx * c - ky * q) * w + 5 * Math.sin(j * 4 + t), y + (kx * q + ky * c) * w - u * 24, 8 + 11 * u, (1 - u) * .8); }
+      if (!o.dus.some(z => z.kule === e)) isik('kirmizi', x, y + e.cy * w, 22 + 5 * Math.sin(t * 9), .9);
     }
+    g.globalCompositeOperation = 'source-over';
+    if (e.n === 5) { g.lineWidth = 3; g.strokeStyle = '#0009'; g.beginPath(); g.moveTo(x - 24, y - h * .75); g.lineTo(x + 24, y - h * .75); g.stroke(); g.strokeStyle = '#ff6a4d'; g.beginPath(); g.moveTo(x - 24, y - h * .75); g.lineTo(x - 24 + 48 * e.can / e.tam, y - h * .75); g.stroke(); }
+  };
+  if (o) {
+    const sirali = [...o.dus].sort((a, b) => b.z - a.z); for (const e of sirali) if (e.z > 1.4) dusman(e);
     for (const p of o.pat) if (p.z > 1) patla(p);
     // Nişan
-    if (!o.bitti) { const [nx, ny] = o.kilit ? filoEkran(o, o.kilit.x, o.kilit.ana ? o.kilit.y + .16 * ANA_W : o.kilit.y, o.kilit.z) : filoNisan(o), r = o.kilit ? 20 : 25; g.strokeStyle = o.kilit ? '#ffc21a' : '#ffffffa0'; g.lineWidth = 2; for (const a of [.4, 1.97, 3.54, 5.11]) { g.beginPath(); g.arc(nx, ny, r, a, a + .77); g.stroke(); } }
+    if (!o.bitti && !sic) { const e = o.kilit, [nx, ny] = e ? filoEkran(o, e.x, e.ana ? e.y + e.cy * e.w : e.y, e.z) : filoNisan(o), r = e ? 20 : 25; g.strokeStyle = e ? '#ffc21a' : '#ffffffa0'; g.lineWidth = 2; for (const a of [.4, 1.97, 3.54, 5.11]) { g.beginPath(); g.arc(nx, ny, r, a, a + .77); g.stroke(); } }
     g.globalCompositeOperation = 'lighter';
-    for (const m of o.mer) { const n = u => { const z = 1 / (1 - u + u / m.z), v = (z - 1) / (m.z - 1 || 1); return [...filoEkran(o, m.x + (m.hx - m.x) * v, m.y + (m.hy - m.y) * v, z), z]; }, [a, b, z] = n(m.u), [c, e] = n(Math.min(1, m.u + .16)); cizgi(a, b, c, e, 2.3 / Math.sqrt(z), '60,190,255'); }
+    for (const m of o.mer) { const n = u => { const z = 1 / (1 - u + u / m.z), v = (z - 1) / (m.z - 1 || 1); return [...filoEkran(o, m.x + (m.hx - m.x) * v + (m.fuze ? m.yay * Math.sin(Math.PI * u) : 0), m.y + (m.hy - m.y) * v, z), z]; }, [a, b, z] = n(m.u), [c, e] = n(m.fuze ? Math.max(0, m.u - .12) : Math.min(1, m.u + .16)); cizgi(a, b, c, e, (m.fuze ? 3.4 : 2.3) / Math.sqrt(z), m.fuze || m.g > 1 ? '255,170,60' : '60,190,255'); if (m.fuze) isik('alev', a, b, 12 / Math.sqrt(z)); }
     g.globalCompositeOperation = 'source-over';
   }
   // Filo
   const gemi = (i, img, x, y, w, a, yat, motor) => {
     const h = w * img.height / img.width; g.save(); g.translate(x, y); g.rotate(yat); g.globalAlpha = a; g.drawImage(img, -w / 2, -h / 2, w, h);
-    if (motor) { g.globalCompositeOperation = 'lighter'; for (const [mx, my] of FILO[i].mot) isik('mavi', mx * w, (my + .03) * w, w * (.1 + .035 * filoBic) * (azHareket ? 1 : .94 + .08 * Math.sin(t * 31 + i * 2 + mx * 9)), a * motor); }
+    if (motor) { g.globalCompositeOperation = 'lighter'; for (const [mx, my] of FILO[i].mot) isik('mavi', mx * w, (my + .03) * w, w * (.1 + .035 * filoBic + .08 * sic) * (azHareket ? 1 : .94 + .08 * Math.sin(t * 31 + i * 2 + mx * 9)), a * motor); }
     g.restore(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   };
   const yat = o ? Math.max(-.35, Math.min(.35, o.vx * .0016)) : 0;
@@ -638,11 +722,14 @@ function filoCiz(t) {
     }
   });
   if (o) {
+    for (const c of o.kap) if (c.zz) { const [x, y] = filoEkran(o, c.xx, c.yy, c.zz), i = Q[12], w = 96 / c.zz; g.globalCompositeOperation = 'lighter'; isik(GUC[c.tip][0], x, y, w * (.95 + .12 * Math.sin(t * 8)), .75); g.globalCompositeOperation = 'source-over'; g.save(); g.translate(x, y); g.rotate(t * 1.3); g.drawImage(i, -w / 2, -w * i.height / i.width / 2, w, w * i.height / i.width); g.restore(); }
+    for (const e of o.dus) if (e.z <= 1.4) dusman(e);
     g.globalCompositeOperation = 'lighter';
     for (const m of o.kir) { const n = u => { const z = Math.max(.75, 1 / (u + (1 - u) / m.z0)), v = (m.z0 - z) / (m.z0 - 1); return [...filoEkran(o, m.x + (m.hx - m.x) * v, m.y + (m.hy - m.y) * v, z), z]; }, [a, b, z] = n(m.u), [c, e] = n(Math.max(0, m.u - .1)); cizgi(a, b, c, e, 3.4 / Math.sqrt(z), '255,50,30'); }
     g.globalCompositeOperation = 'source-over';
     for (const p of o.pat) if (p.z <= 1) patla(p);
     if (o.vur) { const q = g.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .62); q.addColorStop(0, 'rgba(255,40,20,0)'); q.addColorStop(1, `rgba(255,40,20,${.5 * o.vur})`); g.fillStyle = q; g.fillRect(-10, -10, W + 20, H + 20); }
+    const p = Math.abs(o.sicra - 1.2); if (o.sicra > 0 && p < .35 && !azHareket) { g.fillStyle = `rgba(215,235,255,${.85 * (1 - p / .35)})`; g.fillRect(-10, -10, W + 20, H + 20); } // fon beyazlığın içinde değişir
   }
 }
 const KAPI = { on: 'on-sag', arka_sol: 'ark-sol', arka_orta: 'ark-sag', arka_sag: 'ark-sag' };
@@ -678,12 +765,7 @@ function ses(tip, gec = 0) {
     if (tip === 'ac') { gurultu(t0, .05, 'bandpass', 2500, 2, .4); gurultu(t0 + .03, .55, 'bandpass', 500, 1.2, .18, 1400); }
     if (sesli() && sessiz) return;
     if (arac?.filo) {
-      if (tip === 'lazer') { ton(t0, .1, 1500, 260, .05); gurultu(t0, .05, 'highpass', 2500, .7, .03); }
-      if (tip === 'kirmizi') ton(t0, .2, 620, 130, .06);
-      if (tip === 'patla') { gurultu(t0, .75, 'lowpass', 1300, .7, .4, 70); ton(t0, .45, 110, 34, .4); }
-      if (tip === 'vurus') { gurultu(t0, .3, 'bandpass', 900, 1, .5, 200); ton(t0, .3, 240, 55, .45); }
-      if (tip === 'dalga') [0, .16].forEach((g, i) => ton(t0 + g, .22, 440 * (1 + i * .5), 440 * (1 + i * .5), .1));
-      if (tip === 'kos' || tip === 'inis') gurultu(t0, 1.2, 'lowpass', 300, .8, .4, tip === 'kos' ? 1100 : 90);
+      if (tip === 'kos' || tip === 'inis') fSes('gecis', .8);
       return;
     }
     if (arac?.solucan) { // sıçrayış: kumaş hışırtısı, bininde deriye konma
@@ -751,19 +833,37 @@ function solSesYukle() {
   const al = u => fetch(u).then(r => { if (!r.ok) throw r; return r.arrayBuffer(); }).then(b => AC.decodeAudioData(b));
   solBuf = []; Promise.all(['solucan-muzik.mp3?v=2', 'solucan-ses.mp3?v=2'].map(al)).then(b => { solBuf = b; if (azHareket) solSes(); }).catch(() => solBuf = null);
 }
-// Filonun müziği: Kevin MacLeod, Space Fighter Loop (CC BY 4.0). Dosyada parçanın başında ve sonunda 1 sn sarma payı var, döngü bunların arasında döner.
-let filoBuf, filoCal;
+// Filonun sesleri. Müzik: Kevin MacLeod (CC BY 4.0); her dosyanın başında ve sonunda 1 sn sarma payı var, döngü bunların arasında döner.
+// Efektler gerçek kayıt (freesound.org, CC0), filo-ses.mp3 içinde yan yana: ad -> [başlangıç, süre] çeşitleri.
+const FMUZ = { ana: ['filo-muzik.mp3?v=1', 101.076], iki: ['filo-muzik-2.mp3?v=1', 84], boss: ['filo-muzik-boss.mp3?v=1', 72] }; // dosya, döngü süresi
+const FSES = {lazer: [[0.0, 0.34], [0.46, 0.34], [0.92, 0.34]], lazer2: [[1.38, 0.5], [2.0, 0.5]], dusmanates: [[2.62, 0.45], [3.19, 0.45], [3.76, 0.45]], patla: [[4.33, 1.5], [5.95, 1.5], [7.57, 1.5], [9.19, 1.5]], patlabuyuk: [[10.81, 3.2], [14.13, 3.2], [17.45, 3.2]], vurus: [[20.77, 0.9], [21.79, 0.9], [22.81, 0.9]], metal: [[23.83, 0.3], [24.25, 0.3]], odul: [[24.67, 1.7]], alarm: [[26.49, 2.4]], sicra: [[29.01, 3.561]], gecis: [[32.691, 1.8], [34.611, 1.8], [36.531, 1.8]], kaya: [[38.451, 1.1], [39.671, 1.1]], radar: [[40.891, 0.7]]};
+let fBuf = {}, filoCal = null, fEf, fEfBuf, fSon = {};
+const fAlSes = (k, u, son) => { if (fBuf[k]) return; fBuf[k] = 1; fetch(u).then(r => { if (!r.ok) throw r; return r.arrayBuffer(); }).then(b => AC.decodeAudioData(b)).then(b => { fBuf[k] = b; son?.(b); }).catch(() => delete fBuf[k]); };
 function filoSesYukle() {
-  if (filoBuf) return;
-  filoBuf = {}; fetch('filo-muzik.mp3?v=1').then(r => { if (!r.ok) throw r; return r.arrayBuffer(); }).then(b => AC.decodeAudioData(b)).then(b => { filoBuf = { b }; if (azHareket) filoSes(); }).catch(() => filoBuf = null);
+  if (!fEf) { fEf = AC.createDynamicsCompressor(); fEf.threshold.value = -16; fEf.ratio.value = 5; fEf.attack.value = .003; fEf.release.value = .2; fEf.connect(AC.destination); }
+  fAlSes('ef', 'filo-ses.mp3?v=1', b => fEfBuf = b); fAlSes('ana', FMUZ.ana[0], () => azHareket && filoSes());
 }
+function fSes(ad, v, pan = 0) {
+  if (sessiz || !fEfBuf || AC?.state !== 'running' || !FSES[ad]) return;
+  const t = AC.currentTime, ara = { patla: .07, metal: .09, dusmanates: .08, vurus: .12, kaya: .08 }[ad] || .03;
+  if (t - (fSon[ad]?.t ?? -9) < ara) return;
+  const c = FSES[ad], i = ((fSon[ad]?.i ?? -1) + 1 + Math.floor(fz() * Math.max(1, c.length - 1))) % c.length; fSon[ad] = { t, i }; // aynı kayıt art arda çalmaz
+  const s = AC.createBufferSource(), g = AC.createGain(), p = AC.createStereoPanner();
+  s.buffer = fEfBuf; s.playbackRate.value = ad === 'alarm' || ad === 'sicra' || ad === 'odul' ? 1 : .93 + fz() * .14; g.gain.value = v; p.pan.value = Math.max(-.8, Math.min(.8, pan || 0));
+  s.connect(g).connect(p).connect(fEf); s.start(0, ...c[i]);
+}
+function filoMuzikSus(sure = .06) { if (!filoCal) return; filoCal.g.gain.cancelScheduledValues(AC.currentTime); filoCal.g.gain.setTargetAtTime(0, AC.currentTime, sure); filoCal.s.stop(AC.currentTime + sure * 7); filoCal = null; }
 function filoSes() {
-  if (sessiz || !filoBuf?.b || !arac.filo || AC.state !== 'running') return;
-  if (!filoCal) { const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = filoBuf.b; s.loop = true; s.loopStart = 1; s.loopEnd = 102.076; g.gain.value = 0; s.connect(g).connect(AC.destination); s.start(0, 1.05); filoCal = { s, g }; }
-  filoCal.g.gain.setTargetAtTime(rs.getAttribute('src') ? 0 : oyun ? .4 : .22, AC.currentTime, .3); // radyo çalarken susar
+  if (sessiz || !arac.filo || AC?.state !== 'running') return;
+  if (oyun) for (const k of ['iki', 'boss']) fAlSes(k, FMUZ[k][0]);
+  let k = !oyun ? 'ana' : oyun.dus.some(e => e.ana) ? 'boss' : oyun.bolge % 2 ? 'iki' : 'ana';
+  if (!fBuf[k]?.duration) k = filoCal?.k || 'ana';
+  if (!fBuf[k]?.duration) return;
+  if (filoCal?.k !== k) { filoMuzikSus(.35); const s = AC.createBufferSource(), g = AC.createGain(), b = fBuf[k]; s.buffer = b; s.loop = true; s.loopStart = 1; s.loopEnd = 1 + FMUZ[k][1]; g.gain.value = 0; s.connect(g).connect(AC.destination); s.start(0, 1.05); filoCal = { s, g, k }; }
+  filoCal.g.gain.setTargetAtTime(rs.getAttribute('src') ? 0 : oyun ? .34 : .22, AC.currentTime, .3); // radyo çalarken susar
 }
 function solSus() {
-  if (filoCal) { filoCal.g.gain.setTargetAtTime(0, AC.currentTime, .06); filoCal.s.stop(AC.currentTime + .4); filoCal = null; }
+  filoMuzikSus();
   if (!solCal) return;
   for (const c of [solCal.m, solCal.e]) if (c) { c.g.gain.setTargetAtTime(0, AC.currentTime, .06); c.s.stop(AC.currentTime + .4); }
   solCal = null;
@@ -856,6 +956,14 @@ function ciz() {
     if (oturan && !azHareket) { filoGec[oturan] = { tip: 'bin', t0: performance.now() / 1000 }; ses('kos'); }
     $('soforAd').textContent = D.ben?.admin ? 'Sen' : 'Şoför'; $('soforAd').classList.toggle('sen', !!D.ben?.admin);
   }
+  const yb = $('filoYerB'), yer = !D.ben ? 'Kayıt ol' : D.kapali ? '' : D.ben.koltuk ? 'Koltuğu bırak' : D.ben.durum === 'onayli' && D.koltuklar.length < 4 ? 'Koltuk ayır' : '';
+  yb.textContent = yer; yb.hidden = !yer;
+  yb.onclick = () => {
+    if (!D.ben) { sekme = 'kayit'; hesapCiz(); return ac('hesap'); }
+    if (D.ben.koltuk) return koltukTik(D.ben.koltuk, dolu[D.ben.koltuk], true);
+    $('koltukIc').innerHTML = `<h2>Koltuk ayır</h2><p class="muted">Hangi koltuk?</p><div class="koltuklar">${Object.keys(YER).filter(k => !dolu[k]).map(k => `<button class="btn ghost" type="button" data-k="${k}">${KOLTUKLAR[k]}</button>`).join('')}</div>`;
+    $('koltukIc').querySelector('.koltuklar').onclick = e => { const k = e.target.dataset.k; if (k) koltukTik(k, null, false); }; ac('koltuk');
+  };
   oturan = null;
   const bos = 4 - D.koltuklar.length;
   $('durum').textContent = D.kapali ? 'Bugün araba gitmiyor' : D.ben?.koltuk ? `Koltuğun: ${KOLTUKLAR[D.ben.koltuk]}` : bos ? `${bos} boş koltuk` : 'Araba dolu';
