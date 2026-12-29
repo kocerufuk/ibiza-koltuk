@@ -181,7 +181,7 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
 </head>
 <body>
 <div class="app">
-  <div class="stage"><video id="solVid" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video><canvas id="yolCv" aria-hidden="true"></canvas><div class="ust"><span class="chip" id="tarih"></span><button class="chip" id="aracBtn" aria-label="Aracı değiştir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l2 6v8H5v-8z"/><path d="M5 10h14M8 14h1M15 14h1M7 18v2M17 18v2"/></svg></button><button class="chip" id="sesBtn"></button><span class="chip radyo" id="radyo"><button id="rOyna" aria-label="Radyoyu aç"></button><button id="rAd" aria-label="Sonraki istasyon">Radyo</button></span><span class="chip" id="parkChip"></span><audio id="rSes" preload="none"></audio></div>
+  <div class="stage"><video id="solVid" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video><canvas id="yolCv" aria-hidden="true"></canvas><div class="ust"><span class="chip" id="tarih"></span><button class="chip" id="aracBtn" aria-label="Araç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l2 6v8H5v-8z"/><path d="M5 10h14M8 14h1M15 14h1M7 18v2M17 18v2"/></svg></button><button class="chip" id="sesBtn"></button><span class="chip radyo" id="radyo"><button id="rOyna" aria-label="Radyoyu aç"></button><button id="rAd" aria-label="Sonraki istasyon">Radyo</button></span><span class="chip" id="parkChip"></span><audio id="rSes" preload="none"></audio></div>
     <div id="filoDugme"><button class="btn" id="filoBas" type="button">Savaşa başla</button><button class="btn" id="filoYerB" type="button" hidden></button></div><div id="filoDuyuru" role="status"><b></b><span></span></div>
     <div id="filoHud"><span class="chip" id="fDalga"></span><span id="fSkor"></span><button class="chip" id="fCik" type="button">Çık</button><div class="kalkan">Kalkan<span><i id="fKalkan"></i></span></div></div>
     <div id="filoSon" role="status" hidden><h2>Filo düştü</h2><p id="fSonuc"></p><p class="muted" id="fEn"></p><button class="btn" id="fTekrar" type="button">Tekrar savaş</button><button class="btn ghost" id="fDon" type="button">Filoya dön</button></div><div class="car bekle" id="car">
@@ -201,7 +201,7 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
 <div id="toast" role="status"></div>
 
 <dialog id="hesap"><div class="sheet"><div class="grip"></div><div id="hesapIc"></div></div></dialog>
-<dialog id="arac"><div class="sheet"><div class="grip"></div><h2>Araç seç</h2><p class="muted" id="aracNot"></p><div class="araclar" id="aracList"></div><p class="muted" style="font-size:11px;margin:12px 0 0">Kumgezer müziği: “Ibn Al-Noor”, Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener" style="color:inherit">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>, kısaltıldı.<br>Uzay filosu müziği: “Space Fighter Loop”, “Rocket” ve “Movement Proposition”, Kevin MacLeod (incompetech.com), CC BY 4.0, düzenlendi. Uzay filosu efektleri: freesound.org, CC0.</p></div></dialog>
+<dialog id="arac"><div class="sheet"><div class="grip"></div><h2 id="aracBas"></h2><p class="muted" id="aracNot"></p><div class="araclar" id="aracList"></div><p class="muted" style="font-size:11px;margin:12px 0 0">Kumgezer müziği: “Ibn Al-Noor”, Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener" style="color:inherit">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>, kısaltıldı.<br>Uzay filosu müziği: “Space Fighter Loop”, “Rocket” ve “Movement Proposition”, Kevin MacLeod (incompetech.com), CC BY 4.0, düzenlendi. Uzay filosu efektleri: freesound.org, CC0.</p></div></dialog>
 <dialog id="koltuk"><div class="sheet"><div class="grip"></div><div id="koltukIc"></div></div></dialog>
 <dialog id="chat"><div class="sheet">
   <div class="chathead"><h2>Sohbet</h2><button class="x" id="chatX" aria-label="Kapat">×</button></div>
@@ -229,7 +229,7 @@ const BEN = `<div class="seat sofor" id="sofor" role="img" aria-label="Şoför">
 <g clip-path="url(#kafaKes)"><circle cx="23" cy="60" r="9" fill="#d6a07a"/><circle cx="23" cy="62.3" r="9.5" fill="#2b1d14"/><path d="M17 56 Q23 53 29 56M16 60 Q23 57 30 60M18 64 Q23 62 28 64" stroke="#4a3426" stroke-width=".7" fill="none"/><circle cx="23" cy="60" r="9" fill="url(#kure)"/></g>
 ${SAPKA(0, 23, 60, 30)}<g class="tac"><circle cx="23" cy="61" r="6.6" fill="none" stroke="url(#altin)" stroke-width="2"/><g fill="#ffe27a" stroke="#6e4a00" stroke-width=".4"><circle cx="23" cy="54.4" r="1.3"/><circle cx="29.3" cy="59" r="1.3"/><circle cx="26.9" cy="66.3" r="1.3"/><circle cx="19.1" cy="66.3" r="1.3"/><circle cx="16.7" cy="59" r="1.3"/></g></g></g></g></svg><span class="etiket" id="soforAd">Şoför</span></div>`;
 const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Araçlar: şoförün seçimi sunucuda durur ve herkeste açılır; yolcunun seçimi yalnız sayfa açık kaldıkça geçerli. Konumlar görselin yüzdesi: [sol, üst, en, boy]
+// Araçlar: yalnız şoför seçer, seçimi sunucuda durur ve herkeste açılır. Konumlar görselin yüzdesi: [sol, üst, en, boy]
 const ARACLAR = [
   { isim: 'Lamborghini', ad: 'Yeşil Lamborghini, üstten', foto: 'araba.jpg?v=4', oran: '1310/2630', hk: 2.133, kapi: true, sofor: [27.48, 38.78, 18.47, 15.59],
     yer: { on: [54.87, 41.55, 16.92, 11.24], arka_sol: [28.84, 56.8, 14.75, 11.65], arka_orta: [43.59, 56.8, 13.71, 11.65], arka_sag: [57.3, 56.8, 14.1, 11.65] } },
@@ -244,10 +244,10 @@ const ARACLAR = [
   { isim: 'Uzay filosu', ad: 'Beş uzay savaşçısından oluşan filo', foto: 'filo-kapak.jpg?v=1', oran: '9/16', hk: 1.778, kapi: false, filo: true, sofor: [0, 0, 0, 0],
     yer: { on: [0, 0, 0, 0], arka_sol: [0, 0, 0, 0], arka_orta: [0, 0, 0, 0], arka_sag: [0, 0, 0, 0] } }, // yerleri filoCiz verir
 ];
-let YER = ARACLAR[0].yer, arac = null, secim = null;
+let YER = ARACLAR[0].yer, arac = null;
 localStorage.removeItem('arac'); // eski sürümün kalıcı seçimi
 function aracKur() {
-  const a = ARACLAR[secim ?? D.arac] || ARACLAR[0];
+  const a = ARACLAR[D.arac] || ARACLAR[0];
   if (a === arac || oyun) return; // savaş sürerken araç değişmez
   arac = a; YER = a.yer;
   const car = $('car'), f = car.querySelector('.foto');
@@ -1136,16 +1136,17 @@ $('rAd').onclick = () => { if (rs.getAttribute('src')) { ri = (ri + 1) % RADYO.l
 rCiz();
 
 $('aracBtn').onclick = () => {
-  $('aracList').innerHTML = ARACLAR.map((a, i) => `<button type="button" data-i="${i}" aria-pressed="${a === arac}"><img src="${a.foto}" alt="">${a.isim}</button>`).join('');
-  $('aracNot').textContent = D?.ben?.admin ? 'Seçtiğin araç herkesin ana ekranında açılır.' : 'Seçimin uygulamayı kapatana kadar geçerli.';
+  const y = !!D?.ben?.admin; // yolcu yalnız aracın adını ve müzik künyesini görür
+  $('aracBas').textContent = y ? 'Araç seç' : arac?.isim || 'Araç'; $('aracList').hidden = !y;
+  $('aracList').innerHTML = !y ? '' : ARACLAR.map((a, i) => `<button type="button" data-i="${i}" aria-pressed="${a === arac}"><img src="${a.foto}" alt="">${a.isim}</button>`).join('');
+  $('aracNot').textContent = y ? 'Seçtiğin araç herkeste açılır, yolcular değiştiremez.' : 'Aracı şoför seçer.';
   ac('arac');
 };
 $('aracList').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
-  $('arac').close(); if (!D) return;
+  $('arac').close(); if (!D?.ben?.admin) return;
   const i = +b.dataset.i;
-  if (!D.ben?.admin) { secim = i; return ciz(); }
-  secim = null; D.arac = i; ciz();
+  D.arac = i; ciz();
   rpc('admin_arac', { p_sifre: JSON.stringify({ s: cred.sicil, p: cred.pin }), p_arac: i }).catch(() => { toast('Araç kaydedilemedi, tekrar dene.'); yukle(); });
 };
 
