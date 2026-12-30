@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<script>/* Site oyunla açılır; koltuk, hesap ve panel sayfası ?koltuk ile */if (!new URLSearchParams(location.search).has('koltuk')) location.replace('kos.html')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#121316">
 <link rel="icon" href="icon-192.png?v=3" type="image/png">
@@ -959,7 +960,7 @@ function ciz() {
     if (oturan && !azHareket) { filoGec[oturan] = { tip: 'bin', t0: performance.now() / 1000 }; ses('kos'); }
     $('soforAd').textContent = D.ben?.admin ? 'Sen' : 'Şoför'; $('soforAd').classList.toggle('sen', !!D.ben?.admin);
   }
-  const yb = $('filoYerB'), yer = !D.ben ? 'Kayıt ol' : D.kapali ? '' : D.ben.koltuk ? 'Koltuğu bırak' : D.ben.durum === 'onayli' && D.koltuklar.length < 4 ? 'Koltuk ayır' : '';
+  const yb = $('filoYerB'), yer = !D.ben ? 'Kayıt ol' : D.kapali ? '' : D.oyun?.engel ? 'Sıralama' : D.ben.koltuk ? 'Koltuğu bırak' : D.ben.durum === 'onayli' && D.koltuklar.length < 4 ? 'Koltuk ayır' : '';
   yb.textContent = yer; yb.hidden = !yer;
   yb.onclick = () => {
     if (!D.ben) { sekme = 'kayit'; hesapCiz(); return ac('hesap'); }
@@ -979,9 +980,9 @@ function ciz() {
   solAlt = ''; if (arac.solucan && sol) solucanCiz(performance.now() / 1000);
   if (arac.filo && fl) { filoOlc(); filoYazi(); }
   $('aracBtn').hidden = !D.ben?.admin;
-  const yarista = D.oyun?.faz === 'yaris' && !D.kapali && !D.ben?.admin && !D.ben?.koltuk;
-  $('oyunYazi').textContent = yarista ? 'Koltuk için oyna' : 'Son Koltuk oyunu';
-  if (yarista) $('alt').textContent = `Koltuklar oyunla: ${D.oyun.bitis}’te ilk dört seçer`; else if (D.oyun?.engel && !D.kapali && !D.ben?.koltuk && bos) $('alt').textContent = D.oyun.engel;
+  const yarista = D.oyun?.faz === 'yaris' && !D.kapali;
+  $('oyunYazi').textContent = yarista && !D.ben?.admin ? 'Koltuk için oyna' : 'Son Koltuk oyunu';
+  if (yarista) { $('alt').textContent = `Sıralama ${D.oyun.bitis}’e dek değişebilir`; $('durum').textContent = D.ben?.koltuk ? `Şimdilik: ${KOLTUKLAR[D.ben.koltuk]}` : `${4 - bos} kişi oturdu`; }
   yonAyarla(!!D.ben?.admin); // yalnız yönetici hesabında
   const hb = $('hesapBtn');
   if (D.ben) { hb.classList.add('dolu-hesap'); hb.textContent = (D.ben.ad[0] + D.ben.soyad[0]).toLocaleUpperCase('tr-TR'); }
@@ -989,21 +990,20 @@ function ciz() {
   $('dot').hidden = !(onayli() && D.son_mesaj > sonGor);
 }
 
-// Koltuk şimdilik seçilemiyorsa nedeni ve sıralama (kural sunucuda da denetlenir)
+// Yarış sürerken koltuk seçilmez: kural ve sıralama gösterilir (sunucuda da denetlenir)
 function yarisKart() {
-  const y = D.oyun.faz === 'yaris';
-  $('koltukIc').innerHTML = `<h2>${y ? 'Koltuklar oyunla' : 'Sıran gelmedi'}</h2><p class="muted">${esc(D.oyun.engel)}</p>${D.oyun.liste?.length ? `<ol id="yarisL">${D.oyun.liste.map((x, i) => `<li><span>${i + 1}. ${esc(x.isim)}</span><b>${x.puan.toLocaleString('tr-TR')}</b></li>`).join('')}</ol>` : ''}<a class="btn" href="kos.html">${y ? 'Koltuk için oyna' : 'Oyunu aç'}</a>`;
+  $('koltukIc').innerHTML = `<h2>Koltuklar oyunla</h2><p class="muted">${esc(D.oyun.engel)}</p>${D.oyun.liste?.length ? `<ol id="yarisL">${D.oyun.liste.map((x, i) => `<li><span>${i + 1}. ${esc(x.isim)} <small class="muted">${x.kos}/3 koşu</small></span><b>${x.puan.toLocaleString('tr-TR')}</b></li>`).join('')}</ol>` : ''}<a class="btn" href="kos.html">${D.ben?.admin ? 'Oyunu aç' : 'Koltuk için oyna'}</a>`;
   ac('koltuk');
 }
 function koltukTik(k, r, mine) {
   if (mesgul) return;
   if (D.kapali) return toast('Bugün araba gitmiyor.');
+  if (D.oyun?.engel) return yarisKart();
   if (r && !mine) return kilitle(k);
   if (!D.ben) { sekme = 'kayit'; hesapCiz('Koltuk ayırmak için önce kayıt ol.'); return ac('hesap'); }
   if (D.ben.durum === 'bekliyor') return toast('Kaydın şoförün onayını bekliyor.');
   if (D.ben.durum === 'red') return toast('Kaydın onaylanmadı.');
   if (!mine && D.ben.koltuk) return toast('Bugün zaten bir koltuğun var.');
-  if (!mine && D.oyun?.engel) return yarisKart();
   const ic = $('koltukIc');
   if (mine) {
     ic.innerHTML = `<h2>${esc(KOLTUKLAR[k])}</h2><p class="muted">Senin koltuğun · Biniş: ${esc(D.ben.binis)}</p><button class="btn ghost" id="iptalB">Rezervasyonu iptal et</button><p class="err" id="kErr"></p>`;
