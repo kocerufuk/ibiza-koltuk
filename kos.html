@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#f3dcb8">
+<meta name="theme-color" content="#e3e6e4">
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon-192.png?v=3" type="image/png">
-<title>Abbas'ı Kaçırma</title>
+<title>Son Koltuk</title>
 <style>
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(yazi-figtree-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(yazi-figtree-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 *{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{background:#f3dcb8;color:#17181c;font:16px/1.4 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{background:#e3e6e4;color:#17181c;font:16px/1.4 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .kat{position:fixed;inset:0;display:none;pointer-events:none;padding:calc(14px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
 body[data-e=yukle] #yukle,body[data-e=menu] #menu,body[data-e=bitti] #bitti,body[data-e=kos] #hud{display:flex}
 .kat>*{pointer-events:auto}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
 .ana{width:100%;max-width:340px;min-height:62px;border-radius:18px;background:#ffc21a;color:#17181c;font-weight:900;font-size:22px;box-shadow:0 5px 0 #c98d00}.ana:active{transform:translateY(4px);box-shadow:0 1px 0 #c98d00}.ana:focus-visible,#sesB:focus-visible{outline:3px solid #17181c;outline-offset:3px}
-#yukle{flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#f3dcb8;font-weight:700}.cubuk{width:200px;height:10px;border-radius:9px;background:#0000001f;overflow:hidden}#dolu{height:100%;width:4%;background:#17181c;transition:width .2s}
+#yukle{flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#e3e6e4;font-weight:700}.cubuk{width:200px;height:10px;border-radius:9px;background:#0000001f;overflow:hidden}#dolu{height:100%;width:4%;background:#17181c;transition:width .2s}
 #menu{flex-direction:column;align-items:center;justify-content:space-between}
 h1{margin:26px 0 0;font-weight:900;font-size:clamp(46px,14.5vw,84px);line-height:.9;letter-spacing:-.035em;text-align:center;color:#17181c;text-shadow:0 2px 0 #fff8}
 #menu .alt{margin:14px 0 0;text-align:center;font-weight:700;font-size:17px}
@@ -42,15 +42,15 @@ h1{margin:26px 0 0;font-weight:900;font-size:clamp(46px,14.5vw,84px);line-height
 </head>
 <body data-e="yukle">
 <canvas id="cv" aria-label="Üç şeritli koşu oyunu"></canvas>
-<div class="kat" id="yukle"><span id="yukYazi">Çantanı topluyorsun…</span><div class="cubuk"><div id="dolu"></div></div></div>
-<div class="kat" id="menu"><div><h1>Abbas'ı<br>Kaçırma</h1><p class="alt">Mesai bitti, <span id="hedefAd">araba</span> kalkıyor.</p></div>
+<div class="kat" id="yukle"><span id="yukYazi">Takım çantanı topluyorsun…</span><div class="cubuk"><div id="dolu"></div></div></div>
+<div class="kat" id="menu"><div><h1>Son<br>Koltuk</h1><p class="alt">Mesai bitti, <span id="hedefAd">araba</span> kalkıyor.</p></div>
   <div class="dip"><div class="nasil"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M7 7l-5 5 5 5M17 7l5 5-5 5"/></svg>Kaydır:<br>şerit değiş</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4M5 10l7-7 7 7"/></svg>Yukarı:<br>zıpla</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 14l7 7 7-7"/></svg>Aşağı:<br>yuvarlan</div></div>
   <button class="ana" id="kosB">Koş</button>
   <p class="not">Deneme sürümü, koltuk dağıtmaz. Müzik: “Run Amok”, Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, kısaltıldı.</p></div></div>
-<div class="kat" id="hud"><div class="sat"><div class="kutu"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="10" ry="8" fill="#e8a04a"/><path d="M5 11q7-6 14 0M8 9l1 3M12 7.5v3M16 9l-1 3" stroke="#a8611c" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span id="pog">0</span></div><div class="kutu"><small>Abbas<br>kalkıyor</small><span id="sure">0:48</span></div><button id="sesB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="d" d="M17 9q2 3 0 6M20 6.500q4 5.500 0 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
+<div class="kat" id="hud"><div class="sat"><div class="kutu"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="10" ry="8" fill="#e8a04a"/><path d="M5 11q7-6 14 0M8 9l1 3M12 7.5v3M16 9l-1 3" stroke="#a8611c" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span id="pog">0</span></div><div class="kutu"><small>Kalkışa<br>kalan</small><span id="sure">0:48</span></div><button id="sesB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="d" d="M17 9q2 3 0 6M20 6.500q4 5.500 0 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
   <div class="yol" aria-hidden="true"><i id="yolA"></i><i id="yolN"></i></div><div id="laf" role="status"></div></div>
 <div class="kat" id="bitti"><div class="kart"><h2 id="bBas"></h2><p id="bAlt"></p><div class="buyuk" id="bPuan"></div><div>puan</div><div class="say"><span><b id="bPog"></b>poğaça</span><span><b id="bCarp"></b>çarpma</span><span><b id="bEn"></b>rekorun</span></div><button class="ana" id="tekB">Tekrar koş</button></div></div>
 <script src="config.js"></script>
-<script type="module" src="kos.js?v=2"></script>
+<script type="module" src="kos.js?v=3"></script>
 </body>
 </html>
