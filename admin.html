@@ -78,6 +78,9 @@ label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
         <p class="sub" style="margin-top:0">Araba nerede park etti?</p>
         <div class="seg" id="park"><button data-p="cargo">Cargo</button><button data-p="otopark">Otopark</button></div>
         <p class="mute" id="parkNot" style="font-size:14px;margin:6px 0 0"></p>
+        <p class="sub">Hangi vardiyadasın?</p>
+        <div class="seg" id="vardiya"><button data-v="gunduz">Gündüz</button><button data-v="aksam">Akşam</button></div>
+        <p class="mute" id="vardiyaNot" style="font-size:14px;margin:6px 0 0"></p>
         <p class="sub">Koltuklar <span id="say"></span></p>
         <ul id="koltuklar"></ul>
         <div class="row" id="gunRow"></div>
@@ -133,6 +136,8 @@ async function yukle() {
 function ciz() {
   $('bugunBaslik').textContent = 'Bugün, ' + new Date(D.gun + 'T12:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
   for (const b of $('park').children) b.setAttribute('aria-pressed', b.dataset.p === D.park);
+  for (const b of $('vardiya').children) b.setAttribute('aria-pressed', b.dataset.v === D.vardiya);
+  $('vardiyaNot').textContent = `Koltuk yarışı her gün saat ${D.vardiya === 'gunduz' ? '15.00' : '23.00'}’e kadar. Değiştirene dek böyle kalır.`;
   $('parkNot').textContent = 'Yolcuların seçenekleri: ' + BINIS[D.park].join(', ');
   const rz = D.rezervasyonlar;
   $('say').textContent = `${rz.length}/4`;
@@ -164,6 +169,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !$('panel').contains(b)) return;
   const d = b.dataset;
   if (d.p) return islem('admin_park', { p_yer: d.p });
+  if (d.v) return islem('admin_vardiya', { p_vardiya: d.v });
   if (d.iptal) return islem('admin_iptal', { p_id: +d.iptal });
   if (d.kapat) return islem('admin_gun', { p_kapali: true, p_aciklama: $('not').value.trim() });
   if (d.ac) return islem('admin_gun', { p_kapali: false, p_aciklama: '' });

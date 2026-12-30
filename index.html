@@ -981,7 +981,7 @@ function ciz() {
   $('aracBtn').hidden = !D.ben?.admin;
   const yarista = D.oyun?.faz === 'yaris' && !D.kapali && !D.ben?.admin && !D.ben?.koltuk;
   $('oyunYazi').textContent = yarista ? 'Koltuk için oyna' : 'Son Koltuk oyunu';
-  if (yarista) $('alt').textContent = 'Koltuklar oyunla: 12.00’de ilk dört seçer'; else if (D.oyun?.engel && !D.kapali && !D.ben?.koltuk && bos) $('alt').textContent = D.oyun.engel;
+  if (yarista) $('alt').textContent = `Koltuklar oyunla: ${D.oyun.bitis}’te ilk dört seçer`; else if (D.oyun?.engel && !D.kapali && !D.ben?.koltuk && bos) $('alt').textContent = D.oyun.engel;
   yonAyarla(!!D.ben?.admin); // yalnız yönetici hesabında
   const hb = $('hesapBtn');
   if (D.ben) { hb.classList.add('dolu-hesap'); hb.textContent = (D.ben.ad[0] + D.ben.soyad[0]).toLocaleUpperCase('tr-TR'); }
