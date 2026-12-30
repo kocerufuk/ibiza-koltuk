@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#f3dcb8">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon-192.png?v=3" type="image/png">
+<title>Abbas'ı Kaçırma</title>
+<style>
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(yazi-figtree-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(yazi-figtree-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:#f3dcb8;color:#17181c;font:16px/1.4 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.kat{position:fixed;inset:0;display:none;pointer-events:none;padding:calc(14px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
+body[data-e=yukle] #yukle,body[data-e=menu] #menu,body[data-e=bitti] #bitti,body[data-e=kos] #hud{display:flex}
+.kat>*{pointer-events:auto}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.ana{width:100%;max-width:340px;min-height:62px;border-radius:18px;background:#ffc21a;color:#17181c;font-weight:900;font-size:22px;box-shadow:0 5px 0 #c98d00}.ana:active{transform:translateY(4px);box-shadow:0 1px 0 #c98d00}.ana:focus-visible,#sesB:focus-visible{outline:3px solid #17181c;outline-offset:3px}
+#yukle{flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#f3dcb8;font-weight:700}.cubuk{width:200px;height:10px;border-radius:9px;background:#0000001f;overflow:hidden}#dolu{height:100%;width:4%;background:#17181c;transition:width .2s}
+#menu{flex-direction:column;align-items:center;justify-content:space-between}
+h1{margin:26px 0 0;font-weight:900;font-size:clamp(46px,14.5vw,84px);line-height:.9;letter-spacing:-.035em;text-align:center;color:#17181c;text-shadow:0 2px 0 #fff8}
+#menu .alt{margin:14px 0 0;text-align:center;font-weight:700;font-size:17px}
+.dip{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.nasil{display:flex;gap:8px;width:100%;max-width:340px}.nasil div{flex:1;background:#17181ce6;color:#fff;border-radius:14px;padding:10px 4px 9px;text-align:center;font-weight:700;font-size:13px;line-height:1.2}.nasil svg{display:block;margin:0 auto 5px;width:26px;height:26px;color:#ffc21a}
+.not{margin:0;font-size:12px;font-weight:600;text-align:center;max-width:340px;background:#fff8;border-radius:10px;padding:5px 10px}.not a{color:inherit}
+#hud{flex-direction:column;gap:10px;pointer-events:none}
+.sat{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+.kutu{display:flex;align-items:center;gap:7px;background:#17181ce6;color:#fff;border-radius:14px;padding:0 13px;height:46px;font-weight:900;font-size:22px;font-variant-numeric:tabular-nums}
+.kutu svg{width:26px;height:26px}.kutu small{font-size:12px;font-weight:700;line-height:1.1;opacity:.85}
+#sure.az{color:#ff6b57}.hop svg{animation:hop .25s}@keyframes hop{40%{transform:scale(1.35)}}
+#sesB{pointer-events:auto;width:46px;height:46px;border-radius:14px;background:#17181ce6;color:#fff;display:grid;place-items:center;padding:0}#sesB svg{width:22px}#sesB[aria-pressed=true] .d{display:none}#sesB:not([aria-pressed=true]) .x{display:none}
+.yol{position:relative;height:8px;border-radius:9px;background:#17181c66;margin:14px 14px 0;pointer-events:none}.yol i{position:absolute;top:50%;translate:-50% -50%}.yol #yolN{width:22px;height:22px;border-radius:50%;background:#ffc21a;border:4px solid #17181c;z-index:2}.yol #yolA{width:14px;height:14px;border-radius:50%;background:#ff6b57;border:3px solid #17181c}
+#laf{align-self:center;margin-top:8px;background:#e2483d;color:#fff;font-weight:900;font-size:20px;line-height:1.15;text-align:center;padding:9px 16px;border-radius:14px;opacity:0;scale:.7;transition:opacity .15s,scale .15s;pointer-events:none}#laf.iyi{background:#1f9d57}#laf.on{opacity:1;scale:1}
+#bitti{align-items:flex-end;justify-content:center}.kart{width:100%;max-width:400px;background:#17181cf2;color:#fff;border-radius:26px;padding:22px 20px 20px;text-align:center;animation:gel .35s cubic-bezier(.2,.9,.3,1)}@keyframes gel{from{transform:translateY(60px);opacity:0}}
+.kart h2{margin:0;font-weight:900;font-size:40px;letter-spacing:-.03em;line-height:1}.kart p{margin:8px 0 0;color:#c9ccd2;font-weight:600}.buyuk{font-size:62px;font-weight:900;line-height:1;margin:16px 0 2px;color:#ffc21a;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.say{display:flex;justify-content:center;gap:22px;margin:12px 0 18px;font-weight:600;color:#c9ccd2;font-size:14px}.say b{display:block;color:#fff;font-size:21px;font-weight:900}.kart .ana{max-width:none}
+@media (orientation:landscape) and (max-height:520px){h1{font-size:44px;margin-top:0}.nasil{display:none}#menu .alt{margin-top:6px}.buyuk{font-size:40px;margin-top:6px}.say{margin:6px 0 10px}.kart{padding:14px 18px}}
+@media (prefers-reduced-motion:reduce){.kart,.hop svg{animation:none}}
+</style>
+</head>
+<body data-e="yukle">
+<canvas id="cv" aria-label="Üç şeritli koşu oyunu"></canvas>
+<div class="kat" id="yukle"><span id="yukYazi">Çantanı topluyorsun…</span><div class="cubuk"><div id="dolu"></div></div></div>
+<div class="kat" id="menu"><div><h1>Abbas'ı<br>Kaçırma</h1><p class="alt">Mesai bitti, <span id="hedefAd">araba</span> kalkıyor.</p></div>
+  <div class="dip"><div class="nasil"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M7 7l-5 5 5 5M17 7l5 5-5 5"/></svg>Kaydır:<br>şerit değiş</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4M5 10l7-7 7 7"/></svg>Yukarı:<br>zıpla</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 14l7 7 7-7"/></svg>Aşağı:<br>yuvarlan</div></div>
+  <button class="ana" id="kosB">Koş</button>
+  <p class="not">Deneme sürümü, koltuk dağıtmaz. Müzik: “Run Amok”, Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, kısaltıldı.</p></div></div>
+<div class="kat" id="hud"><div class="sat"><div class="kutu"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="10" ry="8" fill="#e8a04a"/><path d="M5 11q7-6 14 0M8 9l1 3M12 7.5v3M16 9l-1 3" stroke="#a8611c" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span id="pog">0</span></div><div class="kutu"><small>Abbas<br>kalkıyor</small><span id="sure">0:48</span></div><button id="sesB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="d" d="M17 9q2 3 0 6M20 6.500q4 5.500 0 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
+  <div class="yol" aria-hidden="true"><i id="yolA"></i><i id="yolN"></i></div><div id="laf" role="status"></div></div>
+<div class="kat" id="bitti"><div class="kart"><h2 id="bBas"></h2><p id="bAlt"></p><div class="buyuk" id="bPuan"></div><div>puan</div><div class="say"><span><b id="bPog"></b>poğaça</span><span><b id="bCarp"></b>çarpma</span><span><b id="bEn"></b>rekorun</span></div><button class="ana" id="tekB">Tekrar koş</button></div></div>
+<script src="config.js"></script>
+<script type="module" src="kos.js?v=1"></script>
+</body>
+</html>
