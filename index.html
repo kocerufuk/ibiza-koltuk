@@ -26,6 +26,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system
 .ust{position:absolute;z-index:4;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
 .chip{padding:6px 11px;border-radius:999px;background:#0e0f11b8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff17;font:600 13px/1.2 Figtree,sans-serif;color:#e9e9e4}
 .chip b{font-weight:800;color:var(--amber)}
+#aracBtn[hidden]{display:none}#yarisL{margin:12px 0 0;padding:0;list-style:none}#yarisL li{display:flex;justify-content:space-between;padding:8px 2px;border-top:1px solid var(--line);font-weight:700}#yarisL b{color:var(--amber)}a.btn{display:grid;place-items:center;text-decoration:none}
 #oyunBtn{position:absolute;top:calc(100% + 8px);left:0;display:flex;align-items:center;gap:5px;height:34px;padding:0 12px;pointer-events:auto;text-decoration:none;font-weight:800;color:var(--amber)}#oyunBtn svg{width:13px;height:13px;fill:currentColor}#oyunBtn:focus-visible{outline:3px solid #5aa2ff;outline-offset:2px}
 #parkChip{display:flex;align-items:center;gap:4px}#parkChip svg{width:14px;height:14px;color:var(--amber)}
 .ust .chip{white-space:nowrap;flex:none}.ust .radyo{flex:0 1 auto;min-width:0}.radyo #rAd{display:block;line-height:32px;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -182,7 +183,7 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
 </head>
 <body>
 <div class="app">
-  <div class="stage"><video id="solVid" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video><canvas id="yolCv" aria-hidden="true"></canvas><div class="ust"><span class="chip" id="tarih"></span><button class="chip" id="aracBtn" aria-label="Araç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l2 6v8H5v-8z"/><path d="M5 10h14M8 14h1M15 14h1M7 18v2M17 18v2"/></svg></button><button class="chip" id="sesBtn"></button><a class="chip" id="oyunBtn" href="kos.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Son Koltuk oyunu</a><span class="chip radyo" id="radyo"><button id="rOyna" aria-label="Radyoyu aç"></button><button id="rAd" aria-label="Sonraki istasyon">Radyo</button></span><span class="chip" id="parkChip"></span><audio id="rSes" preload="none"></audio></div>
+  <div class="stage"><video id="solVid" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video><canvas id="yolCv" aria-hidden="true"></canvas><div class="ust"><span class="chip" id="tarih"></span><button class="chip" id="aracBtn" aria-label="Araç seç" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l2 6v8H5v-8z"/><path d="M5 10h14M8 14h1M15 14h1M7 18v2M17 18v2"/></svg></button><button class="chip" id="sesBtn"></button><a class="chip" id="oyunBtn" href="kos.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span id="oyunYazi">Son Koltuk oyunu</span></a><span class="chip radyo" id="radyo"><button id="rOyna" aria-label="Radyoyu aç"></button><button id="rAd" aria-label="Sonraki istasyon">Radyo</button></span><span class="chip" id="parkChip"></span><audio id="rSes" preload="none"></audio></div>
     <div id="filoDugme"><button class="btn" id="filoBas" type="button">Savaşa başla</button><button class="btn" id="filoYerB" type="button" hidden></button></div><div id="filoDuyuru" role="status"><b></b><span></span></div>
     <div id="filoHud"><span class="chip" id="fDalga"></span><span id="fSkor"></span><button class="chip" id="fCik" type="button">Çık</button><div class="kalkan">Kalkan<span><i id="fKalkan"></i></span></div></div>
     <div id="filoSon" role="status" hidden><h2>Filo düştü</h2><p id="fSonuc"></p><p class="muted" id="fEn"></p><button class="btn" id="fTekrar" type="button">Tekrar savaş</button><button class="btn ghost" id="fDon" type="button">Filoya dön</button></div><div class="car bekle" id="car">
@@ -201,8 +202,8 @@ input{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 14px;
 <section id="yonAlan" aria-label="Yönetici paneli" hidden><iframe id="yonF" title="Yönetici paneli"></iframe></section>
 <div id="toast" role="status"></div>
 
-<dialog id="hesap"><div class="sheet"><div class="grip"></div><div id="hesapIc"></div></div></dialog>
-<dialog id="arac"><div class="sheet"><div class="grip"></div><h2 id="aracBas"></h2><p class="muted" id="aracNot"></p><div class="araclar" id="aracList"></div><p class="muted" style="font-size:11px;margin:12px 0 0">Kumgezer müziği: “Ibn Al-Noor”, Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener" style="color:inherit">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>, kısaltıldı.<br>Uzay filosu müziği: “Space Fighter Loop”, “Rocket” ve “Movement Proposition”, Kevin MacLeod (incompetech.com), CC BY 4.0, düzenlendi. Uzay filosu efektleri: freesound.org, CC0.</p></div></dialog>
+<dialog id="hesap"><div class="sheet"><div class="grip"></div><div id="hesapIc"></div><p class="muted" style="font-size:11px;margin:16px 0 0">Kumgezer müziği: “Ibn Al-Noor”, Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener" style="color:inherit">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 4.0</a>, kısaltıldı.<br>Uzay filosu müziği: “Space Fighter Loop”, “Rocket” ve “Movement Proposition”, Kevin MacLeod (incompetech.com), CC BY 4.0, düzenlendi. Uzay filosu efektleri: freesound.org, CC0.</p></div></dialog>
+<dialog id="arac"><div class="sheet"><div class="grip"></div><h2 id="aracBas"></h2><p class="muted" id="aracNot"></p><div class="araclar" id="aracList"></div></div></dialog>
 <dialog id="koltuk"><div class="sheet"><div class="grip"></div><div id="koltukIc"></div></div></dialog>
 <dialog id="chat"><div class="sheet">
   <div class="chathead"><h2>Sohbet</h2><button class="x" id="chatX" aria-label="Kapat">×</button></div>
@@ -963,6 +964,7 @@ function ciz() {
   yb.onclick = () => {
     if (!D.ben) { sekme = 'kayit'; hesapCiz(); return ac('hesap'); }
     if (D.ben.koltuk) return koltukTik(D.ben.koltuk, dolu[D.ben.koltuk], true);
+    if (D.oyun?.engel) return yarisKart();
     $('koltukIc').innerHTML = `<h2>Koltuk ayır</h2><p class="muted">Hangi koltuk?</p><div class="koltuklar">${Object.keys(YER).filter(k => !dolu[k]).map(k => `<button class="btn ghost" type="button" data-k="${k}">${KOLTUKLAR[k]}</button>`).join('')}</div>`;
     $('koltukIc').querySelector('.koltuklar').onclick = e => { const k = e.target.dataset.k; if (k) koltukTik(k, null, false); }; ac('koltuk');
   };
@@ -976,6 +978,10 @@ function ciz() {
   $('nokta').innerHTML = Object.keys(YER).map(k => `<i class="${D.ben?.koltuk === k ? 'sen' : dolu[k] ? '' : 'b'}"></i>`).join('');
   solAlt = ''; if (arac.solucan && sol) solucanCiz(performance.now() / 1000);
   if (arac.filo && fl) { filoOlc(); filoYazi(); }
+  $('aracBtn').hidden = !D.ben?.admin;
+  const yarista = D.oyun?.faz === 'yaris' && !D.kapali && !D.ben?.admin && !D.ben?.koltuk;
+  $('oyunYazi').textContent = yarista ? 'Koltuk için oyna' : 'Son Koltuk oyunu';
+  if (yarista) $('alt').textContent = 'Koltuklar oyunla: 12.00’de ilk dört seçer'; else if (D.oyun?.engel && !D.kapali && !D.ben?.koltuk && bos) $('alt').textContent = D.oyun.engel;
   yonAyarla(!!D.ben?.admin); // yalnız yönetici hesabında
   const hb = $('hesapBtn');
   if (D.ben) { hb.classList.add('dolu-hesap'); hb.textContent = (D.ben.ad[0] + D.ben.soyad[0]).toLocaleUpperCase('tr-TR'); }
@@ -983,6 +989,12 @@ function ciz() {
   $('dot').hidden = !(onayli() && D.son_mesaj > sonGor);
 }
 
+// Koltuk şimdilik seçilemiyorsa nedeni ve sıralama (kural sunucuda da denetlenir)
+function yarisKart() {
+  const y = D.oyun.faz === 'yaris';
+  $('koltukIc').innerHTML = `<h2>${y ? 'Koltuklar oyunla' : 'Sıran gelmedi'}</h2><p class="muted">${esc(D.oyun.engel)}</p>${D.oyun.liste?.length ? `<ol id="yarisL">${D.oyun.liste.map((x, i) => `<li><span>${i + 1}. ${esc(x.isim)}</span><b>${x.puan.toLocaleString('tr-TR')}</b></li>`).join('')}</ol>` : ''}<a class="btn" href="kos.html">${y ? 'Koltuk için oyna' : 'Oyunu aç'}</a>`;
+  ac('koltuk');
+}
 function koltukTik(k, r, mine) {
   if (mesgul) return;
   if (D.kapali) return toast('Bugün araba gitmiyor.');
@@ -991,6 +1003,7 @@ function koltukTik(k, r, mine) {
   if (D.ben.durum === 'bekliyor') return toast('Kaydın şoförün onayını bekliyor.');
   if (D.ben.durum === 'red') return toast('Kaydın onaylanmadı.');
   if (!mine && D.ben.koltuk) return toast('Bugün zaten bir koltuğun var.');
+  if (!mine && D.oyun?.engel) return yarisKart();
   const ic = $('koltukIc');
   if (mine) {
     ic.innerHTML = `<h2>${esc(KOLTUKLAR[k])}</h2><p class="muted">Senin koltuğun · Biniş: ${esc(D.ben.binis)}</p><button class="btn ghost" id="iptalB">Rezervasyonu iptal et</button><p class="err" id="kErr"></p>`;
@@ -1137,10 +1150,10 @@ $('rAd').onclick = () => { if (rs.getAttribute('src')) { ri = (ri + 1) % RADYO.l
 rCiz();
 
 $('aracBtn').onclick = () => {
-  const y = !!D?.ben?.admin; // yolcu yalnız aracın adını ve müzik künyesini görür
-  $('aracBas').textContent = y ? 'Araç seç' : arac?.isim || 'Araç'; $('aracList').hidden = !y;
-  $('aracList').innerHTML = !y ? '' : ARACLAR.map((a, i) => `<button type="button" data-i="${i}" aria-pressed="${a === arac}"><img src="${a.foto}" alt="">${a.isim}</button>`).join('');
-  $('aracNot').textContent = y ? 'Seçtiğin araç herkeste açılır, yolcular değiştiremez.' : 'Aracı şoför seçer.';
+  if (!D?.ben?.admin) return;
+  $('aracBas').textContent = 'Araç seç';
+  $('aracList').innerHTML = ARACLAR.map((a, i) => `<button type="button" data-i="${i}" aria-pressed="${a === arac}"><img src="${a.foto}" alt="">${a.isim}</button>`).join('');
+  $('aracNot').textContent = 'Seçtiğin araç herkeste açılır, yolcular değiştiremez.';
   ac('arac');
 };
 $('aracList').onclick = e => {
