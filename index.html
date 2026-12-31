@@ -2,7 +2,6 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<script>/* Site oyunla açılır; koltuk, hesap ve panel sayfası ?koltuk ile */if (!new URLSearchParams(location.search).has('koltuk')) location.replace('kos.html')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#121316">
 <link rel="icon" href="icon-192.png?v=3" type="image/png">
@@ -925,11 +924,14 @@ const ac = d => { if (!$(d).open) $(d).showModal(); };
 for (const d of ['hesap', 'koltuk', 'chat', 'arac']) $(d).addEventListener('click', e => { if (e.target === $(d)) $(d).close(); });
 const onayli = () => D?.ben?.durum === 'onayli';
 
+let ilk = true;
 async function yukle() {
   try {
     try { D = await rpc('durum', cred ? { p_sicil: cred.sicil, p_pin: cred.pin } : {}); }
     catch (e) { if (e.message !== 'giris') throw e; cred = null; yaz('abbas-hesap', null); D = await rpc('durum', {}); toast('Hesabın bulunamadı, tekrar giriş yap.'); }
-    ciz();
+    // Site şoförün son seçtiği ekranla açılır: oyun günü oyun, öbür günler araç. Oyundan ?koltuk ile dönülür; açık sayfa ortada yönlenmez
+    if (ilk && D.oyun?.faz === 'yaris' && !D.kapali && !new URLSearchParams(location.search).has('koltuk')) return location.replace('kos.html');
+    ilk = false; ciz();
   } catch (e) { $('durum').textContent = e.message; }
 }
 
@@ -1152,16 +1154,22 @@ rCiz();
 $('aracBtn').onclick = () => {
   if (!D?.ben?.admin) return;
   $('aracBas').textContent = 'Araç seç';
-  $('aracList').innerHTML = ARACLAR.map((a, i) => `<button type="button" data-i="${i}" aria-pressed="${a === arac}"><img src="${a.foto}" alt="">${a.isim}</button>`).join('');
-  $('aracNot').textContent = 'Seçtiğin araç herkeste açılır, yolcular değiştiremez.';
+  const oy = D.oyun?.faz === 'yaris';
+  $('aracList').innerHTML = [...ARACLAR, { isim: 'Son Koltuk oyunu', foto: 'oyun-kapak.jpg?v=1' }].map((a, i) => `<button type="button" data-i="${i}" aria-pressed="${i === ARACLAR.length ? oy : !oy && a === arac}"><img src="${a.foto}" alt="">${a.isim}</button>`).join('');
+  $('aracNot').textContent = oy ? `Bugün oyun seçili: koltukları saat ${D.oyun.bitis}’e dek oyun dağıtır. Araç seçersen yarış durur, puanlar koltuk dağıtmaz.` : 'Seçtiğin ekran herkeste açılır, yolcular değiştiremez. Oyunu seçersen bugünün koltuklarını oyun dağıtır.';
   ac('arac');
 };
-$('aracList').onclick = e => {
+$('aracList').onclick = async e => {
   const b = e.target.closest('button'); if (!b) return;
+  const i = +b.dataset.i, oyna = i === ARACLAR.length, oy = D?.oyun?.faz === 'yaris', p_sifre = JSON.stringify({ s: cred?.sicil, p: cred?.pin });
+  if (D?.ben?.admin && oy && !oyna && !b.dataset.emin) { b.dataset.emin = 1; b.lastChild.textContent = 'Yarış dursun mu?'; return; }
   $('arac').close(); if (!D?.ben?.admin) return;
-  const i = +b.dataset.i;
-  D.arac = i; ciz();
-  rpc('admin_arac', { p_sifre: JSON.stringify({ s: cred.sicil, p: cred.pin }), p_arac: i }).catch(() => { toast('Araç kaydedilemedi, tekrar dene.'); yukle(); });
+  if (!oyna) { D.arac = i; ciz(); }
+  try {
+    if (!oyna) await rpc('admin_arac', { p_sifre, p_arac: i });
+    if (oyna !== oy) { const r = await rpc('admin_oyun', { p_sifre, p_yarin: false, p_acik: oyna }); if (!r.ok) return toast(r.hata); }
+    if (oyna) location.href = 'kos.html'; else if (oy) yukle();
+  } catch { toast('Seçim kaydedilemedi, tekrar dene.'); yukle(); }
 };
 
 const acik = () => [...document.querySelectorAll('dialog')].some(d => d.open && d.id !== 'chat');
