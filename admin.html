@@ -81,6 +81,9 @@ label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
         <p class="sub">Hangi vardiyadasın?</p>
         <div class="seg" id="vardiya"><button data-v="gunduz">Gündüz</button><button data-v="aksam">Akşam</button></div>
         <p class="mute" id="vardiyaNot" style="font-size:14px;margin:6px 0 0"></p>
+        <p class="sub">Koltuklar hangi gün oyunla dağıtılsın?</p>
+        <div class="seg" id="oyunGun" role="group" aria-label="Oyun günleri"><button data-o="bugun">Bugün</button><button data-o="yarin">Yarın</button></div>
+        <p class="mute" id="oyunNot" style="font-size:14px;margin:6px 0 0"></p>
         <p class="sub">Koltuklar <span id="say"></span></p>
         <ul id="koltuklar"></ul>
         <div class="row" id="gunRow"></div>
@@ -137,7 +140,10 @@ function ciz() {
   $('bugunBaslik').textContent = 'Bugün, ' + new Date(D.gun + 'T12:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' });
   for (const b of $('park').children) b.setAttribute('aria-pressed', b.dataset.p === D.park);
   for (const b of $('vardiya').children) b.setAttribute('aria-pressed', b.dataset.v === D.vardiya);
-  $('vardiyaNot').textContent = `Koltuk yarışı her gün saat ${D.vardiya === 'gunduz' ? '15.00' : '23.00'}’e kadar. Değiştirene dek böyle kalır.`;
+  $('vardiyaNot').textContent = `Oyun günlerinde yarış saat ${D.vardiya === 'gunduz' ? '15.00' : '23.00'}’e kadar. Değiştirene dek böyle kalır.`;
+  for (const b of $('oyunGun').children) { b.setAttribute('aria-pressed', D['oyun_' + b.dataset.o]); b.textContent = b.dataset.o === 'bugun' ? 'Bugün' : 'Yarın'; }
+  const nasil = o => o ? 'oyunla' : 'oyunsuz, koltuk doğrudan seçilir';
+  $('oyunNot').textContent = `Bugün ${nasil(D.oyun_bugun)}. Yarın ${nasil(D.oyun_yarin)}. Seçmediğin gün oyun şart değil.`;
   $('parkNot').textContent = 'Yolcuların seçenekleri: ' + BINIS[D.park].join(', ');
   const rz = D.rezervasyonlar;
   $('say').textContent = `${rz.length}/4`;
@@ -161,15 +167,21 @@ function ciz() {
 }
 
 async function islem(fn, args) {
-  try { const r = await rpc(fn, { p_sifre: sifre, ...args }); if (r && r.ok === false) $('msg').textContent = r.hata; }
-  catch (e) { $('msg').textContent = e.message; }
-  yukle(); if (gomulu) parent.postMessage('yon-degisti', location.origin); // arabadaki koltuklar da yenilensin
+  let hata = '';
+  try { const r = await rpc(fn, { p_sifre: sifre, ...args }); if (r && r.ok === false) hata = r.hata; }
+  catch (e) { hata = e.message; }
+  await yukle(); if (hata) { $('msg').textContent = hata; $('msg').scrollIntoView({ block: 'nearest' }); } if (gomulu) parent.postMessage('yon-degisti', location.origin); // arabadaki koltuklar da yenilensin
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !$('panel').contains(b)) return;
   const d = b.dataset;
   if (d.p) return islem('admin_park', { p_yer: d.p });
   if (d.v) return islem('admin_vardiya', { p_vardiya: d.v });
+  if (d.o) {
+    const acik = b.getAttribute('aria-pressed') !== 'true';
+    if (!acik && d.o === 'bugun' && b.textContent !== 'Kapansın mı?') { b.textContent = 'Kapansın mı?'; $('oyunNot').textContent = 'Bir daha basarsan bugünün yarışı durur, puanlar koltuk dağıtmaz.'; return; }
+    return islem('admin_oyun', { p_yarin: d.o === 'yarin', p_acik: acik });
+  }
   if (d.iptal) return islem('admin_iptal', { p_id: +d.iptal });
   if (d.kapat) return islem('admin_gun', { p_kapali: true, p_aciklama: $('not').value.trim() });
   if (d.ac) return islem('admin_gun', { p_kapali: false, p_aciklama: '' });
